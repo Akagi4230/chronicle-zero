@@ -1,0 +1,25 @@
+# 時序紀行 CHRONICLE ZERO
+
+長篇小說《時序紀行》的作品網站：第一至十章全文、角色、世界觀、PV 與主題曲。
+
+網址：https://akagi4230.github.io/chronicle-zero/
+
+## 結構
+
+- `docs/`：網站本體，GitHub Pages 直接從這裡發布
+- `content/novel.json`：小說正文（不含創作者附錄）
+- `content/data.py`：章節介紹、角色、世界觀文案與每章配色
+- `content/lyrics.md`：片頭曲與片尾曲歌詞
+- `tools/build.py`：把 `content/` 產生成 `docs/` 裡的網頁
+
+## 修改內容
+
+改好 `content/` 之後執行：
+
+```sh
+python3 tools/build.py
+```
+
+只需要 Python 3，不用安裝其他套件。預覽：`python3 -m http.server -d docs`
+
+影像、配音與歌曲以 AI 工具製作。
