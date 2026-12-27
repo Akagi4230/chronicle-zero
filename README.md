@@ -6,11 +6,11 @@
 
 ## 結構
 
-- `docs/`：網站本體，GitHub Pages 直接從這裡發布
+- `index.html`、`characters.html`、`world.html`、`media.html`、`read/`、`assets/`：網站本體，GitHub Pages 從 main 的根目錄發布
 - `content/novel.json`：小說正文（不含創作者附錄）
 - `content/data.py`：章節介紹、角色、世界觀文案與每章配色
 - `content/lyrics.md`：片頭曲與片尾曲歌詞
-- `tools/build.py`：把 `content/` 產生成 `docs/` 裡的網頁
+- `tools/build.py`：把 `content/` 產生成網頁
 
 ## 修改內容
 
@@ -20,6 +20,6 @@
 python3 tools/build.py
 ```
 
-只需要 Python 3，不用安裝其他套件。預覽：`python3 -m http.server -d docs`
+只需要 Python 3，不用安裝其他套件。預覽：`python3 -m http.server`
 
 影像、配音與歌曲以 AI 工具製作。

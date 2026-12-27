@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""把 content/ 的文案與正文產生成 docs/ 的靜態網頁。用法：python3 tools/build.py"""
+"""把 content/ 的文案與正文產生成靜態網頁（輸出在儲存庫根目錄，GitHub Pages 從這裡發布）。用法：python3 tools/build.py"""
 import json
 import re
 import sys
@@ -10,7 +10,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "content"))
 import data as D  # noqa: E402
 
-DOCS = ROOT / "docs"
+OUT = ROOT
 NOVEL = json.loads((ROOT / "content/novel.json").read_text("utf-8"))
 CUR = ' aria-current="page"'
 FONTS = ("https://fonts.googleapis.com/css2?family=Cinzel:wght@500&family=Noto+Sans+TC:wght@400;500;700"
@@ -68,7 +68,7 @@ def page(path, title, desc, body, active="", depth=0, cls="", style="", script="
 </body>
 </html>
 """
-    out = DOCS / path
+    out = OUT / path
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(html, "utf-8")
 
@@ -342,5 +342,5 @@ def media():
 if __name__ == "__main__":
     check_quotes()
     home(); reader(); characters(); world(); media()
-    (DOCS / ".nojekyll").touch()
-    print("built", len(list(DOCS.rglob("*.html"))), "pages")
+    (OUT / ".nojekyll").touch()
+    print("built", len(list(OUT.rglob("*.html"))), "pages")
