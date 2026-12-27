@@ -1,6 +1,6 @@
 # 時序紀行 CHRONICLE ZERO
 
-長篇小說《時序紀行》的作品網站：第一至十章全文、角色、世界觀、PV 與主題曲。
+水江結菜的長篇小說《時序紀行》作品網站：第一至十章全文、角色、世界觀、PV 與主題曲。
 
 網址：https://akagi4230.github.io/chronicle-zero/
 
