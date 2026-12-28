@@ -19,7 +19,7 @@
     show(stops[0]);
   }
   const start = $('#start'), last = load('cz-last');
-  if (start && Number.isInteger(last.ch) && last.ch >= 1 && last.ch <= 10) {
+  if (start && Number.isInteger(last.ch) && last.ch >= 1 && last.ch <= $$('.stops a').length) {
     start.href = `read/ch${String(last.ch).padStart(2, '0')}.html#resume`;
     start.textContent = `繼續讀${last.no || ''}`;
   }

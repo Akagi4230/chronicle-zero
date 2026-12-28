@@ -77,7 +77,8 @@ def page(path, title, desc, body, active="", depth=0, cls="", style="", script="
 LANES = ["台北 1996", "台北", "柏林", "德勒斯登", "大阪", "京都"]
 # 每章的停靠點：(章內位置 -0.5~0.5, 路線)
 MAIN = [(1, -.3, 1), (1, .2, 2), (2, 0, 2), (3, 0, 2), (4, 0, 2), (5, 0, 2), (6, -.25, 2), (6, .25, 0),
-        (7, 0, 0), (8, -.25, 2), (8, .1, 2), (9, 0, 2), (10, -.36, 2), (10, 0, 3), (10, .36, 5)]
+        (7, 0, 0), (8, -.25, 2), (8, .1, 2), (9, 0, 2), (10, -.36, 2), (10, 0, 3), (10, .36, 5),
+        (11, 0, 5), (12, 0, 5), (13, 0, 5)]
 PAST = ' class="past"'
 SIDE = [(9, -.25, 4), (9, .25, 5)]
 
@@ -99,8 +100,9 @@ def curve(points, vertical):
 
 
 def route():
-    # 桌機：橫向，十欄對齊下方的章名
-    X = lambda c, o: 120 + (c - .5 + o) * 100
+    # 桌機：橫向，每章一欄，對齊下方的章名
+    n_ch = len(NOVEL)
+    X = lambda c, o: 120 + (c - .5 + o) * 1000 / n_ch
     Y = lambda l: 28 + l * 46
     m = [(X(c, o), Y(l)) for c, o, l in MAIN]
     s = [(X(c, o), Y(l)) for c, o, l in SIDE]
@@ -116,8 +118,8 @@ def route():
     VY = lambda c, o: (c - .5 + o) * 100
     vm = [(VX(l), VY(c, o)) for c, o, l in MAIN]
     vs = [(VX(l), VY(c, o)) for c, o, l in SIDE]
-    vsvg = (f'<svg class="vmap" viewBox="0 0 91 1000" preserveAspectRatio="none" aria-hidden="true"><g class="lanes">'
-            + "".join(f'<line x1="{VX(i)}" x2="{VX(i)}" y1="0" y2="1000"{PAST if i == 0 else ""}/>' for i in range(6))
+    vsvg = (f'<svg class="vmap" viewBox="0 0 91 {n_ch * 100}" preserveAspectRatio="none" aria-hidden="true"><g class="lanes">'
+            + "".join(f'<line x1="{VX(i)}" x2="{VX(i)}" y1="0" y2="{n_ch * 100}"{PAST if i == 0 else ""}/>' for i in range(6))
             + f'</g><g class="side"><path d="{curve(vs, True)}"/>{dots(vs, 4)}</g>'
               f'<g class="main"><path d="{curve(vm, True)}"/>{dots(vm, 5)}</g></svg>')
     items = ""
@@ -126,7 +128,7 @@ def route():
                   f'<span class="no">{n["no"]}</span><strong>{e(n["title"])}</strong>'
                   f'<span class="meta">{e(c["when"])}<br>{e(c["where"])}</span></a></li>')
     f = D.CHAPTERS[0]
-    return (f'<div class="route">{svg}<div class="stops">{vsvg}<ol>{items}</ol></div>'
+    return (f'<div class="route" style="--n:{n_ch}">{svg}<div class="stops">{vsvg}<ol>{items}</ol></div>'
             f'<div class="caption" id="caption" aria-hidden="true"><p class="meta">{e(f["when"])}　{e(f["where"])}</p><p>{e(f["blurb"])}</p></div></div>')
 
 
@@ -141,7 +143,7 @@ def home():
 <video autoplay muted loop playsinline poster="assets/img/scene/z1.webp" aria-hidden="true"><source src="assets/media/hero.mp4" type="video/mp4"></video>
 <div class="hero-in">
 <h1>時序紀行<span lang="en">CHRONICLE ZERO</span></h1>
-<p>從落榜的夏天，到京都的冬日</p>
+<p>從落榜的夏天，到比叡山的冬雪</p>
 <div class="acts"><a class="btn solid" id="start" href="read/ch01.html">從第一章開始讀</a><a class="btn" href="#pv">看 PV</a></div>
 </div>
 </section>
@@ -162,8 +164,8 @@ def home():
 </section>
 
 <section class="wrap" id="route">
-<div class="head"><h2>十章，與他們去過的地方</h2>
-<p>目前連載到第十章，約 {total // 10000} 萬字，全文都可以在這裡讀。</p></div>
+<div class="head"><h2>十三章，與他們去過的地方</h2>
+<p>目前連載到{NOVEL[-1]["no"]}，約 {total // 10000} 萬字，全文都可以在這裡讀。</p></div>
 {route()}
 <p class="legend"><span class="k1"></span>予辰的行程<span class="k2"></span>同一時間的日本</p>
 </section>
@@ -249,24 +251,31 @@ def person(p, lead=False):
         ch, q = p["quote"]
         note = f'<small>{e(p["note"])}</small>' if p.get("note") else ""
         quote = f'<blockquote>「{e(q)}」{note}<cite><a href="read/ch{ch:02d}.html">{NOVEL[ch-1]["no"]}</a></cite></blockquote>'
+    pic = ""
+    if (ROOT / f'assets/img/cast/{p["id"]}.webp').exists():
+        pic = (f'<a class="pic" href="assets/img/sheet/{p["id"]}.webp" data-sheet aria-label="放大{p["name"]}的立繪">'
+               f'<img src="assets/img/cast/{p["id"]}.webp" alt="{p["name"]}" loading="lazy" width="600" height="750"></a>\n')
     return f"""<article class="person{' is-lead' if lead else ''}" id="{p["id"]}">
-<a class="pic" href="assets/img/sheet/{p["id"]}.webp" data-sheet aria-label="放大{p["name"]}的立繪"><img src="assets/img/cast/{p["id"]}.webp" alt="{p["name"]}" loading="lazy" width="600" height="750"></a>
-<div class="bio"><h3>{p["name"]}{latin}</h3>
+{pic}<div class="bio"><h3>{p["name"]}{latin}</h3>
 <p>{e(p["text"])}</p>
 {quote}
 <dl>{facts}</dl></div></article>"""
 
 
 def characters():
-    out = '<div class="wrap page-head"><h1>角色</h1><p>點圖片可以看完整立繪。每一句台詞都出自小說。</p></div>'
-    out += '<section class="wrap" aria-label="主要角色"><div class="lead-list">' + "".join(person(p, True) for p in D.LEADS) + "</div></section>"
+    total = len(D.LEADS) + sum(len(g[3]) for g in D.GROUPS) + sum(len(g[1]) for g in D.LATER)
+    jump = "".join(f'<a href="#{gid}">{name}</a>' for gid, name, _, _ in D.GROUPS)
+    jump += "".join(f'<a href="#later{i}">{when}</a>' for i, (when, _) in enumerate(D.LATER, 1))
+    out = (f'<div class="wrap page-head"><h1>角色</h1><p>到{NOVEL[-1]["no"]}為止登場的 {total} 個人。點圖片可以看完整立繪，每一句台詞都出自小說。</p>'
+           f'<nav class="jump" aria-label="角色分類"><a href="#leads">主要角色</a>{jump}</nav></div>')
+    out += '<section class="wrap" id="leads" aria-label="主要角色"><div class="lead-list">' + "".join(person(p, True) for p in D.LEADS) + "</div></section>"
     for gid, name, desc, people in D.GROUPS:
         out += (f'<section class="wrap group" id="{gid}"><div class="head"><h2>{name}</h2><p>{e(desc)}</p></div>'
                 f'<div class="people">{"".join(person(p) for p in people)}</div></section>')
     later = ""
-    for when, items in D.LATER:
-        later += f"<details><summary>{when}</summary><div class='people'>{''.join(person(p) for p in items)}</div></details>"
-    out += f'<section class="wrap group"><div class="head"><h2>後來才登場的人</h2><p>展開會看到劇情，建議先讀到那一章。</p></div>{later}</section>'
+    for i, (when, items) in enumerate(D.LATER, 1):
+        later += f"<details open id='later{i}'><summary>{when}</summary><div class='people'>{''.join(person(p) for p in items)}</div></details>"
+    out += f'<section class="wrap group"><div class="head"><h2>後來才登場的人</h2><p>這裡會提到劇情。還沒讀到的話，可以先把那一章收起來。</p></div>{later}</section>'
     out += '<dialog id="sheet"><button type="button" aria-label="關閉">關閉</button><img alt=""></dialog>'
     page("characters.html", "角色｜時序紀行", "林予辰、艾莉絲、九條紫蘭，以及第七桌、學生會與教授們。", out, "cast")
 
