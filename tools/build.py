@@ -19,8 +19,8 @@ FONTS = ("https://fonts.googleapis.com/css2?family=Cinzel:wght@500&family=Noto+S
 
 def check_quotes():
     """角色台詞必須真的出自標示的那一章。"""
-    people = D.LEADS + [p for g in D.GROUPS for p in g[3]]
-    quotes = [p["quote"] for p in people] + [q for _, items in D.LATER for _, _, q in items if q]
+    people = D.LEADS + [p for g in D.GROUPS for p in g[3]] + [p for g in D.LATER for p in g[1]]
+    quotes = [p["quote"] for p in people if p.get("quote")]
     for ch, text in quotes:
         body = "".join(p for s in NOVEL[ch - 1]["sections"] for p in s["p"])
         assert text in body, f"第{ch}章找不到台詞：{text}"
@@ -133,7 +133,7 @@ def route():
 # ── 首頁 ─────────────────────────────────────────────
 def home():
     leads = "".join(
-        f'<a class="lead" href="characters.html#{p["id"]}"><img src="assets/img/scene/{p["still"]}-s.webp" alt="" loading="lazy" style="object-position:{p["pos"]}">'
+        f'<a class="lead" href="characters.html#{p["id"]}"><img src="assets/img/cast/{p["id"]}.webp" alt="" loading="lazy">'
         f'<strong>{p["name"]}</strong><span>{e(p["role"])}</span></a>' for p in D.LEADS)
     total = sum(len(p) for c in NOVEL for s in c["sections"] for p in s["p"])
     body = f"""
@@ -241,33 +241,31 @@ def reader():
 
 # ── 角色 ─────────────────────────────────────────────
 def person(p, lead=False):
-    ch, q = p["quote"]
     facts = "".join(f"<div><dt>{k}</dt><dd>{e(v)}</dd></div>" for k, v in
                     (("身分", p["role"]), ("出身", p.get("home")), ("契約殘響", p.get("echo"))) if v)
-    img = (f'<img src="assets/img/scene/{p["still"]}-s.webp" alt="{p["name"]}" loading="lazy" style="object-position:{p["pos"]}">' if lead
-           else f'<img src="assets/img/cast/{p["id"]}.webp" alt="{p["name"]}" loading="lazy" width="480" height="480">')
-    note = f'<small>{e(p["note"])}</small>' if p.get("note") else ""
+    latin = f'<span lang="en">{p["latin"]}</span>' if p.get("latin") else ""
+    quote = ""
+    if p.get("quote"):
+        ch, q = p["quote"]
+        note = f'<small>{e(p["note"])}</small>' if p.get("note") else ""
+        quote = f'<blockquote>「{e(q)}」{note}<cite><a href="read/ch{ch:02d}.html">{NOVEL[ch-1]["no"]}</a></cite></blockquote>'
     return f"""<article class="person{' is-lead' if lead else ''}" id="{p["id"]}">
-<a class="pic" href="assets/img/sheet/{p["id"]}.webp" data-sheet aria-label="放大{p["name"]}的設定圖">{img}</a>
-<div class="bio"><h3>{p["name"]}<span lang="en">{p["latin"]}</span></h3>
+<a class="pic" href="assets/img/sheet/{p["id"]}.webp" data-sheet aria-label="放大{p["name"]}的立繪"><img src="assets/img/cast/{p["id"]}.webp" alt="{p["name"]}" loading="lazy" width="600" height="750"></a>
+<div class="bio"><h3>{p["name"]}{latin}</h3>
 <p>{e(p["text"])}</p>
-<blockquote>「{e(q)}」{note}<cite><a href="read/ch{ch:02d}.html">{NOVEL[ch-1]["no"]}</a></cite></blockquote>
+{quote}
 <dl>{facts}</dl></div></article>"""
 
 
 def characters():
-    out = '<div class="wrap page-head"><h1>角色</h1><p>點圖片可以看完整設定圖。每一句台詞都出自小說。</p></div>'
+    out = '<div class="wrap page-head"><h1>角色</h1><p>點圖片可以看完整立繪。每一句台詞都出自小說。</p></div>'
     out += '<section class="wrap" aria-label="主要角色"><div class="lead-list">' + "".join(person(p, True) for p in D.LEADS) + "</div></section>"
     for gid, name, desc, people in D.GROUPS:
         out += (f'<section class="wrap group" id="{gid}"><div class="head"><h2>{name}</h2><p>{e(desc)}</p></div>'
                 f'<div class="people">{"".join(person(p) for p in people)}</div></section>')
     later = ""
     for when, items in D.LATER:
-        rows = ""
-        for nm, tx, q in items:
-            qq = f'<blockquote>「{e(q[1])}」<cite><a href="read/ch{q[0]:02d}.html">{NOVEL[q[0]-1]["no"]}</a></cite></blockquote>' if q else ""
-            rows += f"<div><h3>{e(nm)}</h3><p>{e(tx)}</p>{qq}</div>"
-        later += f"<details><summary>{when}</summary><div class='later'>{rows}</div></details>"
+        later += f"<details><summary>{when}</summary><div class='people'>{''.join(person(p) for p in items)}</div></details>"
     out += f'<section class="wrap group"><div class="head"><h2>後來才登場的人</h2><p>展開會看到劇情，建議先讀到那一章。</p></div>{later}</section>'
     out += '<dialog id="sheet"><button type="button" aria-label="關閉">關閉</button><img alt=""></dialog>'
     page("characters.html", "角色｜時序紀行", "林予辰、艾莉絲、九條紫蘭，以及第七桌、學生會與教授們。", out, "cast")
@@ -283,6 +281,9 @@ def world():
         if p.get("echo"):
             a, b = p["echo"].split("：", 1)
             echoes += f'<tr><th scope="row"><a href="characters.html#{p["id"]}">{p["name"]}</a></th><td>{e(a)}</td><td>{e(b)}</td></tr>'
+    places = "".join(
+        f'<figure><a href="assets/img/scene/{k}.webp" data-sheet aria-label="放大{n}"><img src="assets/img/scene/{k}-s.webp" alt="{n}" loading="lazy" width="720" height="411"></a>'
+        f'<figcaption><strong>{n}</strong><span>{w}</span>{e(t)}</figcaption></figure>' for k, n, w, t in D.PLACES)
     body = f"""
 <div class="world-hero"><img src="assets/img/scene/c2.webp" alt="晨霧中的阿斯特拉國際時序學院"><div class="wrap"><h1>阿斯特拉國際時序學院</h1><p lang="en">Astra International Academy of Chronology</p></div></div>
 <section class="wrap split"><h2>一所負責照顧時間的學校</h2><div class="prose">
@@ -297,6 +298,8 @@ def world():
 <div class="scroll"><table class="depts"><thead><tr><th scope="col">學科</th><th scope="col">科線</th><th scope="col">研究什麼</th><th scope="col">主任</th></tr></thead><tbody>{depts}</tbody></table></div></section>
 <section class="wrap split"><h2>兩件白色禮袍</h2><div class="prose"><p>學生會長與風紀委員長穿的是象牙白。會長的時序刻紋是金色，右肩披著短披肩，別著家族的白鷹。風紀委員長的刻紋是銀色，左臂有黑底銀紋的臂章，側襬可以固定，方便執勤。</p>
 <p>兩件禮袍地位並列。至於一般學生，能力再亮眼也不會自動換裝，特授術裝必須通過審查，而且不會帶來額外的權力。</p></div></section>
+<section class="wrap" id="places"><div class="head"><h2>他們去過的地方</h2><p>照故事的順序。點圖片可以放大。</p></div><div class="places">{places}</div></section>
+<dialog id="sheet"><button type="button" aria-label="關閉">關閉</button><img alt=""></dialog>
 """
     page("world.html", "世界｜時序紀行", "阿斯特拉國際時序學院、契約與殘響、六個學科。", body, "world")
 
