@@ -183,6 +183,10 @@ figcaption strong{display:block;font:600 18px/1.6 var(--serif);margin-top:12px;c
 .motto{font:600 20px/1.7 var(--serif);color:#e9e6da;margin-bottom:20px}
 .motto span{display:block;font-size:14px;font-weight:400;color:#a3a9b8;font-style:italic}
 
+.totop{display:inline-block;margin-bottom:36px;padding:10px 26px;border:1px solid #4a5268;border-radius:3px;color:#e9e6da;font-size:15px;text-decoration:none}
+.totop::before{content:"";display:inline-block;width:8px;height:8px;border:solid currentColor;border-width:2px 0 0 2px;transform:translateY(2px) rotate(45deg);margin-right:12px}
+.totop:hover{border-color:#d8b46a;color:#d8b46a}
+
 /* 閱讀頁：每章的顏色來自故事發生的地方 */
 .read{background:var(--paper);color:var(--ink)}
 .read .top{color:var(--cover-ink)}

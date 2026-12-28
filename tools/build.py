@@ -61,6 +61,7 @@ def page(path, title, desc, body, active="", depth=0, cls="", style="", script="
 {body}
 </main>
 <footer class="foot">
+<p><a class="totop" href="#top">回頁首</a></p>
 <p class="motto">我們守護時間，卻不擁有未來。<span lang="la">Tempus custodimus, futurum non possidemus.</span></p>
 <p>《時序紀行 CHRONICLE ZERO》原作 水江結菜。影像、配音與歌曲以 AI 工具製作。故事中的歷史事件與人物經過架空改編。</p>
 </footer>
@@ -74,13 +75,13 @@ def page(path, title, desc, body, active="", depth=0, cls="", style="", script="
 
 
 # ── 路線圖 ────────────────────────────────────────────
-LANES = ["台北 1996", "台北", "柏林", "德勒斯登", "大阪", "京都"]
+LANES = ["台北 1996", "台北", "柏林", "德勒斯登", "大阪", "京都", "彥根"]
 # 每章的停靠點：(章內位置 -0.5~0.5, 路線)
 MAIN = [(1, -.3, 1), (1, .2, 2), (2, 0, 2), (3, 0, 2), (4, 0, 2), (5, 0, 2), (6, -.25, 2), (6, .25, 0),
         (7, 0, 0), (8, -.25, 2), (8, .1, 2), (9, 0, 2), (10, -.36, 2), (10, 0, 3), (10, .36, 5),
-        (11, 0, 5), (12, 0, 5), (13, 0, 5), (14, 0, 5)]
+        (11, 0, 5), (12, 0, 5), (13, 0, 5), (14, 0, 5), (15, 0, 5)]
 PAST = ' class="past"'
-SIDE = [(9, -.25, 4), (9, .25, 5)]
+SIDE = [[(9, -.25, 4), (9, .25, 5)], [(15, -.25, 5), (15, .25, 6)]]
 
 
 def curve(points, vertical):
@@ -105,22 +106,22 @@ def route():
     X = lambda c, o: 120 + (c - .5 + o) * 1000 / n_ch
     Y = lambda l: 28 + l * 46
     m = [(X(c, o), Y(l)) for c, o, l in MAIN]
-    s = [(X(c, o), Y(l)) for c, o, l in SIDE]
+    s = [[(X(c, o), Y(l)) for c, o, l in g] for g in SIDE]
     lanes = "".join(
         f'<line x1="120" x2="1120" y1="{Y(i)}" y2="{Y(i)}"{PAST if i == 0 else ""}/>'
         f'<text x="0" y="{Y(i) + 5}">{n}</text>' for i, n in enumerate(LANES))
     dots = lambda pts, r: "".join(f'<circle cx="{x:g}" cy="{y:g}" r="{r}"/>' for x, y in pts)
-    svg = (f'<svg class="map" viewBox="0 0 1120 286" aria-hidden="true"><g class="lanes">{lanes}</g>'
-           f'<g class="side"><path d="{curve(s, False)}"/>{dots(s, 5)}</g>'
+    svg = (f'<svg class="map" viewBox="0 0 1120 332" aria-hidden="true"><g class="lanes">{lanes}</g>'
+           f'<g class="side">{"".join(f'<path d="{curve(g, False)}"/>{dots(g, 5)}' for g in s)}</g>'
            f'<g class="main"><path d="{curve(m, False)}"/>{dots(m, 6.5)}</g></svg>')
     # 手機：直向，每章一列
-    VX = lambda l: 8 + l * 15
+    VX = lambda l: 8 + l * 12.5
     VY = lambda c, o: (c - .5 + o) * 100
     vm = [(VX(l), VY(c, o)) for c, o, l in MAIN]
-    vs = [(VX(l), VY(c, o)) for c, o, l in SIDE]
+    vs = [[(VX(l), VY(c, o)) for c, o, l in g] for g in SIDE]
     vsvg = (f'<svg class="vmap" viewBox="0 0 91 {n_ch * 100}" preserveAspectRatio="none" aria-hidden="true"><g class="lanes">'
-            + "".join(f'<line x1="{VX(i)}" x2="{VX(i)}" y1="0" y2="{n_ch * 100}"{PAST if i == 0 else ""}/>' for i in range(6))
-            + f'</g><g class="side"><path d="{curve(vs, True)}"/>{dots(vs, 4)}</g>'
+            + "".join(f'<line x1="{VX(i)}" x2="{VX(i)}" y1="0" y2="{n_ch * 100}"{PAST if i == 0 else ""}/>' for i in range(len(LANES)))
+            + f'</g><g class="side">{"".join(f'<path d="{curve(g, True)}"/>{dots(g, 4)}' for g in vs)}</g>'
               f'<g class="main"><path d="{curve(vm, True)}"/>{dots(vm, 5)}</g></svg>')
     items = ""
     for i, (n, c) in enumerate(zip(NOVEL, D.CHAPTERS), 1):
@@ -164,7 +165,7 @@ def home():
 </section>
 
 <section class="wrap" id="route">
-<div class="head"><h2>十四章，與他們去過的地方</h2>
+<div class="head"><h2>十五章，與他們去過的地方</h2>
 <p>目前連載到{NOVEL[-1]["no"]}，約 {total // 10000} 萬字，全文都可以在這裡讀。</p></div>
 {route()}
 <p class="legend"><span class="k1"></span>予辰的行程<span class="k2"></span>同一時間的日本</p>
