@@ -399,7 +399,7 @@ LATER = [
         dict(id="fuhao", name="婦好", latin="Fu Hao", role="千菊的契約殘響", home="商",
              text="提得起青銅鉞，在廚房裡卻會被千菊一句「不行」擋下來。術式「商鉞・鎮界」守住已經確認的位置。",
              quote=(12, "那是因為他長高了，仍然把自己縮得像個小孩。")),
-        dict(id="dongzhen", name="近衛冬真", latin="Konoe", role="東京近衛家外務聯絡", home="日本東京",
+        dict(id="dongzhen", name="近衛冬真", role="東京近衛家外務聯絡", home="日本東京",
              text="三十多歲，穿著總是格外整齊。第一次開會就把四個版本的文件分得清清楚楚。目前只出現在白梅沒寄出的那封信裡。"),
         dict(id="yanzhi", name="沈硯之", latin="Shen Yanzhi", role="敵方契約者",
              echo="毛利元就",
