@@ -203,15 +203,31 @@ def para(t):
     return f"<p{cls}>{e(t)}</p>"
 
 
+def illust(k, alt):
+    return (f'<figure class="illust"><a href="../assets/img/scene/{k}.webp" data-sheet aria-label="放大插圖">'
+            f'<img src="../assets/img/scene/{k}.webp" alt="{e(alt)}" loading="lazy" width="1216" height="704"></a></figure>')
+
+
 def reader():
     n_all = len(NOVEL)
     for i, (n, c) in enumerate(zip(NOVEL, D.CHAPTERS), 1):
         words = sum(len(p) for s in n["sections"] for p in s["p"])
         toc, secs = "", ""
+        # 每張插圖只放在第一個符合的段落後面；圖檔還沒有就先不放
+        left = [x for x in D.ILLUST if x[0] == i and (ROOT / f"assets/img/scene/{x[2]}.webp").exists()]
+
+        def pop(p):
+            hit = [x for x in left if p.startswith(x[1])]
+            for x in hit:
+                left.remove(x)
+            return [(k, alt) for _, _, k, alt in hit]
+
         for j, s in enumerate(n["sections"], 1):
             num, title = re.match(r"(\d+)\s*(.*)", s["title"]).groups()
             toc += f'<li><a href="#s{j}">{e(title)}</a></li>'
-            secs += f'<section id="s{j}"><h2><span>{int(num)}</span>{e(title)}</h2>{"".join(map(para, s["p"]))}</section>\n'
+            ps = "".join(para(p) + "".join(illust(k, alt) for k, alt in pop(p)) for p in s["p"])
+            secs += f'<section id="s{j}"><h2><span>{int(num)}</span>{e(title)}</h2>{ps}</section>\n'
+        assert not left, f"第{i}章的插圖找不到段落：{left}"
         epi = "".join(f"<blockquote>{e(q.strip('「」'))}</blockquote>" for q in n["epigraph"])
         fig = f'<img src="../assets/img/scene/{c["img"]}.webp" alt="{e(c["alt"])}">' if c["img"] else ""
         prev = f'<a rel="prev" href="ch{i-1:02d}.html"><span>上一章</span>{e(NOVEL[i-2]["title"])}</a>' if i > 1 else "<span></span>"
@@ -238,6 +254,7 @@ def reader():
 <article class="text" data-ch="{i}" data-title="{e(n["no"] + " " + n["title"])}">
 {secs}</article>
 <nav class="pn" aria-label="章節切換">{prev}{nxt}</nav>
+<dialog id="sheet"><button type="button" aria-label="關閉">關閉</button><img alt=""></dialog>
 """
         style = ";".join(f"--{k.replace('_', '-')}:{c[k]}" for k in ("paper", "ink", "accent", "cover", "cover_ink"))
         page(f"read/ch{i:02d}.html", f'{n["no"]}　{n["title"]}｜時序紀行', c["blurb"], body, "story", 1,

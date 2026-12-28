@@ -226,6 +226,9 @@ figcaption strong{display:block;font:600 18px/1.6 var(--serif);margin-top:12px;c
 .text h2{font-size:1.45em;margin-bottom:1.1em}
 .text h2 span{display:block;font:500 15px/1.6 var(--sans);color:var(--accent)}
 .text p{margin-bottom:.95em;text-align:justify}
+.illust{margin:2.2em calc(var(--pad)*-.5)}
+.illust a{display:block}
+.illust img{display:block;width:100%;height:auto;border-radius:3px}
 .text .note,.text .echo{color:color-mix(in srgb,var(--ink) 55%,var(--accent))}
 .text .brk{text-align:center}
 .pn{max-width:1200px;margin:auto;padding:32px var(--pad) 88px;display:flex;justify-content:space-between;gap:24px}
