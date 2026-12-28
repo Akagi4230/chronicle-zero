@@ -216,11 +216,13 @@ def reader():
         prev = f'<a rel="prev" href="ch{i-1:02d}.html"><span>上一章</span>{e(NOVEL[i-2]["title"])}</a>' if i > 1 else "<span></span>"
         nxt = (f'<a rel="next" href="ch{i+1:02d}.html"><span>下一章</span>{e(NOVEL[i]["title"])}</a>' if i < n_all
                else '<a rel="next" href="../index.html#route"><span>目前連載到這裡</span>回到目錄</a>')
+        # 太長的章名在逗號後換行，直排時才不會剩一個字落單
+        lines = e(n["title"]).replace("，", "，<br>") if len(n["title"]) > 10 else e(n["title"])
         body = f"""
 <div class="cover{'' if fig else ' plain'}">
 {fig}
 <div class="cover-in">
-<h1><span class="no">{n["no"]}</span>{e(n["title"])}</h1>
+<h1><span class="no">{n["no"]}</span>{lines}</h1>
 <div class="cover-side">{epi}<p class="meta">{e(c["when"])}<br>{e(c["where"])}<br>約 {round(words, -3) // 1000 / 10:g} 萬字</p></div>
 </div>
 </div>
