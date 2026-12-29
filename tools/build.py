@@ -25,7 +25,7 @@ EN = dict(skip="Skip to content", brand="CHRONICLE ZERO", menu="Main menu", top=
           motto="We guard time, yet the future is not ours to own.",
           credit='<span lang="zh-Hant">《時序紀行 CHRONICLE ZERO》</span> by <span lang="zh-Hant">水江結菜</span>, originally written in Traditional Chinese. '
                  "Images, voices and songs were made with AI tools. The historical events and figures in the story are fictionalized.")
-EN_NAV = dict(story="Story", cast="Characters", world="World", media="Media")
+EN_NAV = dict(story="Story", cast="Characters", world="World", gallery="Art", media="Media")
 
 
 def check_quotes():
@@ -40,7 +40,7 @@ def check_quotes():
 def page(path, title, desc, body, active="", depth=0, cls="", style="", script="", og="assets/img/og.jpg", lang="zh-Hant"):
     up = "../" * depth
     nav = [("index.html#route", "故事", "story"), ("characters.html", "角色", "cast"),
-           ("world.html", "世界", "world"), ("media.html", "影音", "media")]
+           ("world.html", "世界", "world"), ("gallery.html", "插圖", "gallery"), ("media.html", "影音", "media")]
     links = "".join(f'<a href="{up}{h}"{CUR if k == active else ""}>{t}</a>' for h, t, k in nav)
     if lang == "en":
         links = "".join(f'<a href="{up[3:]}{h}"{CUR if k == active else ""}>{EN_NAV[k]}</a>' for h, t, k in nav)
@@ -232,7 +232,7 @@ def para(t):
 
 
 def illust(k, alt, up="../", label="放大插圖"):
-    return (f'<figure class="illust"><a href="{up}assets/img/scene/{k}.webp" data-sheet aria-label="{label}">'
+    return (f'<figure class="illust" id="{k}"><a href="{up}assets/img/scene/{k}.webp" data-sheet aria-label="{label}">'
             f'<img src="{up}assets/img/scene/{k}.webp" alt="{e(alt)}" loading="lazy" width="1216" height="704"></a></figure>')
 
 
@@ -361,6 +361,32 @@ def world():
     page("world.html", "世界｜時序紀行", "阿斯特拉國際時序學院、契約與殘響、六個學科。", body, "world")
 
 
+# ── 插圖 ─────────────────────────────────────────────
+def gallery():
+    out, total = "", 0
+    for i, n in enumerate(NOVEL, 1):
+        pics = [x for x in D.ILLUST if x[0] == i and (ROOT / f"assets/img/scene/{x[2]}.webp").exists()]
+        # 依內文出現的順序排
+        ps = [p for s in n["sections"] for p in s["p"]]
+        pics.sort(key=lambda x: next(j for j, p in enumerate(ps) if p.startswith(x[1])))
+        if not pics:
+            continue
+        total += len(pics)
+        figs = "".join(gallery_item(k, alt, f"read/ch{i:02d}.html#{k}", "看這一段") for _, _, k, alt in pics)
+        out += (f'<section class="wrap group" id="ch{i}"><div class="head"><h2><span class="no">{n["no"]}</span>{e(n["title"])}</h2></div>'
+                f'<div class="places arts">{figs}</div></section>')
+    jump = "".join(f'<a href="#ch{i}">{n["no"]}</a>' for i, n in enumerate(NOVEL, 1) if f'id="ch{i}"' in out)
+    head = (f'<div class="wrap page-head"><h1>插圖</h1><p>小說裡的 {total} 張插圖，照章節排列。點圖片可以放大，還沒讀到的章節可能會有劇情。</p>'
+            f'<nav class="jump" aria-label="章節">{jump}</nav></div>')
+    page("gallery.html", "插圖｜時序紀行", "《時序紀行》全部小說插圖，照章節排列。",
+         head + out + '<dialog id="sheet"><button type="button" aria-label="關閉">關閉</button><img alt=""></dialog>', "gallery")
+
+
+def gallery_item(k, alt, link, label, up="", zoom="放大插圖"):
+    return (f'<figure><a href="{up}assets/img/scene/{k}.webp" data-sheet aria-label="{zoom}"><img src="{up}assets/img/scene/{k}-s.webp" alt="{e(alt)}" '
+            f'loading="lazy" width="720" height="417"></a><figcaption>{e(alt)}<a href="{link}">{label}</a></figcaption></figure>')
+
+
 # ── 影音 ─────────────────────────────────────────────
 def lyrics():
     songs, cur = [], None
@@ -401,7 +427,7 @@ def media():
 
 if __name__ == "__main__":
     check_quotes()
-    home(); reader(); characters(); world(); media()
+    home(); reader(); characters(); world(); gallery(); media()
     build_en.build(sys.modules[__name__])
     (OUT / ".nojekyll").touch()
     print("built", len(list(OUT.rglob("*.html"))), "pages")

@@ -236,6 +236,19 @@ def build(B):
 {sheet}
 """, "world", 1, lang="en")
 
+    # 插圖
+    out, total = "", 0
+    for i in range(1, N_EN + 1):
+        ps = [p for s in NOVEL[i - 1]["sections"] for p in s["p"]]
+        pics = sorted((x for x in D.ILLUST if x[0] == i), key=lambda x: next(j for j, p in enumerate(ps) if p.startswith(x[1])))
+        total += len(pics)
+        figs = "".join(B.gallery_item(x[2], curly(S.ILLUST[x[2]]), f"read/ch{i:02d}.html#{x[2]}", "Go to this scene", "../", "Enlarge illustration") for x in pics)
+        out += (f'<section class="wrap group" id="ch{i}"><div class="head"><h2><span class="no">Chapter {i}</span>{T(S.TITLES[i - 1])}</h2></div>'
+                f'<div class="places arts">{figs}</div></section>')
+    page("en/gallery.html", "Art | CHRONICLE ZERO", "Illustrations from the novel, chapter by chapter.",
+         f'<div class="wrap page-head"><h1>Illustrations</h1><p>The {total} illustrations from the first {N_EN} chapters. Select a picture to enlarge it. '
+         f'The later chapters, and their illustrations, are on the <a href="../gallery.html" hreflang="zh-Hant">Chinese page</a>.</p></div>{out}{sheet}', "gallery", 1, lang="en")
+
     # 影音
     songs = B.lyrics()
     ly = []
