@@ -116,7 +116,7 @@ PLACES = {
     "gion": ("Gion", "Kyoto, Japan", "Stone paving, wooden townhouses, and a small shop that sells sweet red bean soup. The mochi is very hot."),
     "kamogawa": ("The Kamo River", "Kyoto, Japan", "The promise with no deadline and no grade was made beside this river."),
     "honnoji": ("The Artificial Layer of History", "Somewhere in Kyoto, without a sky", "One bed, one lamp, nine contractors with their Echoes, and a red reflection in the distance."),
-    "oldyard": ("The Courtyard of the Old Wing", "Astra", "A winter afternoon, and six crooked little snowmen in a row. One of them is meant for somebody who isn't back yet."),
+    "oldyard": ("The Courtyard of the Old Wing", "Astra", "A winter afternoon, and a row of crooked little snowmen. One of them is meant for somebody who isn't back yet."),
     "kyoto1582": ("Kyoto, 1582", "An artificial layer of history, overlapping today's Kyoto", "No sun, no wind, and nobody living there. At the end of the street stands Honnō-ji."),
     "honnoji-in": ("The Blood Prison of Honnō-ji", "Deep inside the temple", "Lanterns that lower themselves, corridors over a lake of blood, and a voice that keeps calling people home."),
     "hiei": ("Mount Hiei", "Kyoto, Japan", "Cedars, deep snow, and a path that suddenly leads nowhere."),
