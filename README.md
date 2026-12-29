@@ -10,6 +10,7 @@
 - `content/novel.json`：小說正文（不含創作者附錄）
 - `content/data.py`：章節介紹、角色、世界觀文案與每章配色
 - `content/en/`：英文版文案、角色介紹與第一至五章正文（逐段對齊中文）
+- `content/comic/`：漫畫每一話的分鏡與台詞；圖放在 `assets/img/comic/`，由 `tools/build_comic.py` 排成頁面
 - `content/lyrics.md`：片頭曲與片尾曲歌詞
 - `tools/build.py`：把 `content/` 產生成網頁（英文版由 `tools/build_en.py` 產生到 `en/`）
 

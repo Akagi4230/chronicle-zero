@@ -9,6 +9,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "content"))
 import data as D  # noqa: E402
+import build_comic  # noqa: E402
 import build_en  # noqa: E402
 
 OUT = ROOT
@@ -40,18 +41,18 @@ def check_quotes():
 def page(path, title, desc, body, active="", depth=0, cls="", style="", script="", og="assets/img/og.jpg", lang="zh-Hant"):
     up = "../" * depth
     nav = [("index.html#route", "故事", "story"), ("characters.html", "角色", "cast"),
-           ("world.html", "世界", "world"), ("gallery.html", "插圖", "gallery"), ("media.html", "影音", "media")]
+           ("world.html", "世界", "world"), ("comic.html", "漫畫", "comic"), ("gallery.html", "插圖", "gallery"), ("media.html", "影音", "media")]
     links = "".join(f'<a href="{up}{h}"{CUR if k == active else ""}>{t}</a>' for h, t, k in nav)
-    if lang == "en":
-        links = "".join(f'<a href="{up[3:]}{h}"{CUR if k == active else ""}>{EN_NAV[k]}</a>' for h, t, k in nav)
+    if lang == "en":  # 漫畫只有中文
+        links = "".join(f'<a href="{up[3:]}{h}"{CUR if k == active else ""}>{EN_NAV[k]}</a>' for h, t, k in nav if k in EN_NAV)
     # 另一個語言的同一頁；還沒翻譯的章節連到英文版的目錄
     m = re.search(r"read/ch(\d+)", path)
-    other = path[3:] if lang == "en" else "en/index.html#route" if m and int(m[1]) > build_en.N_EN else f"en/{path}"
+    other = path[3:] if lang == "en" else "en/index.html#route" if m and int(m[1]) > build_en.N_EN else "en/index.html" if path.startswith("comic") else f"en/{path}"
     switch = (f'<a class="lang" href="{up}{other}" lang="zh-Hant" hreflang="zh-Hant">中文</a>' if lang == "en"
               else f'<a class="lang" href="{up}{other}" lang="en" hreflang="en" aria-label="English version">EN</a>')
     clean = lambda x: D.SITE + re.sub(r"index\.html$", "", x)
     url = clean(path)
-    alt = "" if "#" in other else (f'<link rel="alternate" hreflang="{lang}" href="{url}">\n'
+    alt = "" if "#" in other or path.startswith("comic") else (f'<link rel="alternate" hreflang="{lang}" href="{url}">\n'
                                    f'<link rel="alternate" hreflang="{"zh-Hant" if lang == "en" else "en"}" href="{clean(other)}">\n')
     t = EN if lang == "en" else ZH
     root = up[3:] if lang == "en" else up
@@ -429,6 +430,7 @@ def media():
 if __name__ == "__main__":
     check_quotes()
     home(); reader(); characters(); world(); gallery(); media()
+    build_comic.build(sys.modules[__name__])
     build_en.build(sys.modules[__name__])
     (OUT / ".nojekyll").touch()
     print("built", len(list(OUT.rglob("*.html"))), "pages")
