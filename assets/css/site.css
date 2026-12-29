@@ -320,3 +320,6 @@ html:lang(en) .hero p{letter-spacing:.02em}
 .illust{scroll-margin-top:70px}
 @media(max-width:480px){.top nav{gap:0}.top nav a{padding:8px 5px}.top .lang{padding:3px 5px}}
 .page-head+.group{margin-top:56px}
+.top nav a{white-space:nowrap}
+@media(max-width:480px){.top{gap:8px}.top nav a{padding:8px 3px;font-size:14px}.top .lang{padding:3px 5px}}
+@media(max-width:385px){.top .brand span{display:none}}
