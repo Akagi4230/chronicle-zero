@@ -4,6 +4,8 @@
   const load = k => { try { return JSON.parse(localStorage.getItem(k)) || {}; } catch { return {}; } };
   const save = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* 私密瀏覽 */ } };
 
+  const en = document.documentElement.lang === 'en', LAST = en ? 'cz-last-en' : 'cz-last';
+
   // 首頁：背景影片、路線圖說明、繼續閱讀
   const hero = $('.hero video');
   if (hero && matchMedia('(prefers-reduced-motion: reduce)').matches) { hero.removeAttribute('autoplay'); hero.pause(); }
@@ -18,10 +20,10 @@
     stops.forEach(a => { a.addEventListener('mouseenter', () => show(a)); a.addEventListener('focus', () => show(a)); });
     show(stops[0]);
   }
-  const start = $('#start'), last = load('cz-last');
+  const start = $('#start'), last = load(LAST);
   if (start && Number.isInteger(last.ch) && last.ch >= 1 && last.ch <= $$('.stops a').length) {
     start.href = `read/ch${String(last.ch).padStart(2, '0')}.html#resume`;
-    start.textContent = `繼續讀${last.no || ''}`;
+    start.textContent = en ? `Continue ${last.no || ''}` : `繼續讀${last.no || ''}`;
   }
 
   // 影片與歌曲：一次只播一個
@@ -49,7 +51,7 @@
   if (!text) return;
   const root = document.documentElement, pref = load('cz-read');
   const night = $('#theme'), isNight = () => root.dataset.theme ? root.dataset.theme === 'night' : document.body.classList.contains('night-paper');
-  const label = () => { night.textContent = isNight() ? '日間' : '夜間'; night.setAttribute('aria-pressed', isNight()); };
+  const label = () => { night.textContent = isNight() ? (en ? 'Day' : '日間') : (en ? 'Night' : '夜間'); night.setAttribute('aria-pressed', isNight()); };
   night.addEventListener('click', () => { pref.theme = root.dataset.theme = isNight() ? 'day' : 'night'; save('cz-read', pref); label(); });
   label();
 
@@ -77,7 +79,7 @@
     if (r.top > 0) return;
     const s = secs.filter(x => x.getBoundingClientRect().top < 120).pop();
     if (s) here.textContent = $('h2', s).lastChild.textContent;
-    save('cz-last', { ch, no: text.dataset.title.split(' ')[0], p: topPara() });
+    save(LAST, { ch, no: text.dataset.no || text.dataset.title.split(' ')[0], p: topPara() });
   };
   addEventListener('scroll', () => { if (!tick) { tick = true; requestAnimationFrame(update); } }, { passive: true });
   if (location.hash === '#resume') {

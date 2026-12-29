@@ -9,12 +9,23 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "content"))
 import data as D  # noqa: E402
+import build_en  # noqa: E402
 
 OUT = ROOT
 NOVEL = json.loads((ROOT / "content/novel.json").read_text("utf-8"))
 CUR = ' aria-current="page"'
 FONTS = ("https://fonts.googleapis.com/css2?family=Cinzel:wght@500&family=Noto+Sans+TC:wght@400;500;700"
          "&family=Noto+Serif+TC:wght@400;600;900&display=swap")
+
+EN_FONTS = FONTS.replace("css2?", "css2?family=Noto+Serif:wght@400;600;900&family=Noto+Sans:wght@400;500;700&")
+
+ZH = dict(skip="跳到內容", brand="時序紀行", menu="主選單", top="回頁首", motto="我們守護時間，卻不擁有未來。",
+          credit="《時序紀行 CHRONICLE ZERO》原作 水江結菜。影像、配音與歌曲以 AI 工具製作。故事中的歷史事件與人物經過架空改編。")
+EN = dict(skip="Skip to content", brand="CHRONICLE ZERO", menu="Main menu", top="Back to top",
+          motto="We guard time, yet the future is not ours to own.",
+          credit='<span lang="zh-Hant">《時序紀行 CHRONICLE ZERO》</span> by <span lang="zh-Hant">水江結菜</span>, originally written in Traditional Chinese. '
+                 "Images, voices and songs were made with AI tools. The historical events and figures in the story are fictionalized.")
+EN_NAV = dict(story="Story", cast="Characters", world="World", media="Media")
 
 
 def check_quotes():
@@ -26,14 +37,26 @@ def check_quotes():
         assert text in body, f"第{ch}章找不到台詞：{text}"
 
 
-def page(path, title, desc, body, active="", depth=0, cls="", style="", script="", og="assets/img/og.jpg"):
+def page(path, title, desc, body, active="", depth=0, cls="", style="", script="", og="assets/img/og.jpg", lang="zh-Hant"):
     up = "../" * depth
     nav = [("index.html#route", "故事", "story"), ("characters.html", "角色", "cast"),
            ("world.html", "世界", "world"), ("media.html", "影音", "media")]
     links = "".join(f'<a href="{up}{h}"{CUR if k == active else ""}>{t}</a>' for h, t, k in nav)
-    url = D.SITE + ("" if path == "index.html" else path)
+    if lang == "en":
+        links = "".join(f'<a href="{up[3:]}{h}"{CUR if k == active else ""}>{EN_NAV[k]}</a>' for h, t, k in nav)
+    # 另一個語言的同一頁；還沒翻譯的章節連到英文版的目錄
+    m = re.search(r"read/ch(\d+)", path)
+    other = path[3:] if lang == "en" else "en/index.html#route" if m and int(m[1]) > build_en.N_EN else f"en/{path}"
+    switch = (f'<a class="lang" href="{up}{other}" lang="zh-Hant" hreflang="zh-Hant">中文</a>' if lang == "en"
+              else f'<a class="lang" href="{up}{other}" lang="en" hreflang="en" aria-label="English version">EN</a>')
+    clean = lambda x: D.SITE + re.sub(r"index\.html$", "", x)
+    url = clean(path)
+    alt = "" if "#" in other else (f'<link rel="alternate" hreflang="{lang}" href="{url}">\n'
+                                   f'<link rel="alternate" hreflang="{"zh-Hant" if lang == "en" else "en"}" href="{clean(other)}">\n')
+    t = EN if lang == "en" else ZH
+    root = up[3:] if lang == "en" else up
     html = f"""<!doctype html>
-<html lang="zh-Hant">
+<html lang="{lang}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -48,22 +71,22 @@ def page(path, title, desc, body, active="", depth=0, cls="", style="", script="
 <link rel="icon" href="{up}assets/img/mark.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="{FONTS}">
+<link rel="stylesheet" href="{EN_FONTS if lang == "en" else FONTS}">
 <link rel="stylesheet" href="{up}assets/css/site.css">
-{script}</head>
+{alt}{script}</head>
 <body class="{cls}"{f' style="{style}"' if style else ""}>
-<a class="skip" href="#main">跳到內容</a>
+<a class="skip" href="#main">{t["skip"]}</a>
 <header class="top">
-<a class="brand" href="{up}index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 4.5v2M12 17.5v2M4.5 12h2M17.5 12h2"/></svg>時序紀行</a>
-<nav aria-label="主選單">{links}</nav>
+<a class="brand" href="{root}index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 4.5v2M12 17.5v2M4.5 12h2M17.5 12h2"/></svg><span>{t["brand"]}</span></a>
+<nav aria-label="{t["menu"]}">{links}{switch}</nav>
 </header>
 <main id="main">
 {body}
 </main>
 <footer class="foot">
-<p><a class="totop" href="#top">回頁首</a></p>
-<p class="motto">我們守護時間，卻不擁有未來。<span lang="la">Tempus custodimus, futurum non possidemus.</span></p>
-<p>《時序紀行 CHRONICLE ZERO》原作 水江結菜。影像、配音與歌曲以 AI 工具製作。故事中的歷史事件與人物經過架空改編。</p>
+<p><a class="totop" href="#top">{t["top"]}</a></p>
+<p class="motto">{t["motto"]}<span lang="la">Tempus custodimus, futurum non possidemus.</span></p>
+<p>{t["credit"]}</p>
 </footer>
 <script src="{up}assets/js/site.js" defer></script>
 </body>
@@ -101,7 +124,7 @@ def curve(points, vertical):
     return d
 
 
-def route():
+def route(lanes_=LANES, stops=None):
     # 桌機：橫向，每章一欄，對齊下方的章名
     n_ch = len(NOVEL)
     X = lambda c, o: 120 + (c - .5 + o) * 1000 / n_ch
@@ -110,7 +133,7 @@ def route():
     s = [[(X(c, o), Y(l)) for c, o, l in g] for g in SIDE]
     lanes = "".join(
         f'<line x1="120" x2="1120" y1="{Y(i)}" y2="{Y(i)}"{PAST if i == 0 else ""}/>'
-        f'<text x="0" y="{Y(i) + 5}">{n}</text>' for i, n in enumerate(LANES))
+        f'<text x="0" y="{Y(i) + 5}">{n}</text>' for i, n in enumerate(lanes_))
     dots = lambda pts, r: "".join(f'<circle cx="{x:g}" cy="{y:g}" r="{r}"/>' for x, y in pts)
     svg = (f'<svg class="map" viewBox="0 0 1120 378" aria-hidden="true"><g class="lanes">{lanes}</g>'
            f'<g class="side">{"".join(f'<path d="{curve(g, False)}"/>{dots(g, 5)}' for g in s)}</g>'
@@ -124,12 +147,13 @@ def route():
             + "".join(f'<line x1="{VX(i)}" x2="{VX(i)}" y1="0" y2="{n_ch * 100}"{PAST if i == 0 else ""}/>' for i in range(len(LANES)))
             + f'</g><g class="side">{"".join(f'<path d="{curve(g, True)}"/>{dots(g, 4)}' for g in vs)}</g>'
               f'<g class="main"><path d="{curve(vm, True)}"/>{dots(vm, 5)}</g></svg>')
-    items = ""
-    for i, (n, c) in enumerate(zip(NOVEL, D.CHAPTERS), 1):
-        items += (f'<li><a href="read/ch{i:02d}.html" data-blurb="{e(c["blurb"])}" data-when="{e(c["when"])}" data-where="{e(c["where"])}">'
-                  f'<span class="no">{n["no"]}</span><strong>{e(n["title"])}</strong>'
-                  f'<span class="meta">{e(c["when"])}<br>{e(c["where"])}</span></a></li>')
-    f = D.CHAPTERS[0]
+    stops = stops or [dict(href=f"read/ch{i:02d}.html", no=n["no"], title=n["title"], when=c["when"], where=c["where"], blurb=c["blurb"], tag="", zh=False)
+                      for i, (n, c) in enumerate(zip(NOVEL, D.CHAPTERS), 1)]
+    items = "".join(
+        f'<li><a href="{x["href"]}"{' hreflang="zh-Hant"' if x["zh"] else ""} data-blurb="{e(x["blurb"])}" data-when="{e(x["when"])}" data-where="{e(x["where"])}">'
+        f'<span class="no">{x["no"]}{f'<em>{x["tag"]}</em>' if x["tag"] else ""}</span><strong>{e(x["title"])}</strong>'
+        f'<span class="meta">{e(x["when"])}<br>{e(x["where"])}</span></a></li>' for x in stops)
+    f = stops[0]
     return (f'<div class="route" style="--n:{n_ch}">{svg}<div class="stops">{vsvg}<ol>{items}</ol></div>'
             f'<div class="caption" id="caption" aria-hidden="true"><p class="meta">{e(f["when"])}　{e(f["where"])}</p><p>{e(f["blurb"])}</p></div></div>')
 
@@ -193,20 +217,20 @@ def home():
 PRE = "<script>try{var s=JSON.parse(localStorage.getItem('cz-read')||'{}');document.documentElement.dataset.size=s.size||2;if(s.theme)document.documentElement.dataset.theme=s.theme}catch(_){}</script>\n"
 
 
-def para(t):
-    cls = ""
+def para_class(t):
     if re.fullmatch(r"[\s＊*※・…—-]+", t):
-        cls = ' class="brk"'
-    elif t.startswith("——"):
-        cls = ' class="note"'
-    elif t.startswith("『"):
-        cls = ' class="echo"'
-    return f"<p{cls}>{e(t)}</p>"
+        return "brk"
+    return "note" if t.startswith("——") else "echo" if t.startswith("『") else ""
 
 
-def illust(k, alt):
-    return (f'<figure class="illust"><a href="../assets/img/scene/{k}.webp" data-sheet aria-label="放大插圖">'
-            f'<img src="../assets/img/scene/{k}.webp" alt="{e(alt)}" loading="lazy" width="1216" height="704"></a></figure>')
+def para(t):
+    cls = para_class(t)
+    return f'<p class="{cls}">{e(t)}</p>' if cls else f"<p>{e(t)}</p>"
+
+
+def illust(k, alt, up="../", label="放大插圖"):
+    return (f'<figure class="illust"><a href="{up}assets/img/scene/{k}.webp" data-sheet aria-label="{label}">'
+            f'<img src="{up}assets/img/scene/{k}.webp" alt="{e(alt)}" loading="lazy" width="1216" height="704"></a></figure>')
 
 
 def reader():
@@ -375,5 +399,6 @@ def media():
 if __name__ == "__main__":
     check_quotes()
     home(); reader(); characters(); world(); media()
+    build_en.build(sys.modules[__name__])
     (OUT / ".nojekyll").touch()
     print("built", len(list(OUT.rglob("*.html"))), "pages")
