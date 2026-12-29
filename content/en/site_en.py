@@ -8,10 +8,14 @@ TITLES = ["Next Stop: An Unknown Future", "The Academy Beyond the World", "A Bel
           "Beneath the Mountain Snow: The Demon Princess and the God of War",
           "New Year's Eve Bells, an Unsent Call for Help", "Lost by the Lake: A Picture Scroll of Hell",
           "Where the White Feathers Reach, the Long Night Goes On", "Thunderclouds Linger Beyond the Steam",
-          "The Last Cup of Tea, a Visitor at the Window"]
+          "The Last Cup of Tea, a Visitor at the Window",
+          "A Shadow Without a Name, a Road Home Unfinished", "The Blood-Red Capital and Those Who Never Came Home",
+          "The Maze of the Blood Prison, an Old Friend's Spear", "Embers of Shizugatake, the Return of the Red Spear",
+          "The Twin Blades of the Mori, a Blue Banner That Will Not Fall", "Fallen Blossoms Go Home; Where Is My Husband?",
+          "Old Grudges of Yamazaki, a Hundred Demons at the Gate"]
 
 NUM = ["One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten", "Eleven", "Twelve", "Thirteen",
-       "Fourteen", "Fifteen", "Sixteen", "Seventeen", "Eighteen", "Nineteen", "Twenty"]
+       "Fourteen", "Fifteen", "Sixteen", "Seventeen", "Eighteen", "Nineteen", "Twenty", "Twenty-One", "Twenty-Two", "Twenty-Three", "Twenty-Four", "Twenty-Five"]
 
 EPIGRAPHS = {
     2: "Only later did I understand that belonging is not a matter of finding a place where everyone approves of you. It is finding a group of people who know just how ordinary you are, and still keep a seat for you.",
@@ -60,6 +64,13 @@ CHAPTERS = [
      "The Konoe family's meeting goes on until late at night, and the only one they can send is a ninja with his crows. The next day the Kujo household decides to go for a bath. Konoe Tōma makes a very difficult phone call."),
     ("Jan 3, 2028", "Shiga and Kyoto", "",
      "Sakakibara Kageomi has a report he hasn't sent and two cups of fresh tea. In the Kujo living room, a strategist and a warrior are losing to a blue shell in front of the television. After dark, someone knocks on the window."),
+    ("Jan 3 – 4, 2028", "Berlin and Kyoto", "", "Six crooked little snowmen stand in the snow in Berlin, next to a shadow that does not belong to Alice. In Kyoto, twelve-year-old Konoe Yūshin comes after his runaway ninja and begins with a very deep bow. Then a second Kyoto appears on the map."),
+    ("Jan 4, 2028", "Kyoto, and an artificial layer of 1582", "", "The Kujo family decides to bring the missing home by itself. Chigiku fills her daughters' pockets with hand warmers, and five contractors walk into a Kyoto without a sun."),
+    ("Jan 4, 2028", "The blood prison of Honnō-ji", "", "After the battle at the gate, the party walks on among lanterns that lower themselves and a broken umbrella that can walk. A voice keeps calling people home."),
+    ("Jan 4, 2028", "The blood prison, and Yukimura's memories", "", "Shibata Katsuie leaves something he could not let go of to an old rival. Sasuke walks into Yukimura's memories four times. The fifth time Yu-Chen goes, and he has three minutes."),
+    ("Jan 4, 2028", "The blood prison of Honnō-ji", "", "Foxfire becomes a boat on a lake of blood. On the other shore wait a father and a son. Elsewhere, Yu-Chen is ordered to rest on the back of a crow."),
+    ("Jan 4, 2028", "The blood prison of Honnō-ji", "", "Somebody entrusts his last words to an opponent, and somebody remembers every place they went together. Shiran thinks of a fat horse that looked like a pig."),
+    ("Jan 4, 2028", "The stone garden of the blood prison", "", "The two parties meet again, and the sightseeing group on the crow keeps growing. Akechi Mitsuhide bars the way with an army of nameless ghosts."),
 ]
 
 RULES = [
@@ -105,6 +116,9 @@ PLACES = {
     "gion": ("Gion", "Kyoto, Japan", "Stone paving, wooden townhouses, and a small shop that sells sweet red bean soup. The mochi is very hot."),
     "kamogawa": ("The Kamo River", "Kyoto, Japan", "The promise with no deadline and no grade was made beside this river."),
     "honnoji": ("The Artificial Layer of History", "Somewhere in Kyoto, without a sky", "One bed, one lamp, nine contractors with their Echoes, and a red reflection in the distance."),
+    "oldyard": ("The Courtyard of the Old Wing", "Astra", "A winter afternoon, and six crooked little snowmen in a row. One of them is meant for somebody who isn't back yet."),
+    "kyoto1582": ("Kyoto, 1582", "An artificial layer of history, overlapping today's Kyoto", "No sun, no wind, and nobody living there. At the end of the street stands Honnō-ji."),
+    "honnoji-in": ("The Blood Prison of Honnō-ji", "Deep inside the temple", "Lanterns that lower themselves, corridors over a lake of blood, and a voice that keeps calling people home."),
     "hiei": ("Mount Hiei", "Kyoto, Japan", "Cedars, deep snow, and a path that suddenly leads nowhere."),
     "bishamon": ("Bishamonten of Ice", "Mount Hiei, in overlapping layers of history", "A pagoda in the left hand, a spear of ice in the right. This is no god descending. It is the power of Kenshin's contract."),
     "kurojo": ("Black Castle", "An artificial layer of history", "The black towers that rise behind Nobunaga. After he sheathed his sword, the shadow of the castle did not fade completely."),

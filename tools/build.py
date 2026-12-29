@@ -103,9 +103,10 @@ LANES = ["台北 1996", "台北", "柏林", "德勒斯登", "大阪", "京都", 
 MAIN = [(1, -.3, 1), (1, .2, 2), (2, 0, 2), (3, 0, 2), (4, 0, 2), (5, 0, 2), (6, -.25, 2), (6, .25, 0),
         (7, 0, 0), (8, -.25, 2), (8, .1, 2), (9, 0, 2), (10, -.36, 2), (10, 0, 3), (10, .36, 5),
         (11, 0, 5), (12, 0, 5), (13, 0, 5), (14, 0, 5), (15, 0, 5),
-        (16, 0, 5), (17, 0, 5), (18, 0, 5)]
+        (16, 0, 5), (17, 0, 5), (18, 0, 5),
+        (19, 0, 5), (20, 0, 5), (21, 0, 5), (22, 0, 5), (23, 0, 5), (24, 0, 5), (25, 0, 5)]
 PAST = ' class="past"'
-SIDE = [[(9, -.25, 4), (9, .25, 5)], [(15, -.25, 5), (15, .25, 6)], [(17, -.3, 7), (18, -.3, 7), (18, .05, 6), (18, .3, 5)]]
+SIDE = [[(9, -.25, 4), (9, .25, 5)], [(15, -.25, 5), (15, .25, 6)], [(17, -.3, 7), (18, -.3, 7), (18, .05, 6), (18, .3, 5)], [(19, -.3, 2), (19, .3, 5)]]
 
 
 def curve(points, vertical):
@@ -157,7 +158,7 @@ def route(lanes_=LANES, stops=None):
         f'<span class="no">{x["no"]}</span><strong>{e(x["title"])}</strong>'
         f'<span class="meta">{e(x["when"])}<br>{e(x["where"])}</span></a></li>' for x in stops)
     f = stops[0]
-    return (f'<div class="route" style="--n:{n_ch}">{svg}<div class="stops">{vsvg}<ol>{items}</ol></div>'
+    return (f'<div class="route{" many" if n_ch > 12 else ""}" style="--n:{n_ch}">{svg}<div class="stops">{vsvg}<ol>{items}</ol></div>'
             f'<div class="caption" id="caption" aria-hidden="true"><p class="meta">{e(f["when"])}　{e(f["where"])}</p><p>{e(f["blurb"])}</p></div></div>')
 
 
@@ -193,10 +194,10 @@ def home():
 </section>
 
 <section class="wrap" id="route">
-<div class="head"><h2>十八章，與他們去過的地方</h2>
+<div class="head"><h2>二十五章，與他們去過的地方</h2>
 <p>目前連載到{NOVEL[-1]["no"]}，約 {total // 10000} 萬字，全文都可以在這裡讀。</p></div>
 {route()}
-<p class="legend"><span class="k1"></span>予辰的行程<span class="k2"></span>同一時間的日本</p>
+<p class="legend"><span class="k1"></span>予辰的行程<span class="k2"></span>同一時間的其他地方</p>
 </section>
 
 <section class="dark cast-strip">
