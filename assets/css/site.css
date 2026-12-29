@@ -245,8 +245,8 @@ figcaption strong{display:block;font:600 18px/1.6 var(--serif);margin-top:12px;c
   .is-lead:nth-child(even) .pic{order:0}
   .map,.caption{display:none}
   .stops{position:relative}
-  .vmap{display:block;position:absolute;left:0;top:0;width:91px;height:calc(var(--n)*112px)}
-  .stops ol{display:block;padding:0 0 0 104px;margin:0}
+  .vmap{display:block;position:absolute;left:0;top:0;width:104px;height:calc(var(--n)*112px)}
+  .stops ol{display:block;padding:0 0 0 116px;margin:0}
   .stops li{height:112px}
   .stops a{align-items:flex-start;gap:2px;padding:0;justify-content:center;border:0}
   .stops a:hover,.stops a.on{background:none}

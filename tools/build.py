@@ -75,13 +75,14 @@ def page(path, title, desc, body, active="", depth=0, cls="", style="", script="
 
 
 # ── 路線圖 ────────────────────────────────────────────
-LANES = ["台北 1996", "台北", "柏林", "德勒斯登", "大阪", "京都", "彥根"]
+LANES = ["台北 1996", "台北", "柏林", "德勒斯登", "大阪", "京都", "彥根", "東京"]
 # 每章的停靠點：(章內位置 -0.5~0.5, 路線)
 MAIN = [(1, -.3, 1), (1, .2, 2), (2, 0, 2), (3, 0, 2), (4, 0, 2), (5, 0, 2), (6, -.25, 2), (6, .25, 0),
         (7, 0, 0), (8, -.25, 2), (8, .1, 2), (9, 0, 2), (10, -.36, 2), (10, 0, 3), (10, .36, 5),
-        (11, 0, 5), (12, 0, 5), (13, 0, 5), (14, 0, 5), (15, 0, 5)]
+        (11, 0, 5), (12, 0, 5), (13, 0, 5), (14, 0, 5), (15, 0, 5),
+        (16, 0, 5), (17, 0, 5), (18, 0, 5)]
 PAST = ' class="past"'
-SIDE = [[(9, -.25, 4), (9, .25, 5)], [(15, -.25, 5), (15, .25, 6)]]
+SIDE = [[(9, -.25, 4), (9, .25, 5)], [(15, -.25, 5), (15, .25, 6)], [(17, -.3, 7), (18, -.3, 7), (18, .05, 6), (18, .3, 5)]]
 
 
 def curve(points, vertical):
@@ -111,7 +112,7 @@ def route():
         f'<line x1="120" x2="1120" y1="{Y(i)}" y2="{Y(i)}"{PAST if i == 0 else ""}/>'
         f'<text x="0" y="{Y(i) + 5}">{n}</text>' for i, n in enumerate(LANES))
     dots = lambda pts, r: "".join(f'<circle cx="{x:g}" cy="{y:g}" r="{r}"/>' for x, y in pts)
-    svg = (f'<svg class="map" viewBox="0 0 1120 332" aria-hidden="true"><g class="lanes">{lanes}</g>'
+    svg = (f'<svg class="map" viewBox="0 0 1120 378" aria-hidden="true"><g class="lanes">{lanes}</g>'
            f'<g class="side">{"".join(f'<path d="{curve(g, False)}"/>{dots(g, 5)}' for g in s)}</g>'
            f'<g class="main"><path d="{curve(m, False)}"/>{dots(m, 6.5)}</g></svg>')
     # 手機：直向，每章一列
@@ -119,7 +120,7 @@ def route():
     VY = lambda c, o: (c - .5 + o) * 100
     vm = [(VX(l), VY(c, o)) for c, o, l in MAIN]
     vs = [[(VX(l), VY(c, o)) for c, o, l in g] for g in SIDE]
-    vsvg = (f'<svg class="vmap" viewBox="0 0 91 {n_ch * 100}" preserveAspectRatio="none" aria-hidden="true"><g class="lanes">'
+    vsvg = (f'<svg class="vmap" viewBox="0 0 104 {n_ch * 100}" preserveAspectRatio="none" aria-hidden="true"><g class="lanes">'
             + "".join(f'<line x1="{VX(i)}" x2="{VX(i)}" y1="0" y2="{n_ch * 100}"{PAST if i == 0 else ""}/>' for i in range(len(LANES)))
             + f'</g><g class="side">{"".join(f'<path d="{curve(g, True)}"/>{dots(g, 4)}' for g in vs)}</g>'
               f'<g class="main"><path d="{curve(vm, True)}"/>{dots(vm, 5)}</g></svg>')
@@ -144,7 +145,7 @@ def home():
 <video autoplay muted loop playsinline poster="assets/img/scene/z1.webp" aria-hidden="true"><source src="assets/media/hero.mp4" type="video/mp4"></video>
 <div class="hero-in">
 <h1>時序紀行<span lang="en">CHRONICLE ZERO</span></h1>
-<p>從落榜的夏天，到比叡山的冬雪</p>
+<p>從落榜的夏天，到敲響窗戶的冬夜</p>
 <div class="acts"><a class="btn solid" id="start" href="read/ch01.html">從第一章開始讀</a><a class="btn" href="#pv">看 PV</a></div>
 </div>
 </section>
@@ -165,7 +166,7 @@ def home():
 </section>
 
 <section class="wrap" id="route">
-<div class="head"><h2>十五章，與他們去過的地方</h2>
+<div class="head"><h2>十八章，與他們去過的地方</h2>
 <p>目前連載到{NOVEL[-1]["no"]}，約 {total // 10000} 萬字，全文都可以在這裡讀。</p></div>
 {route()}
 <p class="legend"><span class="k1"></span>予辰的行程<span class="k2"></span>同一時間的日本</p>
