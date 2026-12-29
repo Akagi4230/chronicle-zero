@@ -12,6 +12,7 @@ import site_en as S  # noqa: E402
 N_EN = 5  # 已翻譯的章數
 NOTICE = ("The original novel is written in Traditional Chinese. This English version is a translation, "
           "so some passages may be inaccurate, and it is updated more slowly than the original.")
+ONLY_ZH = "The remaining chapters are currently available only in Chinese."
 
 
 def curly(t):
@@ -76,9 +77,8 @@ def build(B):
     cards = "".join(
         f'<a class="lead" href="characters.html#{p["id"]}"><img src="{A}/img/cast/{p["id"]}.webp" alt="" loading="lazy">'
         f'<strong>{P[p["id"]]["name"]}</strong><span>{T(P[p["id"]]["role"])}</span></a>' for p in leads)
-    stops = [dict(href=href(i), no=f"Chapter {i}", title=curly(S.TITLES[i - 1]), when=c[0], where=curly(c[1]), blurb=curly(c[3]),
-                  tag="" if i <= N_EN else "In Chinese only", zh=i > N_EN) for i, c in enumerate(S.CHAPTERS, 1)]
-    assert len(stops) == len(S.TITLES) == len(NOVEL)
+    stops = [dict(href=href(i), no=f"Chapter {i}", title=curly(S.TITLES[i - 1]), when=c[0], where=curly(c[1]), blurb=curly(c[3])) for i, c in enumerate(S.CHAPTERS[:N_EN], 1)]
+    assert len(S.CHAPTERS) == len(S.TITLES) == len(NOVEL)
     page("en/index.html", "CHRONICLE ZERO", "On the day he failed his entrance exams, he was accepted by an academy that isn't on any map. "
          "A long-form fantasy novel from Taiwan, with trailer, characters and theme songs.", f"""
 <section class="hero">
@@ -89,7 +89,7 @@ def build(B):
 <div class="acts"><a class="btn solid" id="start" href="read/ch01.html">Start with Chapter 1</a><a class="btn" href="#pv">Watch the trailer</a></div>
 </div>
 </section>
-<div class="notice-wrap">{notice} Chapters 1 to {N_EN} are available in English. <a href="../index.html" hreflang="zh-Hant">Read the original in Chinese</a>.</p></div>
+<div class="notice-wrap">{notice} <a href="../index.html" hreflang="zh-Hant">Read the original in Chinese</a>.</p></div>
 
 <section class="dark pv" id="pv">
 <div class="wrap">
@@ -107,10 +107,9 @@ def build(B):
 </section>
 
 <section class="wrap" id="route">
-<div class="head"><h2>Eighteen chapters, and the places they went</h2>
-<p>The story so far runs to Chapter {len(NOVEL)}. Chapters 1 to {N_EN} can be read here in English; the later ones open in Chinese.</p></div>
+<div class="head"><h2>The first five chapters, and the places they went</h2>
+<p>{ONLY_ZH}</p></div>
 {B.route(S.LANES, stops)}
-<p class="legend"><span class="k1"></span>Yu-Chen’s journey<span class="k2"></span>Meanwhile in Japan</p>
 </section>
 
 <section class="dark cast-strip">
@@ -147,7 +146,7 @@ def build(B):
         epi = f"<blockquote>{T(S.EPIGRAPHS[i])}</blockquote>" if i in S.EPIGRAPHS else ""
         prev = f'<a rel="prev" href="ch{i-1:02d}.html"><span>Previous</span>{T(S.TITLES[i-2])}</a>' if i > 1 else "<span></span>"
         nxt = (f'<a rel="next" href="ch{i+1:02d}.html"><span>Next</span>{T(S.TITLES[i])}</a>' if i < N_EN else
-               f'<a rel="next" href="../../read/ch{i+1:02d}.html" hreflang="zh-Hant"><span>Next, in Chinese only for now</span>{T(S.TITLES[i])}</a>')
+               f'<a rel="next" href="../index.html#route"><span>{ONLY_ZH}</span>Back to the chapters</a>')
         style = ";".join(f"--{k.replace('_', '-')}:{c[k]}" for k in ("paper", "ink", "accent", "cover", "cover_ink"))
         page(f"en/read/ch{i:02d}.html", f"Chapter {i}: {curly(title)} | CHRONICLE ZERO", curly(S.CHAPTERS[i - 1][3]), f"""
 <div class="cover">

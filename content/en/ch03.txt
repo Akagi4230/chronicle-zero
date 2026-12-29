@@ -337,10 +337,10 @@ She had hardly finished when a boy with honey-brown hair and a little star-shape
 From across the aisle, two girls waved at him. One thanked him in Portuguese, and the other told him in French that she would see him later. Mateo answered each of them in her own language, and they both went off laughing.
 "How long have you been here?" asked Lin Yu-Chen.
 "Two hours." Mateo adjusted his crooked tie. "If you know a lot of languages, you have a lot of friends. And when someone's talking to you, you look them in the eye. That helps more than languages do."
-Oliver laughed loudly, until Mio coughed quietly behind him. Lin Yu-Chen said hello to his new classmates. From the back row, Ama stretched out a hand and waved it in front of everyone.
+Oliver laughed loudly, until Mio coughed quietly behind him. Lin Yu-Chen said hello to his new classmates. From the back row, Kwame stretched out a hand and waved it in front of everyone.
 "Haven't seen you in two days, master of Taiwanese rice!"
 "Please don't call me that."
-In the seat beside her, taking up more space than anyone, sat Mikołaj. He was holding his ceremony headset between two fingers and seemed to be at a loss with this device that was much too small for him. Edward turned around and handed him a larger one, an extra he had picked up.
+In the seat beside him, taking up more space than anyone, sat Mikołaj. He was holding his ceremony headset between two fingers and seemed to be at a loss with this device that was much too small for him. Edward turned around and handed him a larger one, an extra he had picked up.
 "You can swap it for this."
 "Thank you."
 Mio, on the other hand, had already taken her own headset apart and was probing the copper wire inside with a pair of tweezers.
@@ -821,7 +821,7 @@ In a corner of the classroom, Layla was looking through the list of campus servi
 "That's your trademark."
 "Can you make me a knight?"
 "A knight riding a potato."
-Ama had rushed over straight from her early shift. With her apron not even packed away yet, she lay sprawled over her desk and drew a seating plan of the classroom in ballpoint pen, leaving a blank box beside each person's seat. She wanted to collect everyone's mottoes, she said. By the time she got to the last box, her forehead was already resting on the paper. In the last row, Mikołaj was sewing the strap of his huge backpack back on while stopping a runaway eraser with his foot. Edward Ashcroft sat in front, with the outer robe of his special attire hung up immaculately. He looked over the student council badge on Lin Yu-Chen's ordinary navy robe.
+Kwame had rushed over straight from his early shift. With his apron not even packed away yet, he lay sprawled over his desk and drew a seating plan of the classroom in ballpoint pen, leaving a blank box beside each person's seat. He wanted to note down when everyone was free, he said, so he could find people to cover his shifts. By the time he got to the last box, his forehead was already resting on the paper. In the last row, Mikołaj was sewing the strap of his huge backpack back on while stopping a runaway eraser with his foot. Edward Ashcroft sat in front, with the outer robe of his special attire hung up immaculately. He looked over the student council badge on Lin Yu-Chen's ordinary navy robe.
 "Where did you train before you came here?"
 "I haven't had any training."
 "Then which kind of recommendation assessment did you take?"
@@ -829,7 +829,7 @@ Ama had rushed over straight from her early shift. With her apron not even packe
 Edward frowned, as if working out which clause of the admission guidelines this violated.
 "I see."
 He didn't ask any further, but he didn't look as though he believed it, either. There were other new students in the room as well, from different parts of the world, and not all of them had made a contract yet.
-The silver line of the same department linked all these people, and yet each of them wore the uniform in a completely different way. Mio always had her cuff links fastened perfectly. Ama had clipped a homemade bookmark to her left lapel. Mateo's tie was still crooked, and Mikołaj had to undo the clasps on both sides of his robe before he could sit comfortably. Layla had added a cloth loop inside hers to hold her prism so that it wouldn't knock against the desk during experiments. Simple adjustments like these did not count as specially granted attire, and they didn't certify any ability. There were twenty-four people in Moreau's class. Some of them had their arms full of spell equipment, and others, like Yu-Chen, had brought nothing but a pen.
+The silver line of the same department linked all these people, and yet each of them wore the uniform in a completely different way. Mio always had her cuff links fastened perfectly. Kwame had the staff cards of three different shops pinned inside his left lapel. Mateo's tie was still crooked, and Mikołaj had to undo the clasps on both sides of his robe before he could sit comfortably. Layla had added a cloth loop inside hers to hold her prism so that it wouldn't knock against the desk during experiments. Simple adjustments like these did not count as specially granted attire, and they didn't certify any ability. There were twenty-four people in Moreau's class. Some of them had their arms full of spell equipment, and others, like Yu-Chen, had brought nothing but a pen.
 For the first time, Lin Yu-Chen felt that he was sitting in a real class. Then the door was pushed open, and Moreau came in with a cup of coffee.
 He glanced around the room.
 "Looks like most of you are here."
@@ -897,7 +897,7 @@ Nikolas sat up straight, and a book slid off his knees.
 "As long as you don't forget to answer the roll."
 "Edward Ashcroft."
 "Present."
-"Ama Mensah."
+"Kwame Mensah."
 "Always present!"
 "Then please take that absence form out from under your book and give it back."
 "I borrowed it yesterday to draw on."
@@ -963,9 +963,9 @@ Mio glanced at the clock.
 "That topic is closed for now."
 She took the thin metal plates out of her black wristguard and laid out small detection lines around the replica coin. Her hands were very steady. She even knew how to check the baseline condition of the instruments without summoning her Echo. Layla turned the coin toward the window and studied its worn edge through her glass prism.
 "This side reflects light more easily than the other. But all I can see is a difference in reflection. I can't tell you that a particular person once held it."
-At the next desk, Ama had already drawn a diagram of relationships on the back of a work schedule. She had given her imaginary merchant a name, and even assigned him a neighbor who owed him money.
+At the next desk, Kwame had already drawn a diagram of relationships on the back of a work schedule. He had given his imaginary merchant a name, and even assigned him a neighbor who owed him money.
 "Very interesting," said Moreau, "but please put that under 'What we don't know.'"
-Immediately, she turned the whole drawing over and wrote in huge letters: HYPOTHETICAL STORY. Mikołaj waited by the desk until the others had finished talking, and only then raised his hand.
+Immediately, he turned the whole drawing over and wrote in huge letters: HYPOTHETICAL STORY. Mikołaj waited by the desk until the others had finished talking, and only then raised his hand.
 "This money… Maybe someone bought bread with it. But you can't buy bread with it now."
 "Why do you bring that up?"
 The boy looked down at his thick fingers.
@@ -1029,11 +1029,11 @@ Nikolas opened two pages of calculations.
 "Write down that 'if.' It is your assumption. It is not a condition I gave you."
 Shinohara Mio raised her hand. "Professor, may we calibrate the two timers again?"
 "You may. Very good, that is an experimental method. But for today's question you are not permitted to measure again, because by the time you receive a historical record, its scene may be long gone."
-Without expression, Mio crossed out that line. Ama had drawn the two timers as people having an argument, and wrote beside them: Whose words are more reliable?
-"Miss Mensah, your drawing is very nice," said Delorme, "but a timer does not lie. And a wrong reading does not require malice."
-She erased the speech bubbles.
+Without expression, Mio crossed out that line. Kwame had drawn the two timers as people having an argument, and wrote beside them: Whose words are more reliable?
+"Mr. Mensah, your drawing is very nice," said Delorme, "but a timer does not lie. And a wrong reading does not require malice."
+He erased the speech bubbles.
 Layla wrote out the two possible sequences of events side by side, and tried to show that simply by changing the assumed error, each of them could be made to agree with the readings.
-"That is the direction of a counterexample." The professor tapped on her desk. "Please write it out in full."
+"That is the direction of a counterexample." The professor tapped on his desk. "Please write it out in full."
 Lin Yu-Chen looked at the blackboard full of arrows. He didn't even know what the partial order in the handout was. At that moment, he missed Taiwanese high school math very much. At least he had known what the questions wanted him to calculate.
 "At this academy, you will encounter a great many problems of this kind. If you cannot even distinguish a real event from the device that records it, then do not speak lightly of repairing history."
 Lin Yu-Chen bent over his notes. Some people in the room had already started writing formulas. He still hadn't figured out what the symbols in the first line on the board meant.
@@ -1165,16 +1165,16 @@ In an instant, three knocks sounded to the left of the lectern, while on the rig
 "Puck! I said over there, not over here!"
 Audrey held her forehead.
 "Mr. Vega, please agree on a signal first, and only then have your partner create interference. Your own teammates are in this classroom too."
-At another table, Ama had arranged five markers in a circle.
+At another table, Kwame had arranged five markers in a circle.
 "Anansi, Gather the Threads."
-A tiny, spider-shaped Echo in orange and gold, with a warm-colored geometric weave on its belly, eight legs like slender weaving shuttles, and a little spool on its back, let down several threads of light from the wooden frame. As she touched the markers one after another, the fine lines strung the known positions together into a simple route map.
+A tiny, spider-shaped Echo in orange and gold, with a warm-colored geometric weave on its belly, eight legs like slender weaving shuttles, and a little spool on its back, let down several threads of light from the wooden frame. As Kwame touched the markers one after another, the fine lines strung the known positions together into a simple route map.
 "This way, no matter who gets lost, as long as they can find the original marker—"
-Suddenly she stopped.
-Another thread ran from her notebook all the way to the bag of snacks in Oliver's pocket.
+Suddenly he stopped.
+Another thread ran from his notebook all the way to the bag of snacks in Oliver's pocket.
 "That isn't part of the assignment!" the professor reminded her.
 "I just remembered that's where he gets his crisps from."
 "This is not a tool for collecting gossip."
-Regretfully, Ama drew in the thread. Mikołaj's medium was a deep red stone. When his contract mark glowed, a miniature dragon with stone scales appeared beside him, warm red light flowing between the plates of its back. The scales were the gray-black of basalt, it had a round head and short horns, and the copper-red lines on its belly made it look like a tiny kiln. Its stubby wings and hooked tail could gather up excess heat and light.
+Regretfully, Kwame drew in the thread. Mikołaj's medium was a deep red stone. When his contract mark glowed, a miniature dragon with stone scales appeared beside him, warm red light flowing between the plates of its back. The scales were the gray-black of basalt, it had a round head and short horns, and the copper-red lines on its belly made it look like a tiny kiln. Its stubby wings and hooked tail could gather up excess heat and light.
 "Smok Wawelski, Hearth."
 The boy's voice was very small, but his control was quite steady. The dragon drew the bit of heat that was escaping from the testing device into the stone, instead of letting it spread across the table. Oliver couldn't help poking his head over. "Could you turn a whole room into a heater?"
 "No."
@@ -1220,13 +1220,13 @@ The timer stopped with three seconds left.
 "We did it!" Oliver threw up both hands.
 "Only three seconds left." Edward frowned.
 "But everything came back." Layla pointed at the model.
-Moreau turned the score sheet toward them. The first item was safety, the second was the record of teamwork, and only the third was the time. When it was the second group's turn, Ama first joined the confirmed markers into a map, Mateo had Puck give the others cues with sounds they had agreed on, and Mikołaj was in charge of removing the heat source set up inside the model so that his teammates could get close. At one point, Ama laughed so much at the extra illusions Mateo was making that she almost forgot to update the route, and Mikołaj, though he could easily have handled the heat, was so worried about hurting someone that he didn't dare to reach out.
+Moreau turned the score sheet toward them. The first item was safety, the second was the record of teamwork, and only the third was the time. When it was the second group's turn, Kwame first joined the confirmed markers into a map, Mateo had Puck give the others cues with sounds they had agreed on, and Mikołaj was in charge of removing the heat source set up inside the model so that his teammates could get close. At one point, Kwame laughed so much at the extra illusions Mateo was making that he almost forgot to update the route, and Mikołaj, though he could easily have handled the heat, was so worried about hurting someone that he didn't dare to reach out.
 It was only after the others had reminded them that they sorted out the division of labor again. No group got a perfect score. Edward looked at the score sheet for a long time, and at last he walked over to Lin Yu-Chen's desk.
 "You noticed the stop option in the instructions."
 "I don't know how to use any of those spells, so all I could do was read the instructions."
 "…Next time, please remind me of it from the start."
 "Okay."
-They shook hands briefly. It didn't make them friends, but they were no longer the strangers they had been yesterday. By the end of class, Nikolas was already calculating the best route for a second try. Mio was recording the whole group's positioning requirements on a new form, and Ama was demanding that they come up with a team name for yesterday's cooking session and today's drill.
+They shook hands briefly. It didn't make them friends, but they were no longer the strangers they had been yesterday. By the end of class, Nikolas was already calculating the best route for a second try. Mio was recording the whole group's positioning requirements on a new form, and Kwame was demanding that they come up with a team name for yesterday's cooking session and today's drill.
 "How about 'Three Seconds to Go'?" said Oliver.
 "Don't give a cool name to a mistake," Mio answered.
 "'The Three-Second Alliance'?"
@@ -1312,8 +1312,8 @@ Edward glanced at his own record sheet.
 "Did anyone notice the child?"
 Layla looked at Lin Yu-Chen and said softly:
 "I didn't see him. But maybe I just wasn't looking in that direction at the time."
-Nikolas didn't reach for a book. Instead he took out a blank sheet of paper, made a column for each classmate's name, and wrote down what each of them remembered for sure. Ama was on the point of putting the child into a story, but in the end she only drew a shoe on her paper.
-"I won't give him a name this time," she said.
+Nikolas didn't reach for a book. Instead he took out a blank sheet of paper, made a column for each classmate's name, and wrote down what each of them remembered for sure. Kwame was on the point of putting the child into a story, but in the end he only drew a shoe on his paper.
+"I won't give him a name this time," he said.
 Mikołaj looked at the observation record, which was still flickering.
 "If he's still not feeling well, I can bring him today's notes."
 Mio picked up the pen that Yu-Chen had dropped.

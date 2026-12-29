@@ -125,12 +125,15 @@ def curve(points, vertical):
 
 
 def route(lanes_=LANES, stops=None):
+    """stops 可以只給前幾章，路線圖就只畫到那裡。"""
     # 桌機：橫向，每章一欄，對齊下方的章名
-    n_ch = len(NOVEL)
+    n_ch = len(stops) if stops else len(NOVEL)
+    MAIN_ = [x for x in MAIN if x[0] <= n_ch]
+    SIDE_ = [g for g in SIDE if g[-1][0] <= n_ch]
     X = lambda c, o: 120 + (c - .5 + o) * 1000 / n_ch
     Y = lambda l: 28 + l * 46
-    m = [(X(c, o), Y(l)) for c, o, l in MAIN]
-    s = [[(X(c, o), Y(l)) for c, o, l in g] for g in SIDE]
+    m = [(X(c, o), Y(l)) for c, o, l in MAIN_]
+    s = [[(X(c, o), Y(l)) for c, o, l in g] for g in SIDE_]
     lanes = "".join(
         f'<line x1="120" x2="1120" y1="{Y(i)}" y2="{Y(i)}"{PAST if i == 0 else ""}/>'
         f'<text x="0" y="{Y(i) + 5}">{n}</text>' for i, n in enumerate(lanes_))
@@ -141,17 +144,17 @@ def route(lanes_=LANES, stops=None):
     # 手機：直向，每章一列
     VX = lambda l: 8 + l * 12.5
     VY = lambda c, o: (c - .5 + o) * 100
-    vm = [(VX(l), VY(c, o)) for c, o, l in MAIN]
-    vs = [[(VX(l), VY(c, o)) for c, o, l in g] for g in SIDE]
+    vm = [(VX(l), VY(c, o)) for c, o, l in MAIN_]
+    vs = [[(VX(l), VY(c, o)) for c, o, l in g] for g in SIDE_]
     vsvg = (f'<svg class="vmap" viewBox="0 0 104 {n_ch * 100}" preserveAspectRatio="none" aria-hidden="true"><g class="lanes">'
             + "".join(f'<line x1="{VX(i)}" x2="{VX(i)}" y1="0" y2="{n_ch * 100}"{PAST if i == 0 else ""}/>' for i in range(len(LANES)))
             + f'</g><g class="side">{"".join(f'<path d="{curve(g, True)}"/>{dots(g, 4)}' for g in vs)}</g>'
               f'<g class="main"><path d="{curve(vm, True)}"/>{dots(vm, 5)}</g></svg>')
-    stops = stops or [dict(href=f"read/ch{i:02d}.html", no=n["no"], title=n["title"], when=c["when"], where=c["where"], blurb=c["blurb"], tag="", zh=False)
+    stops = stops or [dict(href=f"read/ch{i:02d}.html", no=n["no"], title=n["title"], when=c["when"], where=c["where"], blurb=c["blurb"])
                       for i, (n, c) in enumerate(zip(NOVEL, D.CHAPTERS), 1)]
     items = "".join(
-        f'<li><a href="{x["href"]}"{' hreflang="zh-Hant"' if x["zh"] else ""} data-blurb="{e(x["blurb"])}" data-when="{e(x["when"])}" data-where="{e(x["where"])}">'
-        f'<span class="no">{x["no"]}{f'<em>{x["tag"]}</em>' if x["tag"] else ""}</span><strong>{e(x["title"])}</strong>'
+        f'<li><a href="{x["href"]}" data-blurb="{e(x["blurb"])}" data-when="{e(x["when"])}" data-where="{e(x["where"])}">'
+        f'<span class="no">{x["no"]}</span><strong>{e(x["title"])}</strong>'
         f'<span class="meta">{e(x["when"])}<br>{e(x["where"])}</span></a></li>' for x in stops)
     f = stops[0]
     return (f'<div class="route" style="--n:{n_ch}">{svg}<div class="stops">{vsvg}<ol>{items}</ol></div>'

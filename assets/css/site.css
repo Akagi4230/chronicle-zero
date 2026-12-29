@@ -286,7 +286,6 @@ figcaption strong{display:block;font:600 18px/1.6 var(--serif);margin-top:12px;c
 .notice-wrap{max-width:calc(46em + 2*var(--pad));margin:auto;padding:28px var(--pad) 0}
 .notice{border:1px solid color-mix(in srgb,currentColor 30%,transparent);border-radius:3px;padding:14px 18px;font-size:15px;line-height:1.65}
 .home .notice-wrap{padding-bottom:28px}
-.stops .no em{font-style:normal;margin-left:.6em;padding:1px 7px;border:1px solid var(--line);border-radius:3px;font-size:13px}
 :lang(en) h1,:lang(en) h2,:lang(en) h3{line-height:1.25}
 html:lang(en) .brand{letter-spacing:.06em}
 html:lang(en) .cover h1{writing-mode:horizontal-tb;letter-spacing:0;line-height:1.18;max-height:none;font-size:clamp(32px,3.6vw,50px)}
