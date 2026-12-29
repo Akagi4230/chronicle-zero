@@ -318,3 +318,4 @@ html:lang(en) .hero p{letter-spacing:.02em}
 .head h2 .no{display:block;font:500 15px/1.6 var(--sans);color:var(--soft)}
 .illust{scroll-margin-top:70px}
 @media(max-width:480px){.top nav{gap:0}.top nav a{padding:8px 5px}.top .lang{padding:3px 5px}}
+.page-head+.group{margin-top:56px}
