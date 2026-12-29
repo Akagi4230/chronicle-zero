@@ -5,7 +5,7 @@
   === 頁說明                     新的一頁
   --- 4 ~2                       新的一列：高度比例，~ 是下緣傾斜（右高左低為正）
   [圖檔 w=5 at=50,40 z=1.2 s=3 bg=#111]   一格：寬度比例、取景中心 %、放大、左緣傾斜
-  說 .3,.2 >.5,.6 | 台詞          對話框中心（格內 0~1）與尾巴指向；/ 是手動換行
+  說 .3,.2 >.5,.6 | 台詞          對話框中心（格內 0~1）與尾巴指向；/ 是手動換行；中心可以省略，會自動排
 類型：說 喊 心 機（電話、廣播、文字訊息） 旁（旁白） 念（沒有框的內心話） 音（音效）
 選項：f=36 字級、r=-10 旋轉、c=#fff 字色、n=8 每行最多字數
 圖檔開頭是 @ 的用 assets/img/scene/，其他用 assets/img/comic/；- 是沒有圖的底色格
@@ -65,11 +65,11 @@ def parse(path):
                     img=name, w=float(o.get("w", 1)), at=at, z=float(o.get("z", 1)), slant=float(o.get("s", 0)), bg=o.get("bg"), text=[]))
             else:
                 head, text = line.split("|", 1)
-                k, x, y, rest = re.match(r"(\S)\s*(-?[\d.]+),(-?[\d.]+)\s*(.*)", head).groups()
+                k, x, y, rest = re.match(r"(\S)\s*(?:(-?[\d.]+),(-?[\d.]+))?\s*(.*)", head).groups()
                 o = opts(rest)
                 tail = re.search(r">(-?[\d.]+),(-?[\d.]+)", rest)
                 pages[-1]["rows"][-1]["cells"][-1]["text"].append(dict(
-                    k=k, x=float(x), y=float(y), tail=tuple(map(float, tail.groups())) if tail else None, o=o, t=text.strip()))
+                    k=k, x=x and float(x), y=y and float(y), tail=tuple(map(float, tail.groups())) if tail else None, o=o, t=text.strip()))
         except Exception as x:
             raise SystemExit(f"{path.name}:{no} 看不懂：{line}\n{x!r}")
     return intro, pages
@@ -180,12 +180,25 @@ def measure(t):
     return a, b, fs, lines
 
 
+def auto_place(c):
+    """沒有寫位置的對話框：從右上往左排，高低錯開；只有一個時放在說話者的另一側。"""
+    free = [t for t in c["text"] if t["x"] is None]
+    n = len(free)
+    for i, t in enumerate(free):
+        if n == 1:
+            t["x"] = .1 if t["k"] != "旁" and t["tail"] and t["tail"][0] > .55 else .9
+        else:
+            t["x"] = .9 - .8 * i / (n - 1)
+        t["y"] = 0 if i % 2 == 0 else .2
+
+
 def settle(page):
     """算出每個對話框的位置：留在自己的格子附近，彼此不重疊。"""
     items = []
     for r in page["rows"]:
         for c in r["cells"]:
             x0, y0, x1, y1 = c["box"]
+            auto_place(c)
             for t in c["text"]:
                 a, b, *_ = measure(t)
                 edge = 24 if t["k"] == "喊" else 12
@@ -242,6 +255,10 @@ def balloon(c, t):
         st += f";rotate:{o['r']}deg"
     if "c" in o:
         st += f";color:{o['c']}"
+        h = o["c"].lstrip("#")
+        h = "".join(x * 2 for x in h) if len(h) == 3 else h
+        if sum(int(h[i:i + 2], 16) for i in (0, 2, 4)) > 420:  # 淺色字要深色描邊
+            st += ";-webkit-text-stroke-color:#14161f"
     html = f'<p class="{KINDS[k]}" style="{st}">' + "<br>".join(e(x) for x in lines) + "</p>"
     return svg, html, (cx - a, cy - b, cx + a, cy + b)
 
