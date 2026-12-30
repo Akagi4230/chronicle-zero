@@ -267,7 +267,10 @@ def build(B):
         song(x[0], x[1], T(i), l) for x, i, l in zip(D.SONGS2, S.SONGS2, ly[2:])) if D.SONGS2 else ""
     page("en/media.html", "Media | CHRONICLE ZERO", "Trailers, opening and ending themes, lyrics and scenes.", f"""
 <section class="dark media-top"><div class="wrap"><h1>Media</h1>
-<div class="pvs"><figure>{vid("pv", "b4")}<figcaption><strong>Trailer</strong>1 min 22 s, Japanese voices, Chinese subtitles</figcaption></figure></div></div></section>
+<div class="pvs"><figure>{vid("pv", "b4")}<figcaption><strong>Trailer</strong>1 min 22 s, Japanese voices, Chinese subtitles</figcaption></figure>
+<figure>{vid("pv-vn-delorme", "d-key")}<figcaption><strong>Character trailer: Mathias Delorme</strong>1 min 48 s, visual novel style, Japanese voices, Chinese subtitles</figcaption></figure>
+<figure>{vid("pv-vn-shiran", "s-key")}<figcaption><strong>Character trailer: Kujo Shiran</strong>2 min 2 s, visual novel style, Japanese voices, Chinese subtitles</figcaption></figure>
+<figure>{vid("pv-vn-kongming", "k-key")}<figcaption><strong>Character trailer: Zhuge Kongming</strong>1 min 43 s, visual novel style, Japanese voices, Chinese subtitles</figcaption></figure></div></div></section>
 {B.song_head("First set: the Enrollment arc", "Chapters 1 to 10", "cover1", "Cover of the Enrollment arc", "../")}
 {song("op", "まだ見ぬ明日へ", "Opening theme, “To the Tomorrow We Haven’t Seen”. From Yu-Chen’s point of view.", ly[0])}
 {song("ed", "十二時半の約束", "Ending theme, “The Promise at Twelve Thirty”. From Alice’s point of view.", ly[1])}
