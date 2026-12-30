@@ -269,7 +269,7 @@ def build(B):
 <section class="dark media-top"><div class="wrap"><h1>Media</h1>
 <div class="pvs"><figure>{vid("pv", "b4")}<figcaption><strong>Trailer</strong>1 min 22 s, Japanese voices, Chinese subtitles</figcaption></figure>
 <figure>{vid("pv-vn-table7", "t7-key")}<figcaption><strong>Trailer: Table Seven</strong>1 min 55 s, visual novel style, Japanese voices, Chinese subtitles</figcaption></figure>
-<figure>{vid("pv-vn-kyoto", "i79")}<figcaption><strong>Trailer: Kyoto arc</strong>1 min 47 s, visual novel style, Japanese voices, Chinese subtitles</figcaption></figure>
+<figure>{vid("pv-vn-kyoto-2", "i79")}<figcaption><strong>Trailer: Kyoto arc</strong>2 min 5 s, visual novel style, Japanese voices, Chinese subtitles</figcaption></figure>
 <figure>{vid("pv-vn-delorme", "d-key")}<figcaption><strong>Character trailer: Mathias Delorme</strong>1 min 48 s, visual novel style, Japanese voices, Chinese subtitles</figcaption></figure>
 <figure>{vid("pv-vn-shiran", "s-key")}<figcaption><strong>Character trailer: Kujo Shiran</strong>2 min 2 s, visual novel style, Japanese voices, Chinese subtitles</figcaption></figure>
 <figure>{vid("pv-vn-kongming", "k-key")}<figcaption><strong>Character trailer: Zhuge Kongming</strong>1 min 43 s, visual novel style, Japanese voices, Chinese subtitles</figcaption></figure></div></div></section>
