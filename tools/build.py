@@ -404,8 +404,11 @@ def lyrics():
     return songs
 
 
-def song_head(t, sub):
-    return f'<section class="wrap song-head"><div class="head"><h2>{t}</h2><p>{sub}</p></div></section>'
+def song_head(t, sub, cover, alt, pre=""):
+    """一組主題曲的開頭：對應的封面、名稱、章節範圍"""
+    img = (f'<a href="{pre}assets/img/cover/{cover}.webp" data-sheet><img src="{pre}assets/img/cover/{cover}-s.webp" width="480" height="702" alt="{e(alt)}" loading="lazy"></a>'
+           if has_cover(cover) else "")
+    return f'<section class="wrap song-head">{img}<div><h2>{t}</h2><p>{sub}</p></div></section>'
 
 
 def media():
@@ -417,13 +420,13 @@ def media():
 <h2 lang="ja">{ja}</h2><p>{zh}。{info}</p><audio controls preload="none" src="assets/media/{src}.mp3"></audio>
 <p><a href="assets/media/{src}.mp3" download>下載 MP3</a></p></div><details class="lyrics" open><summary>歌詞</summary>{ly}</details></section>"""
     a, b, arc, _ = D.ARC
-    kyoto = song_head(f"第二組主題曲　{arc}", f"第 {a} 到 {b} 章") + "".join(
+    kyoto = song_head(f"第二組主題曲　{arc}", f"第 {a} 到 {b} 章", D.ARC[3], "京都篇封面") + "".join(
         song(k, ja, f"{kind}〈{zh}〉", info, k, x) for (k, ja, zh, kind, info, _, _), x in zip(D.SONGS2, ly[2:])) if D.SONGS2 else ""
     body = f"""
 <section class="dark media-top"><div class="wrap"><h1>影音</h1>
 <div class="pvs"><figure>{vid("pv", "b4")}<figcaption><strong>作品 PV</strong>1 分 22 秒，日文配音、繁中字幕</figcaption></figure>
 <figure>{vid("pv-delorme", "d-key")}<figcaption><strong>角色 PV：馬提亞斯・德洛姆</strong>46 秒，日文配音、繁中字幕</figcaption></figure></div></div></section>
-{song_head("第一組主題曲", "第 1 到 10 章")}
+{song_head("第一組主題曲", "第 1 到 10 章", "cover1", "第一部封面")}
 {song("op", "まだ見ぬ明日へ", "片頭曲〈致尚未見過的明天〉", "予辰的視角。", "op", ly[0])}
 {song("ed", "十二時半の約束", "片尾曲〈十二點半的約定〉", "艾莉絲的視角。", "ed", ly[1])}
 {kyoto}

@@ -340,5 +340,7 @@ html:lang(en) .hero p{letter-spacing:.02em}
 .top nav a{white-space:nowrap}
 @media(max-width:480px){.top{gap:8px}.top nav a{padding:8px 3px;font-size:14px}.top .lang{padding:3px 5px}}
 @media(max-width:385px){.top .brand span{display:none}}
-.song-head{padding-bottom:0}.song-head .head{margin-bottom:0}.song-head+.song{padding-top:28px}
+.song-head{display:flex;gap:clamp(20px,3vw,40px);align-items:flex-end;padding-bottom:0}.wrap.song-head{padding-bottom:0}.song-head+.wrap.song{padding-top:36px}
+.song-head a{flex:none;width:clamp(120px,16vw,200px)}.song-head img{display:block;width:100%;height:auto}.song-head h2{margin:0 0 6px}.song-head p{color:var(--soft);margin:0}
+.song+.song-head{padding-top:clamp(56px,7vw,96px)}
 .songs-teaser .set{font:500 16px var(--sans);color:var(--soft);margin:0 0 14px}.songs-teaser .two+.set{margin-top:44px}

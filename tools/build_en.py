@@ -263,13 +263,13 @@ def build(B):
 <h2 lang="ja">{ja}</h2><p>{info}</p><audio controls preload="none" src="{A}/media/{src}.mp3"></audio>
 <p><a href="{A}/media/{src}.mp3" download>Download MP3</a></p></div><details class="lyrics" open><summary>Lyrics</summary>{lyr}</details></section>"""
     a, b, _, _ = D.ARC
-    kyoto = B.song_head("Second set: the Kyoto arc", f"Chapters {a} to {b}, which are only in Chinese for now") + "".join(
+    kyoto = B.song_head("Second set: the Kyoto arc", f"Chapters {a} to {b}, which are only in Chinese for now", D.ARC[3], "Cover of the Kyoto arc", "../") + "".join(
         song(x[0], x[1], T(i), l) for x, i, l in zip(D.SONGS2, S.SONGS2, ly[2:])) if D.SONGS2 else ""
     page("en/media.html", "Media | CHRONICLE ZERO", "Trailers, opening and ending themes, lyrics and scenes.", f"""
 <section class="dark media-top"><div class="wrap"><h1>Media</h1>
 <div class="pvs"><figure>{vid("pv", "b4")}<figcaption><strong>Trailer</strong>1 min 22 s, Japanese voices, Chinese subtitles</figcaption></figure>
 <figure>{vid("pv-delorme", "d-key")}<figcaption><strong>Character trailer: Mathias Delorme</strong>46 s, Japanese voices, Chinese subtitles</figcaption></figure></div></div></section>
-{B.song_head("First set", "Chapters 1 to 10")}
+{B.song_head("First set", "Chapters 1 to 10", "cover1", "Cover of part one", "../")}
 {song("op", "まだ見ぬ明日へ", "Opening theme, “To the Tomorrow We Haven’t Seen”. From Yu-Chen’s point of view.", ly[0])}
 {song("ed", "十二時半の約束", "Ending theme, “The Promise at Twelve Thirty”. From Alice’s point of view.", ly[1])}
 {kyoto}
