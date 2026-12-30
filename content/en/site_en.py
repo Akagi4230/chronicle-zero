@@ -17,11 +17,15 @@ TITLES = ["Next Stop: An Unknown Future", "The Academy Beyond the World", "A Bel
           "Six Coins Burn Again, the Woman of the Variant Text", "The Butterfly Falls Without a Sound, the Demon King Returns to His Seat",
           "The Black Sun Sets, a Guest from the Underworld", "The Departed Have Names, the Long Night Is Still Warm",
           "A Ticket Home, an Unexpected Guest", "Mountains and Sea in the Mist, Lamps of the Living",
-          "Old Jokes, Familiar Noise"]
+          "Old Jokes, Familiar Noise",
+          "Piano in the Imperial City, Words Left Unsaid", "A March on the Platform, Whispers from the Other Shore",
+          "Back to Table Seven", "From Theory to the Field", "By the Elbe, in the Mountains of Mist",
+          "Game Controllers and Closed Doors"]
 
 NUM = ["One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten", "Eleven", "Twelve", "Thirteen",
        "Fourteen", "Fifteen", "Sixteen", "Seventeen", "Eighteen", "Nineteen", "Twenty", "Twenty-One", "Twenty-Two", "Twenty-Three", "Twenty-Four", "Twenty-Five",
-       "Twenty-Six", "Twenty-Seven", "Twenty-Eight", "Twenty-Nine", "Thirty", "Thirty-One", "Thirty-Two", "Thirty-Three", "Thirty-Four"]
+       "Twenty-Six", "Twenty-Seven", "Twenty-Eight", "Twenty-Nine", "Thirty", "Thirty-One", "Thirty-Two", "Thirty-Three", "Thirty-Four",
+       "Thirty-Five", "Thirty-Six", "Thirty-Seven", "Thirty-Eight", "Thirty-Nine", "Forty"]
 
 EPIGRAPHS = {
     2: "Only later did I understand that belonging is not a matter of finding a place where everyone approves of you. It is finding a group of people who know just how ordinary you are, and still keep a seat for you.",
@@ -95,6 +99,18 @@ CHAPTERS = [
      "Crooked New Year's couplets, garlic to peel, and red envelopes for three historical figures. On New Year's Day they see the sea, the cats and the lanterns. Nothing has to be stopped today."),
     ("Early Feb 2028", "Taipei to Berlin", "The student council office, with Luca pleading over a form and Shiran at the door",
      "Somebody slaps him on the shoulder outside the station: his best friend from high school. Beef noodles, peanut candy, a photo nobody is happy with. Then the train to winter, and a door that is always loud."),
+    ("Late winter 2028, before term", "Berlin to Vienna", "Yu-Chen watches the piano from the audience of the Golden Hall while Shiran looks at him",
+     "The bill for thirty-seven servings of tiramisu turns into seven tickets to Vienna. By day they meet an old man in a crypt who no longer wants to be called Majesty. By night Yu-Chen sits in the golden hall he has always dreamed of."),
+    ("Late winter 2028, before term", "Vienna", "Yu-Chen plays a painted station piano beside a violinist in an old coat",
+     "Two beds, one door, and a student council that likes to listen at it. A museum regular tells very good stories. And when the train is late, someone walks up with a violin."),
+    ("Late winter 2028, before term", "Berlin", "Oliver slumps on the sofa with a red cushion while his friends in sky blue cheer",
+     "Table Seven is full again. Somebody cuts an onion and somebody loses to one. Then comes the Manchester derby, with exactly one United supporter in the room."),
+    ("First week of the new term, 2028", "Berlin", "Professor Delorme turns from the blackboard as Newton points at a missing condition",
+     "Two clocks, one at 12:02 and one at 12:05. Which came first? Every teacher this term asks the same question in a different way: how do you know?"),
+    ("A weekend in the new term, 2028", "Magdeburg, Wernigerode and the Harz", "Two knights named Roland nod to each other across the old market of Magdeburg",
+     "Eleven people, two days, and a doll named Five-Nil. Oliver's Roland meets another Roland. In the mist there is a woman whose bells sound very nice."),
+    ("The new term, 2028", "Berlin, and news from Paris", "Tomoe Gozen jumps up shouting with a game controller while Kongming smiles over his tea",
+     "Zhuge Liang beats Zhou Yu as Zhuge Liang, then loses to his own wife. A few buildings away, the teachers finish arguing about reading lists, close the door, and begin to talk about Paris, Kyoto, and a number that must not be filled in carelessly."),
 ]
 
 RULES = [
@@ -155,6 +171,11 @@ PLACES = {
     "houtong": ("Houtong", "Ruifang, Taiwan", "The cat village in the mist, where the Chair of the Disciplinary Committee held her first formal talks with a local resident."),
     "jiufen": ("Jiufen", "Ruifang, Taiwan", "Red lanterns lighting up one after another, and the first pot of tea in the mountain town."),
     "pingxi": ("Pingxi", "Pingxi, Taiwan", "Sky lanterns covered in wishes, rising into the night beside the railway."),
+    "kaisergruft": ("The Imperial Crypt", "Vienna", "Voices grow quieter on the way down the stone steps. An old man watches people come and go here every day."),
+    "goldhall": ("The Golden Hall", "Vienna", "No magic needed, only a ticket. Mozart is inside."),
+    "wienstation": ("The Vienna station", "Vienna", "Under the delayed departures board stands a piano anyone may play."),
+    "magdeburg": ("Magdeburg", "On the Elbe, Germany", "Very windy. A stone Roland stands in the old market."),
+    "harz": ("The Harz Mountains", "Near Wernigerode, Germany", "Mist, moss and a small wooden shelter. If you hear a bell, go back to your own path."),
 }
 STILLS = ["The afternoon of the results", "The other side of Taipei Main Station", "Waiting Room Zero", "“Are you ready?”",
           "The gap in time", "Arriving at Astra", "Eleonora's speech", "The long river of civilization", "Roland",
@@ -203,7 +224,8 @@ LYRICS = [
 # 地圖與分部
 SPOTS = {"taipei": "Taipei", "dadaocheng": "Dadaocheng, 1996", "berlin": "Berlin", "dresden": "Dresden", "osaka": "Osaka", "kyoto": "Kyoto",
          "hiei": "Mount Hiei", "honnoji": "Honnō-ji, 1582", "hikone": "Hikone", "tokyo": "Tokyo", "paris": "Paris",
-         "yehliu": "Yehliu", "houtong": "Houtong", "jiufen": "Jiufen", "pingxi": "Pingxi"}
+         "yehliu": "Yehliu", "houtong": "Houtong", "jiufen": "Jiufen", "pingxi": "Pingxi",
+         "vienna": "Vienna", "magdeburg": "Magdeburg", "harz": "The Harz"}
 PART1 = ("Part One", "The Enrollment Arc")
 
 SONGS2 = ["Opening theme, “Call That Name”. Calling the ones who were taken back out of the dark.",
