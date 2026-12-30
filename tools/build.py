@@ -147,6 +147,11 @@ def atlas(up="", spots=None, parts=None, stops=None, t=None):
 
 # ── 首頁 ─────────────────────────────────────────────
 def home():
+    a, b, arc, _ = D.ARC
+    two1 = '<h3 class="set">第 1 到 10 章</h3>' if D.SONGS2 else ""
+    two2 = f'<h3 class="set">{arc}　第 {a} 到 {b} 章</h3><div class="two">' + "".join(
+        f'<figure><img src="assets/img/scene/{k}-s.webp" alt="{e(alt)}" loading="lazy"><figcaption><strong lang="ja">{ja}</strong><span>{kind}，{ln}</span><audio controls preload="none" src="assets/media/{k}.mp3"></audio></figcaption></figure>'
+        for k, ja, zh, kind, info, ln, alt in D.SONGS2) + "</div>" if D.SONGS2 else ""
     leads = "".join(
         f'<a class="lead" href="characters.html#{p["id"]}"><img src="assets/img/cast/{p["id"]}.webp" alt="" loading="lazy">'
         f'<strong>{p["name"]}</strong><span>{e(p["role"])}</span></a>' for p in D.LEADS)
@@ -189,10 +194,10 @@ def home():
 
 <section class="wrap songs-teaser">
 <div class="head"><h2>主題曲</h2><a href="media.html#op">歌詞與影片</a></div>
-<div class="two">
+{two1}<div class="two">
 <figure><img src="assets/img/scene/op-s.webp" alt="予辰與艾莉絲站在金色時鐘前" loading="lazy"><figcaption><strong lang="ja">まだ見ぬ明日へ</strong><span>片頭曲，4 分 05 秒</span><audio controls preload="none" src="assets/media/op.mp3"></audio></figcaption></figure>
 <figure><img src="assets/img/scene/ed-s.webp" alt="予辰與艾莉絲在夕陽的窗邊對坐" loading="lazy"><figcaption><strong lang="ja">十二時半の約束</strong><span>片尾曲，4 分鐘</span><audio controls preload="none" src="assets/media/ed.mp3"></audio></figcaption></figure>
-</div>
+</div>{two2}
 </section>
 """
     page("index.html", "時序紀行 CHRONICLE ZERO", "落榜的那天，他被一所地圖上找不到的學院錄取了。長篇奇幻小說《時序紀行》全文、PV、角色與主題曲。",
@@ -399,20 +404,29 @@ def lyrics():
     return songs
 
 
+def song_head(t, sub):
+    return f'<section class="wrap song-head"><div class="head"><h2>{t}</h2><p>{sub}</p></div></section>'
+
+
 def media():
-    op, ed = ("".join(f"<h4>{e(h)}</h4>" + "".join(f'<p><span lang="ja">{e(a)}</span>{e(b)}</p>' for a, b in ls)
-                      for h, ls in s) for s in lyrics())
+    ly = ["".join(f"<h4>{e(h)}</h4>" + "".join(f'<p><span lang="ja">{e(a)}</span>{e(b)}</p>' for a, b in ls)
+                      for h, ls in s) for s in lyrics()]
     stills = "".join(f'<a href="assets/img/scene/{k}.webp" data-sheet><img src="assets/img/scene/{k}-s.webp" alt="{e(t)}" loading="lazy"><span>{e(t)}</span></a>' for k, t in D.STILLS)
     vid = lambda src, poster: f'<video controls preload="none" playsinline poster="assets/img/scene/{poster}.webp"><source src="assets/media/{src}.mp4" type="video/mp4"></video>'
     song = lambda i, ja, zh, info, src, ly: f"""<section class="wrap song" id="{i}"><div>{vid(src, src)}
 <h2 lang="ja">{ja}</h2><p>{zh}。{info}</p><audio controls preload="none" src="assets/media/{src}.mp3"></audio>
 <p><a href="assets/media/{src}.mp3" download>下載 MP3</a></p></div><details class="lyrics" open><summary>歌詞</summary>{ly}</details></section>"""
+    a, b, arc, _ = D.ARC
+    kyoto = song_head(f"第二組主題曲　{arc}", f"第 {a} 到 {b} 章") + "".join(
+        song(k, ja, f"{kind}〈{zh}〉", info, k, x) for (k, ja, zh, kind, info, _, _), x in zip(D.SONGS2, ly[2:])) if D.SONGS2 else ""
     body = f"""
 <section class="dark media-top"><div class="wrap"><h1>影音</h1>
 <div class="pvs"><figure>{vid("pv", "b4")}<figcaption><strong>作品 PV</strong>1 分 22 秒，日文配音、繁中字幕</figcaption></figure>
 <figure>{vid("pv-delorme", "d-key")}<figcaption><strong>角色 PV：馬提亞斯・德洛姆</strong>46 秒，日文配音、繁中字幕</figcaption></figure></div></div></section>
-{song("op", "まだ見ぬ明日へ", "片頭曲〈致尚未見過的明天〉", "予辰的視角。", "op", op)}
-{song("ed", "十二時半の約束", "片尾曲〈十二點半的約定〉", "艾莉絲的視角。", "ed", ed)}
+{song_head("第一組主題曲", "第 1 到 10 章")}
+{song("op", "まだ見ぬ明日へ", "片頭曲〈致尚未見過的明天〉", "予辰的視角。", "op", ly[0])}
+{song("ed", "十二時半の約束", "片尾曲〈十二點半的約定〉", "艾莉絲的視角。", "ed", ly[1])}
+{kyoto}
 <section class="wrap"><div class="head"><h2>PV 場景</h2></div><div class="stills">{stills}</div></section>
 <dialog id="sheet"><button type="button" aria-label="關閉">關閉</button><img alt=""></dialog>
 """

@@ -208,3 +208,5 @@ SPOTS = {"taipei": "Taipei", "dadaocheng": "Dadaocheng, 1996", "berlin": "Berlin
          "hiei": "Mount Hiei", "honnoji": "Honnō-ji, 1582", "hikone": "Hikone", "tokyo": "Tokyo", "paris": "Paris",
          "yehliu": "Yehliu", "houtong": "Houtong", "jiufen": "Jiufen", "pingxi": "Pingxi"}
 PART1 = ("Part One", "The Academy Beyond the World")
+
+SONGS2 = []

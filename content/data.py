@@ -890,3 +890,6 @@ for _i, _c in enumerate(CHAPTERS, 1):
     if not _has(_c["img"]):
         _c["img"], _c["alt"] = _late.get(_i, ("ketsugoku", "血色湖面上的血觀音"))
 PLACES = [p for p in PLACES if _has(p[0])]
+
+# 第二組主題曲（京都篇）：(檔名, 日文名, 中文名, 片頭曲或片尾曲, 說明, 長度, 圖片說明)。歌詞接在 lyrics.md 後面
+SONGS2 = []
