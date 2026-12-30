@@ -148,7 +148,7 @@ def atlas(up="", spots=None, parts=None, stops=None, t=None):
 # ── 首頁 ─────────────────────────────────────────────
 def home():
     a, b, arc, _ = D.ARC
-    two1 = '<h3 class="set">第 1 到 10 章</h3>' if D.SONGS2 else ""
+    two1 = '<h3 class="set">入學篇　第 1 到 10 章</h3>' if D.SONGS2 else ""
     two2 = f'<h3 class="set">{arc}　第 {a} 到 {b} 章</h3><div class="two">' + "".join(
         f'<figure><img src="assets/img/scene/{k}-s.webp" alt="{e(alt)}" loading="lazy"><figcaption><strong lang="ja">{ja}</strong><span>{kind}，{ln}</span><audio controls preload="none" src="assets/media/{k}.mp3"></audio></figcaption></figure>'
         for k, ja, zh, kind, info, ln, alt in D.SONGS2) + "</div>" if D.SONGS2 else ""
@@ -426,7 +426,7 @@ def media():
 <section class="dark media-top"><div class="wrap"><h1>影音</h1>
 <div class="pvs"><figure>{vid("pv", "b4")}<figcaption><strong>作品 PV</strong>1 分 22 秒，日文配音、繁中字幕</figcaption></figure>
 <figure>{vid("pv-delorme", "d-key")}<figcaption><strong>角色 PV：馬提亞斯・德洛姆</strong>46 秒，日文配音、繁中字幕</figcaption></figure></div></div></section>
-{song_head("第一組主題曲", "第 1 到 10 章", "cover1", "第一部封面")}
+{song_head("第一組主題曲　入學篇", "第 1 到 10 章", "cover1", "入學篇封面")}
 {song("op", "まだ見ぬ明日へ", "片頭曲〈致尚未見過的明天〉", "予辰的視角。", "op", ly[0])}
 {song("ed", "十二時半の約束", "片尾曲〈十二點半的約定〉", "艾莉絲的視角。", "ed", ly[1])}
 {kyoto}

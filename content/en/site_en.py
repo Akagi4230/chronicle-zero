@@ -207,7 +207,7 @@ LYRICS = [
 SPOTS = {"taipei": "Taipei", "dadaocheng": "Dadaocheng, 1996", "berlin": "Berlin", "dresden": "Dresden", "osaka": "Osaka", "kyoto": "Kyoto",
          "hiei": "Mount Hiei", "honnoji": "Honnō-ji, 1582", "hikone": "Hikone", "tokyo": "Tokyo", "paris": "Paris",
          "yehliu": "Yehliu", "houtong": "Houtong", "jiufen": "Jiufen", "pingxi": "Pingxi"}
-PART1 = ("Part One", "The Academy Beyond the World")
+PART1 = ("Part One", "The Enrollment Arc")
 
 SONGS2 = ["Opening theme, “Call That Name”. Calling the ones who were taken back out of the dark.",
           "Ending theme, “Let Me Say Welcome Home”. Wrapped sweets, a light left on for someone, and sky lanterns."]
