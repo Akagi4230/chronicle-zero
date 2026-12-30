@@ -209,4 +209,25 @@ SPOTS = {"taipei": "Taipei", "dadaocheng": "Dadaocheng, 1996", "berlin": "Berlin
          "yehliu": "Yehliu", "houtong": "Houtong", "jiufen": "Jiufen", "pingxi": "Pingxi"}
 PART1 = ("Part One", "The Academy Beyond the World")
 
-SONGS2 = []
+SONGS2 = ["Opening theme, “Call That Name”. Calling the ones who were taken back out of the dark.",
+          "Ending theme, “Let Me Say Welcome Home”. Wrapped sweets, a light left on for someone, and sky lanterns."]
+
+LYRICS += [
+    [("Verse 1", ["In the snowbound old capital, on a night without sleep", "a distant fire stains the sky", "At the far end of a letter that never arrived", "someone is crying even now"]),
+     ("Pre-chorus", ["I'm not strong at all, and it's all right to tremble", "You don't have to stand alone"]),
+     ("Chorus", ["Call that name, even if your voice gives out", "From the bottom of the dark I will bring you back", "Past the memory of a burning city", "let's go home, to where a light is waiting"]),
+     ("Verse 2", ["Tears hidden deep inside the mirror", "the wound of a heart they called a demon", "The blue banner has not broken yet", "The red flame will become our road"]),
+     ("Pre-chorus", ["Tie the loosened thread once more", "Let's guard the empty seat"]),
+     ("Chorus", ["Call that name, kick up the snow", "and shoot down the black sun", "The stolen voices, the days that were erased", "we won't forget a single one of them"]),
+     ("Bridge", ["When the New Year's Eve bells fell silent", "I was praying in the quiet morning", "The hand held out, asking to be saved", "I'll never let it go, I'll never let it go"]),
+     ("Final chorus", ["Call that name, even if your voice gives out", "From the bottom of the dark I will bring you back", "Past the memory of a burning city", "let's go home, to where a light is waiting", "However many times it takes, I'll keep on calling", "until the day you turn around"])],
+    [("Verse 1", ["You laughed on the other side of the steam", "and spilled a little of your half-finished tea", "“See you next time,” you said, still waving", "and turned the snowy corner"]),
+     ("Pre-chorus", ["Wrapped sweets, a red cord", "waiting to be untied"]),
+     ("Chorus", ["Let me say welcome home", "I'll leave the light on at the door", "Each time morning comes I'll set this out", "and each time night comes I'll take it in"]),
+     ("Verse 2", ["The quiet town after the festival", "the footprints of someone I don't know", "You were always so good at joking", "but there are nights you can't quite smile"]),
+     ("Pre-chorus", ["If the address has changed", "I'll deliver it wherever you are"]),
+     ("Chorus", ["Let me say welcome home", "I'll write your name down on paper", "Not forgetting is all I can do now", "and it becomes the road that leads to you"]),
+     ("Bridge", ["I let one wish go into the sky", "for you who live, for you who sleep", "So that it won't go out even when day breaks", "I'll light one for every name"]),
+     ("Final chorus", ["Let me say welcome home", "I won't put out the light at the door", "So the hands that untie the red cord", "won't be cold, I'll be waiting"]),
+     ("Outro", ["Welcome home, welcome home"])],
+]
