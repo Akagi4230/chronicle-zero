@@ -125,6 +125,16 @@ audio{width:100%;margin-top:12px;height:44px}
 .page-head h1,.media-top h1{font-size:clamp(36px,5vw,60px)}
 .page-head p{color:var(--soft);margin-top:8px}
 body:not(.home):not(.read) .group{padding-top:0}
+.tabs{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px 24px;margin-top:28px;scroll-margin-top:16px}
+.tabs a{display:flex;flex-direction:column;text-decoration:none;padding:10px 0;border-bottom:3px solid var(--line)}
+@media(min-width:861px){.tabs:has(a:nth-child(6)){grid-template-columns:repeat(4,1fr)}}
+.tabs strong{font:900 18px/1.4 var(--serif)}
+.tabs span{font-size:14px;color:var(--soft);white-space:nowrap}
+.tabs a:hover strong{text-decoration:underline;text-underline-offset:4px}
+.tabs a[aria-current]{border-color:#1f3163}
+.panel>.jump{padding-block:0;margin-top:22px;margin-bottom:28px}
+.panel>#leads,.panel>.group:first-child{padding-top:44px!important}
+.next-tab{padding-block:0 56px}.next-tab a{font:900 18px/1.4 var(--serif)}
 .jump{display:flex;flex-wrap:wrap;gap:4px 22px;margin-top:20px}
 .jump a{padding:6px 0;font-size:16px}
 .group,#leads,details{scroll-margin-top:16px}
@@ -344,3 +354,4 @@ html:lang(en) .hero p{letter-spacing:.02em}
 .song-head a{flex:none;width:clamp(120px,16vw,200px)}.song-head img{display:block;width:100%;height:auto}.song-head h2{margin:0 0 6px}.song-head p{color:var(--soft);margin:0}
 .song+.song-head{padding-top:clamp(56px,7vw,96px)}
 .songs-teaser .set{font:500 16px var(--sans);color:var(--soft);margin:0 0 14px}.songs-teaser .two+.set{margin-top:44px}
+@media(max-width:600px){.tabs{grid-template-columns:1fr 1fr!important;gap:6px 16px}.tabs strong{font-size:16px}}

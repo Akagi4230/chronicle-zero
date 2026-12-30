@@ -967,3 +967,28 @@ SONGS2 = [
     ("op2", "その名を呼べ", "呼喊那個名字吧", "片頭曲", "把被奪走的人，從黑暗裡喊回來。", "4 分鐘", "下雪的京都夜裡，予辰伸手呼喊，紫蘭站在他身旁"),
     ("ed2", "おかえりを言わせて", "讓我對你說歡迎回來", "片尾曲", "包好的點心、為歸人留的燈，與天燈。", "4 分 04 秒", "雪夜的店門口亮著燈，長椅上放著繫紅繩的點心袋"),
 ]
+
+# 角色頁的分類：(分類 id, 中文, 英文, [(小組 id, 中文, 英文, 人物 id)])。GROUPS 裡已有的小組沿用原本的名稱和說明，後面登場的人用 more 補進去。
+CAST_TABS = [
+    ("main", "主角與第七桌", "Main cast", [("leads", "主要角色", "Main characters", ""), ("table7", "", "", "")]),
+    ("academy", "學院", "The academy", [
+        ("council", "", "", ""), ("faculty", "", "", "weber"),
+        ("seniors", "研究生與高年級生", "Graduate and senior students", "elena hasan andrei"), ("staff", "", "", "")]),
+    ("cup", "星軌盃", "Star Track Cup", [("rivals", "", "", "")]),
+    ("houses", "九條家與近衛家", "Kujo and Konoe", [
+        ("kujo", "九條家", "The Kujo family", "xuansong shiraume chigiku naomaki qingbai zhuchun xueying kagekaede fuyusugi"),
+        ("konoe", "近衛家", "The Konoe family", "dongzhen yushen nari")]),
+    ("foes", "敵方", "Adversaries", [
+        ("enemies", "敵方契約者", "Enemy contractors", "muneomi kageomi yanzhi sakuya taketo soichi sumika kohei sayo kanade seiji eiji"),
+        ("unknown", "身分不明的人", "Identity unknown", "visitor zero")]),
+    ("others", "家人與旅途", "Family and travels", [
+        ("guests", "", "", ""), ("met", "旅途中遇見的人", "Met along the way", "qiuyue zhenguo yushan sota eszter yuting gruen")]),
+    ("allies", "夥伴的殘響", "Allied echoes", [
+        ("echo-main", "主角與第七桌的殘響", "Echoes of the main cast", "kongming yukimura2 tomoe roland hisashige weizheng cleopatra quixote sandwich anokye chopin"),
+        ("echo-school", "學院與星軌盃的殘響", "Echoes of the academy and the Cup", "newton zhaoyun castor pollux belisarius khaldun comenius turing ressel kepler germain montgolfier mulan zhangheng zhenyi luban"),
+        ("echo-house", "九條家與近衛家的殘響", "Echoes of the Kujo and Konoe", "kenshin fuhao jadwiga hanbei hideyoshi yoshitsune seimei shikefa dazai yukimura shingen masamune ieyasu tadakatsu sasuke"),
+        ("echo-met", "旅途中遇見的殘響", "Echoes met along the way", "lanyu tsuru roland2")]),
+    ("dark", "敵方與無主殘響", "Hostile and unbound echoes", [
+        ("echo-foe", "敵方的殘響", "Hostile echoes", "nobunaga mitsuhide guidie katsuie nagahide nagamasa oichi ranmaru yoshinari kazumasu hisahide motonari lubu wallenstein mordred doman gilles gilles2"),
+        ("echo-free", "無主的殘響", "Unbound echoes", "yoshitsugu mitsunari muneshige fjoseph schubert horthy margarete")]),
+]

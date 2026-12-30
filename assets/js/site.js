@@ -118,6 +118,28 @@
     start.textContent = en ? `Continue ${last.no || ''}` : `繼續讀${last.no || ''}`;
   }
 
+  // 插圖與角色頁：一次只顯示一個分類，網址指到裡面的人物或章節時會打開那一類
+  const tabBar = $('#tabs');
+  if (tabBar) {
+    const links = $$('a', tabBar), panels = $$('.panel');
+    const show = jump => {
+      const hit = location.hash.length > 1 && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+      const at = Math.max(0, panels.findIndex(p => hit && p.contains(hit)));
+      panels.forEach((p, i) => { p.hidden = i !== at; });
+      links.forEach((a, i) => i === at ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'));
+      if (jump && hit) (panels.includes(hit) ? tabBar : hit).scrollIntoView({ behavior: 'instant' });
+    };
+    [...links, ...$$('.next-tab a')].forEach(a => a.addEventListener('click', ev => {
+      if (ev.metaKey || ev.ctrlKey || ev.shiftKey) return;
+      ev.preventDefault();
+      history.pushState(null, '', a.hash);
+      show(!links.includes(a));
+    }));
+    addEventListener('hashchange', () => show(true));
+    addEventListener('popstate', () => show(false));
+    show(true);
+  }
+
   // 影片與歌曲：一次只播一個
   document.addEventListener('play', ev => {
     if (ev.target.muted) return;

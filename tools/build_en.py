@@ -189,17 +189,22 @@ def build(B):
 {quote}
 <dl>{facts}</dl></div></article>"""
 
-    jump = "".join(f'<a href="#{g[0]}">{G[g[0]][0]}</a>' for g in D.GROUPS)
-    jump += "".join(f'<a href="#later{i}">{G[f"later{i}"][0]}</a>' for i in range(1, len(D.LATER) + 1))
-    out = (f'<div class="wrap page-head"><h1>Characters</h1><p>All {len(everyone)} people who appear up to Chapter {len(NOVEL)}. Select a picture to see the full portrait. Every line quoted here comes from the novel.</p>'
-           f'<nav class="jump" aria-label="Character groups"><a href="#leads">Main characters</a>{jump}</nav></div>'
-           f'<section class="wrap" id="leads" aria-label="Main characters"><div class="lead-list">{"".join(person(p, True) for p in leads)}</div></section>')
-    for g in D.GROUPS:
-        out += (f'<section class="wrap group" id="{g[0]}"><div class="head"><h2>{G[g[0]][0]}</h2><p>{T(G[g[0]][1])}</p></div>'
-                f'<div class="people">{"".join(person(p) for p in g[3])}</div></section>')
-    later = "".join(f"<details open id='later{i}'><summary>{G[f'later{i}'][0]}</summary><div class='people'>{''.join(person(p) for p in items)}</div></details>"
-                    for i, (_, items) in enumerate(D.LATER, 1))
-    out += f'<section class="wrap group"><div class="head"><h2>Those who come later</h2><p>Spoilers ahead. If you haven’t read a chapter yet, you can fold its section away.</p></div>{later}</section>{sheet}'
+    items = []
+    for tid, _, name, groups in B.cast_tabs():
+        html, n = "", sum(len(g[4]) for g in groups)
+        title = lambda g: G[g[0]][0] if g[0] in G else g[2]
+        if len(groups) > 1 and tid != "main":
+            html += '<nav class="wrap jump" aria-label="Groups">' + "".join(f'<a href="#{g[0]}">{title(g)}</a>' for g in groups) + "</nav>"
+        for g in groups:
+            if g[0] == "leads":
+                html += f'<section class="wrap" id="leads" aria-label="Main characters"><div class="lead-list">{"".join(person(p, True) for p in g[4])}</div></section>'
+            else:
+                desc = f"<p>{T(G[g[0]][1])}</p>" if g[0] in G and G[g[0]][1] else ""
+                html += (f'<section class="wrap group" id="{g[0]}"><div class="head"><h2>{title(g)}</h2>{desc}</div>'
+                         f'<div class="people">{"".join(person(p) for p in g[4])}</div></section>')
+        items.append((tid, name, f"{n} people", html))
+    out = (f'<div class="wrap page-head"><h1>Characters</h1><p>All {len(everyone)} people who appear up to Chapter {len(NOVEL)}. Choose a group, then select a picture to see the full portrait. '
+           f'The descriptions contain spoilers for later chapters.</p></div>' + B.tabs(items, "Character groups") + sheet)
     page("en/characters.html", "Characters | CHRONICLE ZERO", "Lin Yu-Chen, Alice, Kujo Shiran, Table Seven, the student council and the professors.", out, "cast", 1, lang="en")
 
     # 世界

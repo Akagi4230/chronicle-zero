@@ -284,7 +284,7 @@ def reader():
 # ── 角色 ─────────────────────────────────────────────
 def person(p, lead=False):
     facts = "".join(f"<div><dt>{k}</dt><dd>{e(v)}</dd></div>" for k, v in
-                    (("身分", p["role"]), ("出身", p.get("home")), ("契約殘響", p.get("echo"))) if v)
+                    (("身分", p["role"]), ("出身", p.get("home")), ("契約殘響", p.get("echo")), ("登場", p.get("since"))) if v)
     latin = f'<span lang="en">{p["latin"]}</span>' if p.get("latin") else ""
     quote = ""
     if p.get("quote"):
@@ -302,21 +302,51 @@ def person(p, lead=False):
 <dl>{facts}</dl></div></article>"""
 
 
+def cast_tabs():
+    """[(分類 id, 中文, 英文, [(小組 id, 中文, 英文, 說明, 人物)])]，每個人剛好出現一次"""
+    old = {g[0]: g for g in D.GROUPS}
+    everyone = {p["id"]: p for p in D.LEADS + [p for g in D.GROUPS for p in g[3]]}
+    for when, items in D.LATER:
+        everyone.update({p["id"]: dict(p, since=when.replace("登場", "")) for p in items})
+    out, used = [], []
+    for tid, zh, en, groups in D.CAST_TABS:
+        gs = []
+        for gid, name, gen, more in groups:
+            people = D.LEADS if gid == "leads" else old[gid][3] if gid in old else []
+            people = [everyone[p["id"]] for p in people] + [everyone[i] for i in more.split()]
+            used += [p["id"] for p in people]
+            gs.append((gid, name or old[gid][1], gen, old[gid][2] if gid in old else "", people))
+        out.append((tid, zh, en, gs))
+    assert sorted(used) == sorted(everyone), set(everyone) ^ set(used) or "重複的人物"
+    return out
+
+
+def tabs(items, label):
+    """items: [(id, 標題, 小字, 內容)]。沒有 JavaScript 時全部內容照順序顯示"""
+    nav = "".join(f'<a href="#{i}"><strong>{t}</strong><span>{n}</span></a>' for i, t, n, _ in items)
+    out = f'<nav class="wrap tabs" id="tabs" aria-label="{label}">{nav}</nav>'
+    for k, (i, t, _, html) in enumerate(items):
+        nxt = f'<p class="wrap next-tab"><a href="#{items[k+1][0]}">{items[k+1][1]} →</a></p>' if k + 1 < len(items) else ""
+        out += f'<div class="panel" id="{i}">{html}{nxt}</div>'
+    return out
+
+
 def characters():
-    total = len(D.LEADS) + sum(len(g[3]) for g in D.GROUPS) + sum(len(g[1]) for g in D.LATER)
-    jump = "".join(f'<a href="#{gid}">{name}</a>' for gid, name, _, _ in D.GROUPS)
-    jump += "".join(f'<a href="#later{i}">{when}</a>' for i, (when, _) in enumerate(D.LATER, 1))
-    out = (f'<div class="wrap page-head"><h1>角色</h1><p>到{NOVEL[-1]["no"]}為止登場的 {total} 個人。點圖片可以看完整立繪，每一句台詞都出自小說。</p>'
-           f'<nav class="jump" aria-label="角色分類"><a href="#leads">主要角色</a>{jump}</nav></div>')
-    out += '<section class="wrap" id="leads" aria-label="主要角色"><div class="lead-list">' + "".join(person(p, True) for p in D.LEADS) + "</div></section>"
-    for gid, name, desc, people in D.GROUPS:
-        out += (f'<section class="wrap group" id="{gid}"><div class="head"><h2>{name}</h2><p>{e(desc)}</p></div>'
-                f'<div class="people">{"".join(person(p) for p in people)}</div></section>')
-    later = ""
-    for i, (when, items) in enumerate(D.LATER, 1):
-        later += f"<details open id='later{i}'><summary>{when}</summary><div class='people'>{''.join(person(p) for p in items)}</div></details>"
-    out += f'<section class="wrap group"><div class="head"><h2>後來才登場的人</h2><p>這裡會提到劇情。還沒讀到的話，可以先把那一章收起來。</p></div>{later}</section>'
-    out += '<dialog id="sheet"><button type="button" aria-label="關閉">關閉</button><img alt=""></dialog>'
+    items, total = [], 0
+    for tid, name, _, groups in cast_tabs():
+        html, n = "", sum(len(g[4]) for g in groups)
+        if len(groups) > 1 and tid != "main":
+            html += '<nav class="wrap jump" aria-label="小組">' + "".join(f'<a href="#{g[0]}">{g[1]}</a>' for g in groups) + "</nav>"
+        for gid, title, _, desc, people in groups:
+            if gid == "leads":
+                html += '<section class="wrap" id="leads" aria-label="主要角色"><div class="lead-list">' + "".join(person(p, True) for p in people) + "</div></section>"
+            else:
+                html += (f'<section class="wrap group" id="{gid}"><div class="head"><h2>{title}</h2>{f"<p>{e(desc)}</p>" if desc else ""}</div>'
+                         f'<div class="people">{"".join(person(p) for p in people)}</div></section>')
+        total += n
+        items.append((tid, name, f"{n} 人", html))
+    out = (f'<div class="wrap page-head"><h1>角色</h1><p>到{NOVEL[-1]["no"]}為止登場的 {total} 個人。選一個分類來看，點圖片可以放大立繪。介紹會提到劇情，後來才登場的人都標了是第幾章。</p></div>'
+           + tabs(items, "角色分類") + '<dialog id="sheet"><button type="button" aria-label="關閉">關閉</button><img alt=""></dialog>')
     page("characters.html", "角色｜時序紀行", "林予辰、艾莉絲、九條紫蘭，以及第七桌、學生會與教授們。", out, "cast")
 
 
@@ -355,30 +385,34 @@ def world():
 
 # ── 插圖 ─────────────────────────────────────────────
 def gallery():
-    out, total = "", 0
-    for i, n in enumerate(NOVEL, 1):
-        pics = [x for x in D.ILLUST if x[0] == i and (ROOT / f"assets/img/scene/{x[2]}.webp").exists()]
-        # 依內文出現的順序排
-        ps = [p for s in n["sections"] for p in s["p"]]
-        pics.sort(key=lambda x: next(j for j, p in enumerate(ps) if p.startswith(x[1])))
-        if not pics:
-            continue
-        total += len(pics)
-        figs = "".join(gallery_item(k, alt, f"read/ch{i:02d}.html#{k}", "看這一段") for _, _, k, alt in pics)
-        out += (f'<section class="wrap group" id="ch{i}"><div class="head"><h2><span class="no">{n["no"]}</span>{e(n["title"])}</h2></div>'
-                f'<div class="places arts">{figs}</div></section>')
+    items, total = [], 0
+    for a, b, no, title, _, _ in D.PARTS:
+        html, jump, count = "", "", 0
+        for i, n in enumerate(NOVEL[a - 1:b], a):
+            pics = [x for x in D.ILLUST if x[0] == i and (ROOT / f"assets/img/scene/{x[2]}.webp").exists()]
+            # 依內文出現的順序排
+            ps = [p for s in n["sections"] for p in s["p"]]
+            pics.sort(key=lambda x: next(j for j, p in enumerate(ps) if p.startswith(x[1])))
+            if not pics:
+                continue
+            count += len(pics)
+            jump += f'<a href="#ch{i}">{n["no"]}</a>'
+            figs = "".join(gallery_item(k, alt, f"read/ch{i:02d}.html#{k}", "看這一段") for _, _, k, alt in pics)
+            html += (f'<section class="wrap group" id="ch{i}"><div class="head"><h2><span class="no">{n["no"]}</span>{e(n["title"])}</h2></div>'
+                     f'<div class="places arts">{figs}</div></section>')
+        if html:
+            total += count
+            items.append((f"part{len(items) + 1}", f"{no}　{title}", f"{count} 張", f'<nav class="wrap jump" aria-label="{no}的章節">{jump}</nav>{html}'))
     cov = [(k, f"{n}　{t}", a) for a, _, n, t, k, _ in D.PARTS if has_cover(k)]
     if has_cover(D.ARC[3]):
         cov.insert(2, (D.ARC[3], f"{D.ARC[2]}　第{cn(D.ARC[0])}到{cn(D.ARC[1])}章", D.ARC[0]))
     if cov:
-        out = ('<section class="wrap group" id="covers"><div class="head"><h2>封面</h2></div><div class="covers">' + "".join(
+        items.append(("covers", "封面", f"{len(cov)} 張", '<section class="wrap group" aria-label="封面"><div class="covers">' + "".join(
             f'<figure><a href="assets/img/cover/{k}.webp" data-sheet aria-label="放大封面"><img src="assets/img/cover/{k}-s.webp" alt="{t}封面" loading="lazy" width="480" height="702"></a>'
-            f'<figcaption><a href="read/ch{a:02d}.html">{t}</a></figcaption></figure>' for k, t, a in cov) + "</div></section>") + out
-    jump = ('<a href="#covers">封面</a>' if cov else "") + "".join(f'<a href="#ch{i}">{n["no"]}</a>' for i, n in enumerate(NOVEL, 1) if f'id="ch{i}"' in out)
-    head = (f'<div class="wrap page-head"><h1>插圖</h1><p>小說裡的 {total} 張插圖，照章節排列。點圖片可以放大，還沒讀到的章節可能會有劇情。</p>'
-            f'<nav class="jump" aria-label="章節">{jump}</nav></div>')
-    page("gallery.html", "插圖｜時序紀行", "《時序紀行》全部小說插圖，照章節排列。",
-         head + out + '<dialog id="sheet"><button type="button" aria-label="關閉">關閉</button><img alt=""></dialog>', "gallery")
+            f'<figcaption><a href="read/ch{a:02d}.html">{t}</a></figcaption></figure>' for k, t, a in cov) + "</div></section>"))
+    head = f'<div class="wrap page-head"><h1>插圖</h1><p>小說裡的 {total} 張插圖，分成四部來看。點圖片可以放大，還沒讀到的章節可能會有劇情。</p></div>'
+    page("gallery.html", "插圖｜時序紀行", "《時序紀行》全部小說插圖，照四部分類。",
+         head + tabs(items, "插圖分類") + '<dialog id="sheet"><button type="button" aria-label="關閉">關閉</button><img alt=""></dialog>', "gallery")
 
 
 def gallery_item(k, alt, link, label, up="", zoom="放大插圖"):
