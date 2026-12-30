@@ -109,7 +109,7 @@ def build(B):
 <section class="wrap" id="route">
 <div class="head"><h2>The first five chapters, and the places they went</h2>
 <p>{ONLY_ZH}</p></div>
-{B.route(S.LANES, stops)}
+{B.atlas("../", S.SPOTS, [(1, N_EN, S.PART1[0], S.PART1[1], "cover1", "", "")], stops, dict(read="Read this chapter", world="Whole world", mine="Yu-Chen’s journey", other="Elsewhere at the same time", map="World map with the places of each chapter", cover="Enlarge cover"))}
 </section>
 
 <section class="dark cast-strip">

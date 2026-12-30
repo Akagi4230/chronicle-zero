@@ -12,10 +12,16 @@ TITLES = ["Next Stop: An Unknown Future", "The Academy Beyond the World", "A Bel
           "A Shadow Without a Name, a Road Home Unfinished", "The Blood-Red Capital and Those Who Never Came Home",
           "The Maze of the Blood Prison, an Old Friend's Spear", "Embers of Shizugatake, the Return of the Red Spear",
           "The Twin Blades of the Mori, a Blue Banner That Will Not Fall", "Fallen Blossoms Go Home; Where Is My Husband?",
-          "Old Grudges of Yamazaki, a Hundred Demons at the Gate"]
+          "Old Grudges of Yamazaki, a Hundred Demons at the Gate",
+          "A Flower Asleep in the Mirror, the Demon King Arrives", "Snow Buries the Butterfly Garden, the Throne of the Black Castle",
+          "Six Coins Burn Again, the Woman of the Variant Text", "The Butterfly Falls Without a Sound, the Demon King Returns to His Seat",
+          "The Black Sun Sets, a Guest from the Underworld", "The Departed Have Names, the Long Night Is Still Warm",
+          "A Ticket Home, an Unexpected Guest", "Mountains and Sea in the Mist, Lamps of the Living",
+          "Old Jokes, Familiar Noise"]
 
 NUM = ["One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten", "Eleven", "Twelve", "Thirteen",
-       "Fourteen", "Fifteen", "Sixteen", "Seventeen", "Eighteen", "Nineteen", "Twenty", "Twenty-One", "Twenty-Two", "Twenty-Three", "Twenty-Four", "Twenty-Five"]
+       "Fourteen", "Fifteen", "Sixteen", "Seventeen", "Eighteen", "Nineteen", "Twenty", "Twenty-One", "Twenty-Two", "Twenty-Three", "Twenty-Four", "Twenty-Five",
+       "Twenty-Six", "Twenty-Seven", "Twenty-Eight", "Twenty-Nine", "Thirty", "Thirty-One", "Thirty-Two", "Thirty-Three", "Thirty-Four"]
 
 EPIGRAPHS = {
     2: "Only later did I understand that belonging is not a matter of finding a place where everyone approves of you. It is finding a group of people who know just how ordinary you are, and still keep a seat for you.",
@@ -71,6 +77,24 @@ CHAPTERS = [
     ("Jan 4, 2028", "The blood prison of Honnō-ji", "", "Foxfire becomes a boat on a lake of blood. On the other shore wait a father and a son. Elsewhere, Yu-Chen is ordered to rest on the back of a crow."),
     ("Jan 4, 2028", "The blood prison of Honnō-ji", "", "Somebody entrusts his last words to an opponent, and somebody remembers every place they went together. Shiran thinks of a fat horse that looked like a pig."),
     ("Jan 4, 2028", "The stone garden of the blood prison", "", "The two parties meet again, and the sightseeing group on the crow keeps growing. Akechi Mitsuhide bars the way with an army of nameless ghosts."),
+    ("Jan 4, 2028", "The blood prison of Honnō-ji", "Nobunaga and Kichō before the temple gate, a demon king's shadow as large as a castle behind them",
+     "A boy walks into the sound of rain to wake the girl who is sleeping there. Oichi finally tells her demons to stand down. Then the snow butterflies come, and behind them the real Demon King."),
+    ("Jan 4, 2028", "The blood prison of Honnō-ji", "Yukimura's red spear against Kichō and her great ice butterfly",
+     "The party splits in two. Hideyoshi goes to ask his old lord how much of him is left, and Yukimura walks into Kichō's snow."),
+    ("Jan 4, 2028", "The blood prison of Honnō-ji", "Six rings of fire turn inward as Yukimura's spear breaks a wall of ice",
+     "The corridors rewrite themselves; the photographs on a phone do not. Yukimura can't finish his sixth step, until he remembers a young man who always got up and tried again."),
+    ("Jan 4, 2028", "The blood prison of Honnō-ji", "Kichō dissolves into white butterflies while Oichi holds a splinter of porcelain",
+     "Two strategists on two battlefields find the same seam. A fan breaks, letters fall to the ground, and the black throne stands empty. But somebody is laughing."),
+    ("Jan 4 – 5, 2028", "Honnō-ji to Kyoto", "A man with an obsidian ring and an onmyoji hold a door open in the collapsing temple",
+     "\"Try and beat me once more.\" This time there are three paths to cut. While the temple falls, a bell rings outside, and someone comes to pick something up."),
+    ("Jan 5 – 8, 2028", "Kyoto, and Paris in winter", "In a snowy garden Hideyoshi lays down three flowers while Yu-Chen lights a lamp",
+     "The news calls it a gas accident. The Kujo family keeps two books, one for those who are gone and one for those who have not come back yet. Then there is hot oden, and a phone call from Paris."),
+    ("Late Jan 2028", "Kyoto to Taipei", "Kongming and Yukimura appear out of thin air in the Lin family's living room",
+     "Two tickets to two different cities become the same ticket when a train breaks down. Shiran is only changing trains. Yu-Chen takes a deep breath at his own front door."),
+    ("Jan 25 – 26, 2028", "Taipei, Yehliu, Houtong, Jiufen and Pingxi", "Yu-Chen and Shiran let go of a sky lantern in Pingxi",
+     "Crooked New Year's couplets, garlic to peel, and red envelopes for three historical figures. On New Year's Day they see the sea, the cats and the lanterns. Nothing has to be stopped today."),
+    ("Early Feb 2028", "Taipei to Berlin", "The student council office, with Luca pleading over a form and Shiran at the door",
+     "Somebody slaps him on the shoulder outside the station: his best friend from high school. Beef noodles, peanut candy, a photo nobody is happy with. Then the train to winter, and a door that is always loud."),
 ]
 
 RULES = [
@@ -126,6 +150,11 @@ PLACES = {
     "hikone": ("The Lake at Hikone", "Shiga, Japan", "The ordinary lake is calm. Only through the seashell seal can you see the other castle in its reflection."),
     "ketsugoku": ("The Demon King's Blood Prison", "Hikone, an artificial layer of history", "A pool of blood, pillars hanging upside down, and a Kannon of blood with countless long arms. It is not a real deity."),
     "kujo-gate": ("The Gate of the Kujo Residence", "Kyoto, Japan", "An afternoon in early January, the New Year decorations still up. Someone comes running along the stone path."),
+    "bloodkannon": ("The Blood Kannon", "The depths of the blood prison", "A colossus with many arms on a red lotus. After the Demon King fell, one petal was still glowing."),
+    "yehliu": ("Yehliu", "The north coast of Taiwan", "Rocks slowly carved by wind and sea. Here Shiran is reminded that she doesn't have to write a report today."),
+    "houtong": ("Houtong", "Ruifang, Taiwan", "The cat village in the mist, where the Chair of the Disciplinary Committee held her first formal talks with a local resident."),
+    "jiufen": ("Jiufen", "Ruifang, Taiwan", "Red lanterns lighting up one after another, and the first pot of tea in the mountain town."),
+    "pingxi": ("Pingxi", "Pingxi, Taiwan", "Sky lanterns covered in wishes, rising into the night beside the railway."),
 }
 STILLS = ["The afternoon of the results", "The other side of Taipei Main Station", "Waiting Room Zero", "“Are you ready?”",
           "The gap in time", "Arriving at Astra", "Eleonora's speech", "The long river of civilization", "Roland",
@@ -170,3 +199,9 @@ LYRICS = [
      ("Bridge", ["Even if tomorrow brings rain", "Something good might still happen", "The side of your face, as you said so", "I write it down, so I won't forget"]),
      ("Final chorus", ["So that I can say “See you tomorrow”", "I hold this day called today", "Half past twelve, on a day still to come", "I'll be walking to where you are", "Tomorrow again, see you tomorrow"])],
 ]
+
+# 地圖與分部
+SPOTS = {"taipei": "Taipei", "dadaocheng": "Dadaocheng, 1996", "berlin": "Berlin", "dresden": "Dresden", "osaka": "Osaka", "kyoto": "Kyoto",
+         "hiei": "Mount Hiei", "honnoji": "Honnō-ji, 1582", "hikone": "Hikone", "tokyo": "Tokyo", "paris": "Paris",
+         "yehliu": "Yehliu", "houtong": "Houtong", "jiufen": "Jiufen", "pingxi": "Pingxi"}
+PART1 = ("Part One", "The Academy Beyond the World")

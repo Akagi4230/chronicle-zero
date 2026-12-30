@@ -97,69 +97,52 @@ def page(path, title, desc, body, active="", depth=0, cls="", style="", script="
     out.write_text(html, "utf-8")
 
 
-# ── 路線圖 ────────────────────────────────────────────
-LANES = ["台北 1996", "台北", "柏林", "德勒斯登", "大阪", "京都", "彥根", "東京"]
-# 每章的停靠點：(章內位置 -0.5~0.5, 路線)
-MAIN = [(1, -.3, 1), (1, .2, 2), (2, 0, 2), (3, 0, 2), (4, 0, 2), (5, 0, 2), (6, -.25, 2), (6, .25, 0),
-        (7, 0, 0), (8, -.25, 2), (8, .1, 2), (9, 0, 2), (10, -.36, 2), (10, 0, 3), (10, .36, 5),
-        (11, 0, 5), (12, 0, 5), (13, 0, 5), (14, 0, 5), (15, 0, 5),
-        (16, 0, 5), (17, 0, 5), (18, 0, 5),
-        (19, 0, 5), (20, 0, 5), (21, 0, 5), (22, 0, 5), (23, 0, 5), (24, 0, 5), (25, 0, 5)]
-PAST = ' class="past"'
-SIDE = [[(9, -.25, 4), (9, .25, 5)], [(15, -.25, 5), (15, .25, 6)], [(17, -.3, 7), (18, -.3, 7), (18, .05, 6), (18, .3, 5)], [(19, -.3, 2), (19, .3, 5)]]
+# ── 世界地圖與章節 ────────────────────────────────────
+def cn(n):
+    d = "零一二三四五六七八九"
+    return (("" if n < 20 else d[n // 10]) + "十" + (d[n % 10] if n % 10 else "")) if n >= 10 else d[n]
 
 
-def curve(points, vertical):
-    d = ""
-    for i, (x, y) in enumerate(points):
-        if i == 0:
-            d = f"M{x:g} {y:g}"
-            continue
-        px, py = points[i - 1]
-        if vertical:
-            m = (py + y) / 2
-            d += f"C{px:g} {m:g} {x:g} {m:g} {x:g} {y:g}"
-        else:
-            m = (px + x) / 2
-            d += f"C{m:g} {py:g} {m:g} {y:g} {x:g} {y:g}"
-    return d
+def has_cover(k):
+    return (ROOT / f"assets/img/cover/{k}.webp").exists()
 
 
-def route(lanes_=LANES, stops=None):
-    """stops 可以只給前幾章，路線圖就只畫到那裡。"""
-    # 桌機：橫向，每章一欄，對齊下方的章名
-    n_ch = len(stops) if stops else len(NOVEL)
-    MAIN_ = [x for x in MAIN if x[0] <= n_ch]
-    SIDE_ = [g for g in SIDE if g[-1][0] <= n_ch]
-    X = lambda c, o: 120 + (c - .5 + o) * 1000 / n_ch
-    Y = lambda l: 28 + l * 46
-    m = [(X(c, o), Y(l)) for c, o, l in MAIN_]
-    s = [[(X(c, o), Y(l)) for c, o, l in g] for g in SIDE_]
-    lanes = "".join(
-        f'<line x1="120" x2="1120" y1="{Y(i)}" y2="{Y(i)}"{PAST if i == 0 else ""}/>'
-        f'<text x="0" y="{Y(i) + 5}">{n}</text>' for i, n in enumerate(lanes_))
-    dots = lambda pts, r: "".join(f'<circle cx="{x:g}" cy="{y:g}" r="{r}"/>' for x, y in pts)
-    svg = (f'<svg class="map" viewBox="0 0 1120 378" aria-hidden="true"><g class="lanes">{lanes}</g>'
-           f'<g class="side">{"".join(f'<path d="{curve(g, False)}"/>{dots(g, 5)}' for g in s)}</g>'
-           f'<g class="main"><path d="{curve(m, False)}"/>{dots(m, 6.5)}</g></svg>')
-    # 手機：直向，每章一列
-    VX = lambda l: 8 + l * 12.5
-    VY = lambda c, o: (c - .5 + o) * 100
-    vm = [(VX(l), VY(c, o)) for c, o, l in MAIN_]
-    vs = [[(VX(l), VY(c, o)) for c, o, l in g] for g in SIDE_]
-    vsvg = (f'<svg class="vmap" viewBox="0 0 104 {n_ch * 100}" preserveAspectRatio="none" aria-hidden="true"><g class="lanes">'
-            + "".join(f'<line x1="{VX(i)}" x2="{VX(i)}" y1="0" y2="{n_ch * 100}"{PAST if i == 0 else ""}/>' for i in range(len(LANES)))
-            + f'</g><g class="side">{"".join(f'<path d="{curve(g, True)}"/>{dots(g, 4)}' for g in vs)}</g>'
-              f'<g class="main"><path d="{curve(vm, True)}"/>{dots(vm, 5)}</g></svg>')
+def atlas(up="", spots=None, parts=None, stops=None, t=None):
+    """章節列表和世界地圖。stops 可以只給前幾章（英文版）。點開一章，地圖就移到那一章去過的地方。"""
+    spots = spots or {k: v[0] for k, v in D.SPOTS.items()}
     stops = stops or [dict(href=f"read/ch{i:02d}.html", no=n["no"], title=n["title"], when=c["when"], where=c["where"], blurb=c["blurb"])
                       for i, (n, c) in enumerate(zip(NOVEL, D.CHAPTERS), 1)]
-    items = "".join(
-        f'<li><a href="{x["href"]}" data-blurb="{e(x["blurb"])}" data-when="{e(x["when"])}" data-where="{e(x["where"])}">'
-        f'<span class="no">{x["no"]}</span><strong>{e(x["title"])}</strong>'
-        f'<span class="meta">{e(x["when"])}<br>{e(x["where"])}</span></a></li>' for x in stops)
-    f = stops[0]
-    return (f'<div class="route{" many" if n_ch > 12 else ""}" style="--n:{n_ch}">{svg}<div class="stops">{vsvg}<ol>{items}</ol></div>'
-            f'<div class="caption" id="caption" aria-hidden="true"><p class="meta">{e(f["when"])}　{e(f["where"])}</p><p>{e(f["blurb"])}</p></div></div>')
+    n_ch = len(stops)
+    parts = parts or [(a, min(b, n_ch), n, title, k, d, f"第{cn(a)}到{cn(b)}章" if b <= n_ch else f"第{cn(a)}章起")
+                      for a, b, n, title, k, d in D.PARTS if a <= n_ch]
+    t = t or dict(read="讀這一章", world="看整個世界", mine="予辰的行程", other="同一時間的其他地方", map="世界地圖，標出每一章去過的地方", cover="放大封面")
+    assert len(D.TRAVEL) == len(NOVEL) and D.PARTS[-1][1] >= len(NOVEL)
+    tabs = "" if len(parts) < 2 else '<div class="parts">' + "".join(
+        f'<a href="#part{i}" data-part="{i}">' + (f'<img src="{up}assets/img/cover/{k}-s.webp" alt="" width="480" height="702" loading="lazy">' if has_cover(k) else "")
+        + f'<span class="no">{n}</span><strong>{e(title)}</strong><span class="meta">{rng}</span></a>'
+        for i, (a, b, n, title, k, d, rng) in enumerate(parts, 1)) + "</div>"
+    lists = ""
+    for i, (a, b, n, title, k, d, rng) in enumerate(parts, 1):
+        rows = ""
+        for c in range(a, b + 1):
+            x, (mine, other) = stops[c - 1], D.TRAVEL[c - 1]
+            assert all(p in D.SPOTS for p in mine + other)
+            rows += (f'<details data-ch="{c}" data-main="{" ".join(mine)}" data-side="{" ".join(other)}"><summary><span class="no">{x["no"]}</span><strong>{e(x["title"])}</strong></summary>'
+                     f'<div><p class="meta">{e(x["when"])}<br>{e(x["where"])}</p><p>{e(x["blurb"])}</p><a class="btn" href="{x["href"]}">{t["read"]}</a></div></details>')
+        head = f'<h3><span>{n}</span>{e(title)}</h3><p>{e(d)}</p>' if len(parts) > 1 else ""
+        lists += f'<section id="part{i}" class="part">{head}{rows}</section>'
+    # 去過的地方：依緯度由上往下畫，南邊的標籤才不會被蓋住
+    used = {p for m, o in D.TRAVEL[:n_ch] for p in m + o}
+    pins = "".join(f'<g class="pin" data-spot="{k}" data-x="{x}" data-y="{y}" transform="translate({x} {y})"><circle class="hit" r="16"/><circle class="halo" r="13"/><circle class="dot" r="5"/>'
+                   f'<text>{e(spots[k])}</text></g>' for k, (_, x, y) in sorted(D.SPOTS.items(), key=lambda q: q[1][2]) if k in used)
+    m = f"{up}assets/img/map.svg"
+    return f"""<div class="atlas">{tabs}
+<div class="atlas-in">
+<div class="chart"><svg viewBox="380 62 540 380" role="img" aria-label="{t["map"]}"><use class="land" href="{m}#land"/><use class="border" href="{m}#border"/><use class="near" href="{m}#near"/><use class="lake" href="{m}#lake"/><g class="ways"></g><g class="pins">{pins}</g></svg>
+<button type="button" class="world" hidden>{t["world"]}</button>
+<p class="legend"><span class="k1"></span>{t["mine"]}<span class="k2"></span>{t["other"]}</p></div>
+<div class="lists">{lists}</div>
+</div></div>"""
 
 
 # ── 首頁 ─────────────────────────────────────────────
@@ -194,10 +177,9 @@ def home():
 </section>
 
 <section class="wrap" id="route">
-<div class="head"><h2>二十五章，與他們去過的地方</h2>
-<p>目前連載到{NOVEL[-1]["no"]}，約 {total // 10000} 萬字，全文都可以在這裡讀。</p></div>
-{route()}
-<p class="legend"><span class="k1"></span>予辰的行程<span class="k2"></span>同一時間的其他地方</p>
+<div class="head"><h2>{cn(len(NOVEL))}章，與他們去過的地方</h2>
+<p>目前連載到{NOVEL[-1]["no"]}，約 {total // 10000} 萬字，全文都可以在這裡讀。每十章一部，點一章，地圖會帶你到那裡。</p></div>
+{atlas()}
 </section>
 
 <section class="dark cast-strip">
@@ -268,7 +250,7 @@ def reader():
 <div class="cover{'' if fig else ' plain'}">
 {fig}
 <div class="cover-in">
-<h1><span class="no">{n["no"]}</span>{lines}</h1>
+<h1><span class="no">{next(f"{p[2]}　" for p in D.PARTS if p[0] <= i <= p[1])}{n["no"]}</span>{lines}</h1>
 <div class="cover-side">{epi}<p class="meta">{e(c["when"])}<br>{e(c["where"])}<br>約 {round(words, -3) // 1000 / 10:g} 萬字</p></div>
 </div>
 </div>
@@ -285,6 +267,10 @@ def reader():
 <nav class="pn" aria-label="章節切換">{prev}{nxt}</nav>
 <dialog id="sheet"><button type="button" aria-label="關閉">關閉</button><img alt=""></dialog>
 """
+        part = next(p for p in D.PARTS if p[0] <= i <= p[1])
+        if i == part[0] and has_cover(part[4]):
+            body = (f'<div class="part-open"><a href="../assets/img/cover/{part[4]}.webp" data-sheet aria-label="放大封面"><img src="../assets/img/cover/{part[4]}.webp" alt="{part[2]} {part[3]}封面" width="1000" height="1462"></a>'
+                    f'<p><span>{part[2]}</span><strong>{part[3]}</strong>{e(part[5])}</p></div>') + body
         style = ";".join(f"--{k.replace('_', '-')}:{c[k]}" for k in ("paper", "ink", "accent", "cover", "cover_ink"))
         page(f"read/ch{i:02d}.html", f'{n["no"]}　{n["title"]}｜時序紀行', c["blurb"], body, "story", 1,
              "read" + (" night-paper" if i == 7 else ""), style, PRE)
@@ -376,7 +362,14 @@ def gallery():
         figs = "".join(gallery_item(k, alt, f"read/ch{i:02d}.html#{k}", "看這一段") for _, _, k, alt in pics)
         out += (f'<section class="wrap group" id="ch{i}"><div class="head"><h2><span class="no">{n["no"]}</span>{e(n["title"])}</h2></div>'
                 f'<div class="places arts">{figs}</div></section>')
-    jump = "".join(f'<a href="#ch{i}">{n["no"]}</a>' for i, n in enumerate(NOVEL, 1) if f'id="ch{i}"' in out)
+    cov = [(k, f"{n}　{t}", a) for a, _, n, t, k, _ in D.PARTS if has_cover(k)]
+    if has_cover(D.ARC[3]):
+        cov.insert(2, (D.ARC[3], f"{D.ARC[2]}　第{cn(D.ARC[0])}到{cn(D.ARC[1])}章", D.ARC[0]))
+    if cov:
+        out = ('<section class="wrap group" id="covers"><div class="head"><h2>封面</h2></div><div class="covers">' + "".join(
+            f'<figure><a href="assets/img/cover/{k}.webp" data-sheet aria-label="放大封面"><img src="assets/img/cover/{k}-s.webp" alt="{t}封面" loading="lazy" width="480" height="702"></a>'
+            f'<figcaption><a href="read/ch{a:02d}.html">{t}</a></figcaption></figure>' for k, t, a in cov) + "</div></section>") + out
+    jump = ('<a href="#covers">封面</a>' if cov else "") + "".join(f'<a href="#ch{i}">{n["no"]}</a>' for i, n in enumerate(NOVEL, 1) if f'id="ch{i}"' in out)
     head = (f'<div class="wrap page-head"><h1>插圖</h1><p>小說裡的 {total} 張插圖，照章節排列。點圖片可以放大，還沒讀到的章節可能會有劇情。</p>'
             f'<nav class="jump" aria-label="章節">{jump}</nav></div>')
     page("gallery.html", "插圖｜時序紀行", "《時序紀行》全部小說插圖，照章節排列。",
