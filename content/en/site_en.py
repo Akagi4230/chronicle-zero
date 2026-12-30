@@ -100,7 +100,7 @@ CHAPTERS = [
     ("Early Feb 2028", "Taipei to Berlin", "The student council office, with Luca pleading over a form and Shiran at the door",
      "Somebody slaps him on the shoulder outside the station: his best friend from high school. Beef noodles, peanut candy, a photo nobody is happy with. Then the train to winter, and a door that is always loud."),
     ("Late winter 2028, before term", "Berlin to Vienna", "Yu-Chen watches the piano from the audience of the Golden Hall while Shiran looks at him",
-     "The bill for thirty-seven servings of tiramisu turns into seven tickets to Vienna. By day they meet an old man in a crypt who no longer wants to be called Majesty. By night Yu-Chen sits in the golden hall he has always dreamed of."),
+     "The bill for thirty-seven servings of tiramisu turns into seven tickets to Vienna. By day they meet an old man in a crypt who watches over his wife and once put everything he felt into letters. By night Yu-Chen sits in the golden hall he has always dreamed of."),
     ("Late winter 2028, before term", "Vienna", "Yu-Chen plays a painted station piano beside a violinist in an old coat",
      "Two beds, one door, and a student council that likes to listen at it. A museum regular tells very good stories. And when the train is late, someone walks up with a violin."),
     ("Late winter 2028, before term", "Berlin", "Oliver slumps on the sofa with a red cushion while his friends in sky blue cheer",
