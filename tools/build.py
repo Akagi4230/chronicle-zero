@@ -424,10 +424,7 @@ def media():
         song(k, ja, f"{kind}〈{zh}〉", info, k, x) for (k, ja, zh, kind, info, _, _), x in zip(D.SONGS2, ly[2:])) if D.SONGS2 else ""
     body = f"""
 <section class="dark media-top"><div class="wrap"><h1>影音</h1>
-<div class="pvs"><figure>{vid("pv", "b4")}<figcaption><strong>作品 PV</strong>1 分 22 秒，日文配音、繁中字幕</figcaption></figure>
-<figure>{vid("pv-delorme", "d-key")}<figcaption><strong>角色 PV：馬提亞斯・德洛姆</strong>46 秒，日文配音、繁中字幕</figcaption></figure>
-<figure>{vid("pv-shiran", "s-key")}<figcaption><strong>角色 PV：九條紫蘭</strong>54 秒，日文配音、繁中字幕</figcaption></figure>
-<figure>{vid("pv-kongming", "k-key")}<figcaption><strong>角色 PV：諸葛孔明</strong>50 秒，日文配音、繁中字幕</figcaption></figure></div></div></section>
+<div class="pvs"><figure>{vid("pv", "b4")}<figcaption><strong>作品 PV</strong>1 分 22 秒，日文配音、繁中字幕</figcaption></figure></div></div></section>
 {song_head("第一組主題曲　入學篇", "第 1 到 10 章", "cover1", "入學篇封面")}
 {song("op", "まだ見ぬ明日へ", "片頭曲〈致尚未見過的明天〉", "予辰的視角。", "op", ly[0])}
 {song("ed", "十二時半の約束", "片尾曲〈十二點半的約定〉", "艾莉絲的視角。", "ed", ly[1])}
