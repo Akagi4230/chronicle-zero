@@ -425,6 +425,8 @@ def media():
     body = f"""
 <section class="dark media-top"><div class="wrap"><h1>影音</h1>
 <div class="pvs"><figure>{vid("pv", "b4")}<figcaption><strong>作品 PV</strong>1 分 22 秒，日文配音、繁中字幕</figcaption></figure>
+<figure>{vid("pv-vn-table7", "t7-key")}<figcaption><strong>第七桌 PV</strong>1 分 55 秒，視覺小說形式，日文配音、繁中字幕</figcaption></figure>
+<figure>{vid("pv-vn-kyoto", "i79")}<figcaption><strong>京都篇 PV</strong>1 分 47 秒，視覺小說形式，日文配音、繁中字幕</figcaption></figure>
 <figure>{vid("pv-vn-delorme", "d-key")}<figcaption><strong>角色 PV：馬提亞斯・德洛姆</strong>1 分 48 秒，視覺小說形式，日文配音、繁中字幕</figcaption></figure>
 <figure>{vid("pv-vn-shiran", "s-key")}<figcaption><strong>角色 PV：九條紫蘭</strong>2 分 2 秒，視覺小說形式，日文配音、繁中字幕</figcaption></figure>
 <figure>{vid("pv-vn-kongming", "k-key")}<figcaption><strong>角色 PV：諸葛孔明</strong>1 分 43 秒，視覺小說形式，日文配音、繁中字幕</figcaption></figure></div></div></section>
