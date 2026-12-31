@@ -410,6 +410,10 @@ def gallery():
         items.append(("covers", "封面", f"{len(cov)} 張", '<section class="wrap group" aria-label="封面"><div class="covers">' + "".join(
             f'<figure><a href="assets/img/cover/{k}.webp" data-sheet aria-label="放大封面"><img src="assets/img/cover/{k}-s.webp" alt="{t}封面" loading="lazy" width="480" height="702"></a>'
             f'<figcaption><a href="read/ch{a:02d}.html">{t}</a></figcaption></figure>' for k, t, a in cov) + "</div></section>"))
+    if D.SPECIAL:
+        items.append(("special", "特別插圖", f"{len(D.SPECIAL)} 張", '<section class="wrap group" aria-label="特別插圖"><div class="places arts">' + "".join(
+            f'<figure><a href="assets/img/scene/{k}.webp" data-sheet aria-label="放大插圖"><img src="assets/img/scene/{k}-s.webp" alt="{e(alt)}" loading="lazy" width="720" height="405"></a>'
+            f'<figcaption><strong>{e(t)}</strong>{e(alt)}</figcaption></figure>' for k, t, alt in D.SPECIAL) + "</div></section>"))
     head = f'<div class="wrap page-head"><h1>插圖</h1><p>小說裡的 {total} 張插圖，分成四部來看。點圖片可以放大，還沒讀到的章節可能會有劇情。</p></div>'
     page("gallery.html", "插圖｜時序紀行", "《時序紀行》全部小說插圖，照四部分類。",
          head + tabs(items, "插圖分類") + '<dialog id="sheet"><button type="button" aria-label="關閉">關閉</button><img alt=""></dialog>', "gallery")

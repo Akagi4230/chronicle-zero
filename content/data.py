@@ -992,3 +992,8 @@ CAST_TABS = [
         ("echo-foe", "敵方的殘響", "Hostile echoes", "nobunaga mitsuhide guidie katsuie nagahide nagamasa oichi ranmaru yoshinari kazumasu hisahide motonari lubu wallenstein mordred doman gilles gilles2"),
         ("echo-free", "無主的殘響", "Unbound echoes", "yoshitsugu mitsunari muneshige fjoseph schubert horthy margarete")]),
 ]
+
+# 特別插圖（不屬於任何章節）：檔名、標題、說明
+SPECIAL = [
+    ("ny2027", "2027 新年快樂", "台北 101 的煙火前，巴御前舉著手機，拍下她和予辰、紫蘭、孔明的跨年自拍"),
+]
