@@ -463,7 +463,7 @@ def media():
     body = f"""
 <section class="dark media-top"><div class="wrap"><h1>影音</h1>
 <div class="pvs anime" id="anime"><figure>{vid("pv", "b4")}<figcaption><strong>入學篇 PV</strong>1 分 22 秒，日文配音、繁中字幕</figcaption></figure>
-<figure>{vid("pv-kyoto", "an-pv-kyoto")}<figcaption><strong>京都篇 PV</strong>1 分 39 秒，日文配音、繁中字幕</figcaption></figure>
+<figure>{vid("pv-kyoto-2", "an-pv-kyoto")}<figcaption><strong>京都篇 PV</strong>1 分 39 秒，日文配音、繁中字幕</figcaption></figure>
 <figure>{vid("op-anime", "an-op")}<figcaption><strong>入學篇 OP〈まだ見ぬ明日へ〉</strong>1 分 30 秒，日文歌詞、繁中翻譯</figcaption></figure>
 <figure>{vid("ed-anime", "an-ed")}<figcaption><strong>入學篇 ED〈十二時半の約束〉</strong>1 分 30 秒，日文歌詞、繁中翻譯</figcaption></figure>
 <figure>{vid("op2-anime", "an-op2")}<figcaption><strong>京都篇 OP〈その名を呼べ〉</strong>1 分 30 秒，日文歌詞、繁中翻譯</figcaption></figure>

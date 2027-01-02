@@ -273,7 +273,7 @@ def build(B):
     page("en/media.html", "Media | CHRONICLE ZERO", "Trailers, opening and ending themes, lyrics and scenes.", f"""
 <section class="dark media-top"><div class="wrap"><h1>Media</h1>
 <div class="pvs anime" id="anime"><figure>{vid("pv", "b4")}<figcaption><strong>Trailer: Enrollment arc</strong>1 min 22 s, Japanese voices, Chinese subtitles</figcaption></figure>
-<figure>{vid("pv-kyoto", "an-pv-kyoto")}<figcaption><strong>Trailer: Kyoto arc</strong>1 min 39 s, Japanese voices, Chinese subtitles</figcaption></figure>
+<figure>{vid("pv-kyoto-2", "an-pv-kyoto")}<figcaption><strong>Trailer: Kyoto arc</strong>1 min 39 s, Japanese voices, Chinese subtitles</figcaption></figure>
 <figure>{vid("op-anime", "an-op")}<figcaption><strong>Enrollment arc opening, <span lang="ja">まだ見ぬ明日へ</span></strong>1 min 30 s, Japanese and Chinese lyrics</figcaption></figure>
 <figure>{vid("ed-anime", "an-ed")}<figcaption><strong>Enrollment arc ending, <span lang="ja">十二時半の約束</span></strong>1 min 30 s, Japanese and Chinese lyrics</figcaption></figure>
 <figure>{vid("op2-anime", "an-op2")}<figcaption><strong>Kyoto arc opening, <span lang="ja">その名を呼べ</span></strong>1 min 30 s, Japanese and Chinese lyrics</figcaption></figure>
