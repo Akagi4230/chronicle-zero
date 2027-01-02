@@ -124,6 +124,11 @@ CHAPTERS = [
     dict(when="2028 年新學期", where="柏林，與巴黎傳來的消息", img="i138", alt="學生會休息室裡，巴御前抓著手把站起來大喊，孔明在旁邊端著茶微笑",
          blurb="諸葛亮用諸葛亮打敗了周瑜，然後輸給了黃月英。幾棟樓以外，教師會議吵完了閱讀清單，關上門，開始談巴黎，談京都，談一個不能隨便填的數字。",
          paper="#F0EEF3", ink="#211F29", accent="#5B4B8A", cover="#1E1A2E", cover_ink="#F0ECF8"),
+    dict(when="2028 年 4 月 5 日", where="柏林", img="i144", alt="昏暗的書房裡，年老的皇帝伏在堆滿文件的桌前寫字，予辰站在門邊看著", blurb="予辰看見一位皇帝最後幾天的書桌。下課以後，他和若寧走一條平常的路，卻走進了一扇沒有門牌的門。", paper="#F1EFF4", ink="#211F2B", accent="#5A5487", cover="#1D1B30", cover_ink="#EFEDF8"),
+    dict(when="2028 年 4 月 5 日到 7 日", where="柏林", img="i148", alt="變幻的霧中庭園裡，梅林旋轉法杖，紫蘭和巴御前從兩側同時逼近", blurb="茶水還是熱的，有些問題卻還不能回答。兩天後，會長第一次叫出她的殘響。任務只有兩枚黃銅環，和一座一直搬家的庭園。", paper="#EEF3EE", ink="#1C2620", accent="#3F6B54", cover="#172A22", cover_ink="#EAF5EE"),
+    dict(when="2028 年 4 月 13 日，復活節前", where="柏林", img="i151", alt="小禮堂裡鋪開一片銀白色的光海，一隻小小的光牛跑向歐羅巴，大家圍著看", blurb="皇帝賣優先卡，皇后看帳本，詩人喝茶看熱鬧。一年裡只有這一天，殘響們不必準備戰鬥。", paper="#FBF1EE", ink="#2B1D1B", accent="#B0503F", cover="#3A1A1A", cover_ink="#FCEBE4"),
+    dict(when="2028 年 4 月 14 日到 22 日", where="柏林", img="i155", alt="柏林中央車站的玻璃大廳裡，紫蘭走在最前面，帶著拖行李的四個人穿過人潮", blurb="會長的早餐、第七桌只有十分鐘的報告，和一份只差一個名字的名單。時序列車取消以後，五個人改搭德鐵。", paper="#EFF3F6", ink="#1B242C", accent="#C2402F", cover="#17293A", cover_ink="#EAF2F8"),
+    dict(when="2028 年 4 月 22 日到 23 日", where="科隆、埃森、波昂與巴黎", img="i157", alt="夜裡，五個拖著行李的學生在廣場上抬頭看著被燈光照亮的科隆大教堂", blurb="三尊雕像換掉了一晚的住宿費。蓋了六百年的教堂，不再出煤的礦區，和一張不該出現在博物館裡的紙。深夜的巴黎，有人張開了雙手。", paper="#F0EFEC", ink="#23211E", accent="#8A5A2B", cover="#1E2230", cover_ink="#F3EEE4"),
 ]
 
 # 角色。quote = (章, 台詞)；台詞在建置時會核對是否真的出自該章。
@@ -141,7 +146,7 @@ LEADS = [
          text="予辰的指導前輩。重禮節、守紀律、刀很快，照顧人的方式是把規章唸給你聽。喜歡甜食，尤其是珍珠奶茶。",
          quote=(5, "它目前不會移動。"), note="予辰站在離地三十公分的平台上，說他在確認地面的位置"),
     dict(id="ruoning", name="許若寧", latin="Xu Ruoning",
-         role="歷史觀測科一年級", home="台灣出身",
+         role="歷史觀測科一年級", home="台灣出身", echo="布倫希爾德：用長槍的翼刃畫出界線，認得出眼前的路和腳下的路是不是同一條",
          text="予辰的國小同學兼鄰居，五年級暑假搬走，七年後在柏林重逢。喜歡攝影，不希望歷史只剩下幾個重要的大人物。",
          quote=(3, "剩下不知道的事，以後再慢慢問。你不用一次把七年全部補給我。")),
     dict(id="oliver", name="奧利佛・班奈特", latin="Oliver Bennett",
@@ -182,19 +187,19 @@ GROUPS = [
              quote=(10, "……這首是第一季的。")),
     ]),
     ("council", "學生自治會", "負責學生自治、校園秩序與國際交流，同時長期處於財政危機。", [
-        dict(id="eleonora", name="艾蕾諾拉・馮・法爾肯貝格", latin="Eleonora von Falkenberg", role="學生會長", home="德國",
+        dict(id="eleonora", name="艾蕾諾拉・馮・法爾肯貝格", latin="Eleonora von Falkenberg", role="學生會長", home="德國", echo="梅林：重新接起既有的路，讓人走錯方向；她還有沒有別位殘響，誰也沒問出來",
              text="守護名門出身，把平等與責任看得一樣重。公文、談判、演說樣樣精明能幹，沒人看見的角落裡卻是個生活白痴：釦子會扣錯，微波爐會爆炸，三餐常常只有布丁。",
              quote=(3, "公平並不意味著不需要承擔責任。")),
-        dict(id="luca", name="盧卡・貝里尼", latin="Luca Bellini", role="副會長", home="義大利佛羅倫斯",
-             text="擅長社交、協調和臨場發揮，不擅長報帳。桌上永遠有咖啡。",
+        dict(id="luca", name="盧卡・貝里尼", latin="Luca Bellini", role="副會長", home="義大利佛羅倫斯", echo="屋大維：兩個人湊在一起，經費消失的速度會變成兩倍",
+             text="擅長社交、協調和臨場發揮，不擅長報帳。桌上永遠有咖啡。幫陌生人找月台時非常可靠，經過商店時完全相反。",
              quote=(3, "真正優秀的甜點，能夠超越時間。")),
-        dict(id="clara", name="克拉拉・杜波依斯", latin="Clara Dubois", role="財務長", home="法國",
+        dict(id="clara", name="克拉拉・杜波依斯", latin="Clara Dubois", role="財務長", home="法國", echo="狄奧多拉：專門處理屋大維",
              text="管核銷、預算和資產。平常說話很溫柔，會先替你倒水；力氣卻大得驚人，單手就能扛起四十公斤的箱子和一張坐著人的沙發。對「平」這個字非常敏感，腦補的速度比計算機還快。",
              quote=(2, "首先，我們沒有足夠的預算。")),
-        dict(id="sofia", name="索菲亞・林德霍姆", latin="Sofia Lindholm", role="書記", home="瑞典",
+        dict(id="sofia", name="索菲亞・林德霍姆", latin="Sofia Lindholm", role="書記", home="瑞典", echo="李白：喝茶、看戲，偶爾看見她不想被看見的筆記標題",
              text="紀錄精確，口風很緊，冷面幽默。你忘記填的表格，她都記得。表面像結冰的湖，心裡其實熱鬧得很：偷看羅曼史小說，私人筆記本裡畫滿了驚嘆號和愛心。",
              quote=(2, "您昨日尚未完成三項學生會內部登記程序。")),
-        dict(id="amina", name="阿米娜・阿爾卡里姆", latin="Amina Al-Karim", role="國際交流部長・國際事務科三年級", home="",
+        dict(id="amina", name="阿米娜・阿爾卡里姆", latin="Amina Al-Karim", role="國際交流部長・國際事務科三年級", home="", echo="歐羅巴：對每一個人都很親切",
              text="負責跨語言聯絡與來賓接待。工作時相當可靠，放鬆下來就是個天然呆，會拿著通訊器找通訊器。熱愛自己發明的桌遊，也熱愛在桌遊裡作弊，牌通常藏在袖子和頭髮裡。",
              quote=(5, "歡迎。住宿、公開練習時間表及安全檢查會由我們的接待人員協助。")),
     ]),
@@ -714,6 +719,33 @@ LATER = [
         dict(id="gilles2", name="吉爾・德・雷（失衡顯現）", latin="Gilles de Rais", role="巴黎觀測影像裡的殘響・狀態不明", home="法國",
              text="和第二十四章見過的騎士是同一個名號，模樣卻變了。靛銀甲衣像是被暗紫色的碎玻璃裹住，三道黑色圓環繞著長劍，胸前的禮章裂得看不出原形。學院只敢寫下「失控型回應」，後面還加了一個「初步」。本作的原創造型，不是歷史重現。"),
     ]),
+    ("第四十一到四十三章登場", [
+        dict(id="brunhild", name="布倫希爾德", latin="Brynhildr", role="許若寧的契約殘響", home="北歐傳說",
+             text="帶著霧紫色光澤的深灰長髮，肩甲像兩道收攏的羽翼，披風內側是暗酒紅色，繡著彼此不完全相同的古文字。長槍靠近槍尖的地方有兩片青銅翼刃，張開時能畫出一道界線。話很少，開口多半是在提醒若寧先停下來。",
+             quote=(41, "眼前的路與腳下的路，並非同一處。")),
+        dict(id="merlin", name="梅林", latin="Merlin", role="艾蕾諾拉的契約殘響", home="不列顛傳說",
+             text="左眼琥珀棕，右眼灰青。白蠟木法杖頂端有三片銅葉，中間浮著一顆玻璃珠。他能把幾條本來就存在的路重新接起來，讓人以為自己沒有走錯。被逼急了才會拔劍，但劍也很快。和孔明特別聊得來，這件事讓予辰很頭痛。",
+             quote=(42, "我的工作通常不是贏一場需要互相砍來砍去的戰鬥。")),
+        dict(id="octavian", name="屋大維", latin="Octavian", role="盧卡的契約殘響", home="古羅馬",
+             text="身形嬌小，淡金色的蓬鬆短髮，自稱「朕」。腰間的短劍有日輪形的劍格，披帛的金針上扣著羅馬鷹徽。最喜歡制定規則、收稅，還有靠窗又離點心最近的位子。本作的原創造型，不是歷史重現。",
+             quote=(43, "從今天開始，這裡由朕重新分配。")),
+        dict(id="theodora", name="狄奧多拉", latin="Theodora", role="克拉拉的契約殘響", home="拜占庭",
+             text="黑髮挽成低髻，用串著珍珠的金線固定，手裡的長柄扇像一扇彩繪玻璃窗。說話永遠帶著微笑，而且永遠要看明細。屋大維搶到的每一顆巧克力蛋，最後都會回到她的帳上。",
+             quote=(43, "如果想成為真正的主人，不妨先問客人喜歡哪一種。")),
+        dict(id="libai", name="李白", latin="Li Bai", role="索菲亞的契約殘響", home="中國唐代",
+             text="髮尾褪成灰白的藍黑長髮，月白內袍，湖綠與墨色交疊的外衣。劍鞘上有一彎銀月。學校的活動不能喝酒，所以葫蘆裡裝的是茶。看人很準，看破了也只是笑。",
+             quote=(43, "一名少年與一名少女，能一起坐下來聽琴，何其雅致。")),
+        dict(id="europa", name="歐羅巴", latin="Europa", role="阿米娜的契約殘響", home="希臘神話",
+             text="蜂蜜色的長髮用一枚海螺形銀飾束著，披巾上用金線繡了海岸和一串小星星。不帶任何武器，見到誰都先打招呼。她喜歡海藍色，有時候會想起海的聲音。",
+             quote=(43, "我有時也會想起海。")),
+    ]),
+    ("第四十五章登場", [
+        dict(id="mauser", name="保羅・毛瑟", latin="Paul Mauser", role="無主殘響，偶爾在埃森的舊礦區散步", home="德國奧伯恩多夫",
+             text="五十多歲，金屬細框眼鏡，深綠色馬甲，手裡提著一只舊工具箱，從頭到尾沒有打開。後世提到他總是先想到槍械，他自己在展場裡看得最久的，卻是工人們的老照片。",
+             quote=(45, "至少，你不能因為自己只負責其中一環，就假定整件事與你毫無關聯。")),
+        dict(id="speer", name="以「阿爾伯特・施佩爾」為名的顯現", latin="A composite manifestation", role="波昂的無主顯現，由檔案疊合而成",
+             text="由建築資料、戰爭經濟紀錄和戰後審判檔案拼合出來的形影，不是歷史上的那個人。施佩爾曾任納粹政權的軍備部長，戰後因戰爭罪與反人道罪被判刑二十年。這道顯現只能複述公開史料，不能替任何人重新解釋罪責。它抱著的書冊裡，掉出了一張不屬於展館的紙。"),
+    ]),
 ]
 
 # 正文插圖：放在該章裡以這段文字開頭的段落後面。(章, 段落開頭, 圖檔, 說明)
@@ -841,6 +873,22 @@ ILLUST = [
     (40, "巴御前盯著電視，半天沒有", "i138", "學生會休息室裡，巴御前抓著手把站起來大喊，孔明在旁邊端著茶微笑"),
     (40, "「安德烈・伊奧內斯庫。」", "i139", "昏暗的會議室裡，螢幕上是一個青年的側臉，霍爾姆、梅耶、德洛姆與教務長沉默地坐在長桌旁"),
     (40, "在他的腰側與手腕附近，有", "i140", "巴黎先賢祠的黑暗裡，鎧甲嵌滿暗紫碎玻璃的騎士拄著長劍，三道圓環繞著劍身"),
+    (41, "皇帝翻閱文件時，偶爾會朝", "i144", "昏暗的書房裡，年老的皇帝伏在堆滿文件的桌前寫字，予辰站在門邊看著"),
+    (41, "所有藏在後方的東西立刻出", "i145", "社團活動室裡，克拉拉微笑著單手拉開巨大的展示架，三名社員舉手投降"),
+    (41, "那些不應該出現的牆、車站", "i146", "波洛克斯一拳打碎黑暗，卡斯托的騎槍刺進裂縫，金色與銀藍色的星光交會"),
+    (42, "若寧反而替他把方才被拉歪", "i147", "庭院的長椅上，若寧替予辰整理被拉歪的衣領，艾莉絲遞來一盒茶包"),
+    (42, "梅林左手將法杖旋轉半圈，", "i148", "變幻的霧中庭園裡，梅林旋轉法杖，紫蘭和巴御前從兩側同時逼近"),
+    (42, "伸出的槍尾迎上巴御前拋來", "i149", "幸村躍過斷開的道路，用槍尾接住黃銅環，霧做成的鳥群在他身邊散開"),
+    (43, "盧卡一邊鼓掌，一邊向路過", "i150", "彩蛋攤位後面，屋大維把紅色的優先卡拍在桌上，盧卡在旁邊揮著小旗子"),
+    (43, "它沿著那些光線跑了幾圈，", "i151", "小禮堂裡鋪開一片銀白色的光海，一隻小小的光牛跑向歐羅巴，大家圍著看"),
+    (43, "一把劍在他手中可以顯得非", "i152", "夕陽照進禮堂，幸村舞劍畫出一道乾淨的弧光，李白在旁邊打著小鼓"),
+    (44, "一名少女在鏡中看著另一名", "i153", "春天的早晨，紫蘭穿著圍裙替艾蕾諾拉梳頭髮，會長舒服地閉著眼睛"),
+    (44, "咖哩香腸端到他們手中時，", "i154", "柏林街角，奧利佛捧著咖哩香腸滿臉感動，紫蘭遞紙巾給沾到醬汁的予辰"),
+    (44, "她每到一處容易分散的位置", "i155", "柏林中央車站的玻璃大廳裡，紫蘭走在最前面，帶著拖行李的四個人穿過人潮"),
+    (45, "巨大的黑灰色尖塔在夜色中", "i157", "夜裡，拖著行李的學生們在廣場上抬頭看著被燈光照亮的科隆大教堂"),
+    (45, "十分鐘後，科隆中央車站的", "i156", "車站長椅上擺著三尊雕像，克拉拉拿著收據微笑，盧卡跪在前面求饒"),
+    (45, "巨大鋼架聳立於空地之上，", "i158", "埃森的關稅同盟礦區，予辰和孔明抬頭看著暗紅色的巨大鋼架"),
+    (45, "她抱得相當緊，甚至用手掌", "i159", "巴黎東站，艾絲特緊緊抱住紫蘭揉她的頭髮，藍玉在後面大笑"),
 ]
 
 # 世界頁的地點，照故事的順序
@@ -886,6 +934,10 @@ PLACES = [
     ("wienstation", "維也納車站", "維也納", "誤點的看板下，放著一架誰都可以彈的鋼琴。"),
     ("magdeburg", "馬德堡", "德國，易北河畔", "風很大。老市場上有一座羅蘭的石像。"),
     ("harz", "哈爾茲山", "德國，韋尼格羅德附近", "霧、苔蘚、木造小亭。聽見鈴鐺，就回到自己的路上。"),
+    ("berlinhbf", "柏林中央車站", "德國柏林", "孔明說，這裡的路不會忽然改變。盧卡說，月台號碼可能會。"),
+    ("cologne", "科隆大教堂", "德國科隆", "一走出車站就在眼前。蓋了六百多年，第一批工匠沒有人看過它完成的樣子。"),
+    ("zollverein", "關稅同盟礦區", "德國埃森", "已經不出煤的礦井。照片裡的工人，衣服上還帶著煤灰。"),
+    ("parisest", "巴黎東站", "法國巴黎", "深夜到站。有人站在出口，張開了雙手。"),
 ]
 
 RULES = [
@@ -924,6 +976,7 @@ PARTS = [
     (11, 20, "第二部", "古都未眠", "cover2", "京都的燈火，和還沒醒來的王"),
     (21, 30, "第三部", "本能寺血獄", "cover3", "沒有太陽的一五八二年"),
     (31, 40, "第四部", "燈火人間", "cover4", "回家、旅行，和一張很吵的桌子"),
+    (41, 50, "第五部", "誤點的春天", "cover5", "一扇沒有門牌的門，和一班很難搭上的車"),
 ]
 # 橫跨幾部的篇章：(起, 迄, 名稱, 封面)
 ARC = (11, 34, "京都篇", "cover-kyoto")
@@ -938,6 +991,7 @@ SPOTS = {
     "yehliu": ("野柳", 810.25, 220.125), "houtong": ("侯硐", 810.6, 220.5),
     "jiufen": ("九份", 810.76, 220.36), "pingxi": ("平溪", 810.386, 220.68),
     "vienna": ("維也納", 517.7, 146.289), "magdeburg": ("馬德堡", 504.556, 132.031), "harz": ("哈爾茲山", 501.944, 133.26),
+    "cologne": ("科隆", 491.55, 136.43), "essen": ("埃森", 491.80, 134.42), "bonn": ("波昂", 492.00, 137.23),
 }
 # 每章去過的地方：(予辰的行程, 同一時間的其他地方)
 TRAVEL = [
@@ -950,13 +1004,15 @@ TRAVEL = [
     (["taipei", "yehliu", "houtong", "jiufen", "pingxi"], []), (["taipei", "berlin"], []),
     (["berlin", "vienna"], []), (["vienna", "berlin"], ["paris"]), (["berlin"], []), (["berlin"], []),
     (["berlin", "magdeburg", "harz"], []), (["berlin"], ["paris", "kyoto"]),
+    (["berlin"], []), (["berlin"], []), (["berlin"], ["paris"]), (["berlin"], []),
+    (["cologne", "essen", "bonn", "paris"], []),
 ]
 
 # 圖還沒畫好時：封面先用血獄的圖，世界頁先不列出
 from pathlib import Path as _P
 _has = lambda k: (_P(__file__).parent.parent / f"assets/img/scene/{k}.webp").exists()
 _late = {31: ("kujo", "夜裡的九條宅邸，庭院的石燈亮著"), 32: ("b1", "台北車站的另一側"), 33: ("b1", "台北車站的另一側"), 34: ("c1", "列車窗外的時序間隙"), 35: ("c1", "列車窗外的時序間隙"), 36: ("c1", "列車窗外的時序間隙"), 37: ("c1", "列車窗外的時序間隙"),
-         38: ("c1", "列車窗外的時序間隙"), 39: ("c1", "列車窗外的時序間隙"), 40: ("c1", "列車窗外的時序間隙")}
+         38: ("c1", "列車窗外的時序間隙"), 39: ("c1", "列車窗外的時序間隙"), 40: ("c1", "列車窗外的時序間隙"), **{_k: ("c1", "列車窗外的時序間隙") for _k in range(41, 46)}}
 for _i, _c in enumerate(CHAPTERS, 1):
     if not _has(_c["img"]):
         _c["img"], _c["alt"] = _late.get(_i, ("ketsugoku", "血色湖面上的血觀音"))
@@ -984,13 +1040,14 @@ CAST_TABS = [
     ("others", "家人與旅途", "Family and travels", [
         ("guests", "", "", ""), ("met", "旅途中遇見的人", "Met along the way", "qiuyue zhenguo yushan sota eszter yuting gruen")]),
     ("allies", "夥伴的殘響", "Allied echoes", [
-        ("echo-main", "主角與第七桌的殘響", "Echoes of the main cast", "kongming yukimura2 tomoe roland hisashige weizheng cleopatra quixote sandwich anokye chopin"),
+        ("echo-main", "主角與第七桌的殘響", "Echoes of the main cast", "kongming yukimura2 tomoe roland hisashige weizheng cleopatra quixote sandwich anokye chopin brunhild"),
         ("echo-school", "學院與星軌盃的殘響", "Echoes of the academy and the Cup", "newton zhaoyun castor pollux belisarius khaldun comenius turing ressel kepler germain montgolfier mulan zhangheng zhenyi luban"),
+        ("echo-council", "學生自治會的殘響", "Echoes of the Student Council", "merlin octavian theodora libai europa"),
         ("echo-house", "九條家與近衛家的殘響", "Echoes of the Kujo and Konoe", "kenshin fuhao jadwiga hanbei hideyoshi yoshitsune seimei shikefa dazai yukimura shingen masamune ieyasu tadakatsu sasuke"),
         ("echo-met", "旅途中遇見的殘響", "Echoes met along the way", "lanyu tsuru roland2")]),
     ("dark", "敵方與無主殘響", "Hostile and unbound echoes", [
         ("echo-foe", "敵方的殘響", "Hostile echoes", "nobunaga mitsuhide guidie katsuie nagahide nagamasa oichi ranmaru yoshinari kazumasu hisahide motonari lubu wallenstein mordred doman gilles gilles2"),
-        ("echo-free", "無主的殘響", "Unbound echoes", "yoshitsugu mitsunari muneshige fjoseph schubert horthy margarete")]),
+        ("echo-free", "無主的殘響", "Unbound echoes", "yoshitsugu mitsunari muneshige fjoseph schubert horthy margarete mauser speer")]),
 ]
 
 # 特別插圖（不屬於任何章節）：檔名、標題、說明

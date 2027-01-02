@@ -20,7 +20,10 @@ TITLES = ["Next Stop: An Unknown Future", "The Academy Beyond the World", "A Bel
           "Old Jokes, Familiar Noise",
           "Piano in the Imperial City, Words Left Unsaid", "A March on the Platform, Whispers from the Other Shore",
           "Back to Table Seven", "From Theory to the Field", "By the Elbe, in the Mountains of Mist",
-          "Game Controllers and Closed Doors"]
+          "Game Controllers and Closed Doors",
+          "A Tomorrow That Never Came, a Room Without a Number", "An Unsolved Name, a Garden That Cannot Be Measured",
+          "Everyone, There Is No Need to Conquer the World Today", "The Correct Way to Get to Paris",
+          "Stone Towers, Coal Dust, and a Reunion by the Seine"]
 
 NUM = ["One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten", "Eleven", "Twelve", "Thirteen",
        "Fourteen", "Fifteen", "Sixteen", "Seventeen", "Eighteen", "Nineteen", "Twenty", "Twenty-One", "Twenty-Two", "Twenty-Three", "Twenty-Four", "Twenty-Five",
@@ -111,6 +114,16 @@ CHAPTERS = [
      "Eleven people, two days, and a doll named Five-Nil. Oliver's Roland meets another Roland. In the mist there is a woman whose bells sound very nice."),
     ("The new term, 2028", "Berlin, and news from Paris", "Tomoe Gozen jumps up shouting with a game controller while Kongming smiles over his tea",
      "Zhuge Liang beats Zhou Yu as Zhuge Liang, then loses to his own wife. A few buildings away, the teachers finish arguing about reading lists, close the door, and begin to talk about Paris, Kyoto, and a number that must not be filled in carelessly."),
+    ("5 April 2028", "Berlin", "In a dim study an old emperor writes at a desk covered with papers while Yu-Chen watches from the door",
+     "Yu-Chen sees an emperor's desk in the last days of his life. After class he and Ruoning walk down an ordinary corridor, and into a door without a number."),
+    ("5 to 7 April 2028", "Berlin", "In a shifting garden of mist Merlin turns his staff as Shiran and Tomoe close in from both sides",
+     "The tea is still warm, but some questions cannot be answered yet. Two days later the president calls her Echo for the first time. The task is only two brass rings, and a garden that keeps moving house."),
+    ("13 April 2028, before Easter", "Berlin", "A sea of silver light spreads through a small hall, and a tiny bull of light runs toward Europa",
+     "An emperor sells priority cards, an empress checks the books, and a poet drinks tea and enjoys the show. For one day a year, no Echo has to be ready for battle."),
+    ("14 to 22 April 2028", "Berlin", "In the glass hall of Berlin's main station Shiran leads four people with suitcases through the crowd",
+     "The president's breakfast, Table Seven's ten-minute presentation, and a list that lacks one name. When the Chrono Train is cancelled, five people take the ordinary one."),
+    ("22 to 23 April 2028", "Cologne, Essen, Bonn and Paris", "At night five students with suitcases look up at the floodlit Cologne Cathedral",
+     "Three statues cost them a night's lodging. A church that took six hundred years, a mine that no longer digs coal, and a sheet of paper that should not be in a museum. Late at night in Paris, somebody opens her arms."),
 ]
 
 RULES = [
@@ -166,6 +179,10 @@ PLACES = {
     "hikone": ("The Lake at Hikone", "Shiga, Japan", "The ordinary lake is calm. Only through the seashell seal can you see the other castle in its reflection."),
     "ketsugoku": ("The Demon King's Blood Prison", "Hikone, an artificial layer of history", "A pool of blood, pillars hanging upside down, and a Kannon of blood with countless long arms. It is not a real deity."),
     "kujo-gate": ("The Gate of the Kujo Residence", "Kyoto, Japan", "An afternoon in early January, the New Year decorations still up. Someone comes running along the stone path."),
+    "berlinhbf": ("Berlin Central Station", "Germany", "Kongming says the paths here will not suddenly change. Luca says the platform numbers might."),
+    "cologne": ("Cologne Cathedral", "Germany", "Right in front of you when you leave the station. It took more than six hundred years, and none of the first masons saw it finished."),
+    "zollverein": ("The Zollverein Mine", "Essen, Germany", "It no longer digs coal. In the photographs, the workers still have coal dust on their clothes."),
+    "parisest": ("Gare de l'Est", "Paris, France", "A late arrival. Somebody is standing at the exit with open arms."),
     "bloodkannon": ("The Blood Kannon", "The depths of the blood prison", "A colossus with many arms on a red lotus. After the Demon King fell, one petal was still glowing."),
     "yehliu": ("Yehliu", "The north coast of Taiwan", "Rocks slowly carved by wind and sea. Here Shiran is reminded that she doesn't have to write a report today."),
     "houtong": ("Houtong", "Ruifang, Taiwan", "The cat village in the mist, where the Chair of the Disciplinary Committee held her first formal talks with a local resident."),
@@ -225,7 +242,8 @@ LYRICS = [
 SPOTS = {"taipei": "Taipei", "dadaocheng": "Dadaocheng, 1996", "berlin": "Berlin", "dresden": "Dresden", "osaka": "Osaka", "kyoto": "Kyoto",
          "hiei": "Mount Hiei", "honnoji": "Honnō-ji, 1582", "hikone": "Hikone", "tokyo": "Tokyo", "paris": "Paris",
          "yehliu": "Yehliu", "houtong": "Houtong", "jiufen": "Jiufen", "pingxi": "Pingxi",
-         "vienna": "Vienna", "magdeburg": "Magdeburg", "harz": "The Harz"}
+         "vienna": "Vienna", "magdeburg": "Magdeburg", "harz": "The Harz",
+         "cologne": "Cologne", "essen": "Essen", "bonn": "Bonn"}
 PART1 = ("Part One", "The Enrollment Arc")
 
 SONGS2 = ["Opening theme, “Call That Name”. Calling the ones who were taken back out of the dark.",

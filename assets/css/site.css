@@ -55,7 +55,7 @@ section.wrap{padding-block:clamp(56px,8vw,104px)}
 
 /* 世界地圖與章節 */
 #route{padding-top:0}
-.parts{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;margin-bottom:44px}
+.parts{display:grid;grid-template-columns:repeat(5,1fr);gap:28px;margin-bottom:44px}
 .parts a{display:flex;flex-direction:column;text-decoration:none;padding-bottom:12px;border-bottom:3px solid var(--line)}
 .parts img{width:100%;height:auto;margin-bottom:14px}
 .parts strong{font:900 21px/1.4 var(--serif)}
@@ -287,7 +287,7 @@ figcaption strong{display:block;font:600 18px/1.6 var(--serif);margin-top:12px;c
   .chart{top:58px;z-index:2;margin-inline:calc(-1*var(--pad))}
   .chart svg{height:36svh}
   .legend{padding-block:6px 8px;font-size:13px}
-  .parts{gap:10px;margin-bottom:24px}
+  .parts{gap:14px 10px;margin-bottom:24px;grid-template-columns:repeat(3,1fr)}
   .parts strong{font-size:15px}.parts .meta{display:none}.parts .no{font-size:12px}.parts img{margin-bottom:8px}
   .part{scroll-margin-top:calc(36svh + 110px)}
   .part details{scroll-margin-top:calc(36svh + 110px)}
