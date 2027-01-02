@@ -169,7 +169,7 @@ def home():
 <section class="dark pv" id="pv">
 <div class="wrap">
 <video controls preload="none" playsinline poster="assets/img/scene/c2.webp"><source src="assets/media/pv.mp4" type="video/mp4"></video>
-<p class="under">PV，1 分 22 秒。日文配音，繁體中文字幕。</p>
+<p class="under">PV，1 分 22 秒。日文配音，繁體中文字幕。<a href="media.html#anime">京都篇 PV 與 OP、ED 動畫</a></p>
 </div>
 </section>
 
@@ -462,8 +462,14 @@ def media():
         song(k, ja, f"{kind}〈{zh}〉", info, k, x) for (k, ja, zh, kind, info, _, _), x in zip(D.SONGS2, ly[2:])) if D.SONGS2 else ""
     body = f"""
 <section class="dark media-top"><div class="wrap"><h1>影音</h1>
-<div class="pvs"><figure>{vid("pv", "b4")}<figcaption><strong>作品 PV</strong>1 分 22 秒，日文配音、繁中字幕</figcaption></figure>
-<figure>{vid("pv-vn-table7", "t7-key")}<figcaption><strong>第七桌 PV</strong>1 分 55 秒，視覺小說形式，日文配音、繁中字幕</figcaption></figure>
+<div class="pvs anime" id="anime"><figure>{vid("pv", "b4")}<figcaption><strong>入學篇 PV</strong>1 分 22 秒，日文配音、繁中字幕</figcaption></figure>
+<figure>{vid("pv-kyoto", "an-pv-kyoto")}<figcaption><strong>京都篇 PV</strong>1 分 39 秒，日文配音、繁中字幕</figcaption></figure>
+<figure>{vid("op-anime", "an-op")}<figcaption><strong>入學篇 OP〈まだ見ぬ明日へ〉</strong>1 分 30 秒，日文歌詞、繁中翻譯</figcaption></figure>
+<figure>{vid("ed-anime", "an-ed")}<figcaption><strong>入學篇 ED〈十二時半の約束〉</strong>1 分 30 秒，日文歌詞、繁中翻譯</figcaption></figure>
+<figure>{vid("op2-anime", "an-op2")}<figcaption><strong>京都篇 OP〈その名を呼べ〉</strong>1 分 30 秒，日文歌詞、繁中翻譯</figcaption></figure>
+<figure>{vid("ed2-anime", "an-ed2")}<figcaption><strong>京都篇 ED〈おかえりを言わせて〉</strong>1 分 30 秒，日文歌詞、繁中翻譯</figcaption></figure></div>
+<h2 class="vn-head">視覺小說形式 PV</h2>
+<div class="pvs vn"><figure>{vid("pv-vn-table7", "t7-key")}<figcaption><strong>第七桌 PV</strong>1 分 55 秒，視覺小說形式，日文配音、繁中字幕</figcaption></figure>
 <figure>{vid("pv-vn-kyoto-2", "i79")}<figcaption><strong>京都篇 PV</strong>2 分 5 秒，視覺小說形式，日文配音、繁中字幕</figcaption></figure>
 <figure>{vid("pv-vn-delorme", "d-key")}<figcaption><strong>角色 PV：馬提亞斯・德洛姆</strong>1 分 48 秒，視覺小說形式，日文配音、繁中字幕</figcaption></figure>
 <figure>{vid("pv-vn-shiran", "s-key")}<figcaption><strong>角色 PV：九條紫蘭</strong>2 分 2 秒，視覺小說形式，日文配音、繁中字幕</figcaption></figure>

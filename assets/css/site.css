@@ -202,7 +202,8 @@ tbody th{font:600 17px/1.75 var(--serif);white-space:nowrap}
 .media-top{padding-top:104px}
 .pvs{display:grid;grid-template-columns:1fr;gap:40px;margin-top:28px}
 .pvs video{width:100%;aspect-ratio:16/9;background:#000}
-@media(min-width:900px){.pvs{grid-template-columns:repeat(6,1fr);align-items:start}.pvs figure{grid-column:span 2}.pvs figure:nth-child(2),.pvs figure:nth-child(3),.pvs figure:nth-child(n+7){grid-column:span 3}.pvs figure:first-child{grid-column:1/-1}}
+@media(min-width:900px){.pvs{grid-template-columns:repeat(6,1fr);align-items:start}.pvs figure{grid-column:span 2}.pvs.anime figure,.pvs.vn figure:nth-child(-n+4){grid-column:span 3}}
+.vn-head{margin-top:72px}
 figcaption strong{display:block;font:600 18px/1.6 var(--serif);margin-top:12px;color:var(--night-ink)}
 .two figcaption strong{color:inherit;font-weight:900;font-size:23px}
 .pvs figcaption{color:var(--night-soft);font-size:15px}

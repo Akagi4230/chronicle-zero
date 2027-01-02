@@ -94,7 +94,7 @@ def build(B):
 <section class="dark pv" id="pv">
 <div class="wrap">
 <video controls preload="none" playsinline poster="{A}/img/scene/c2.webp"><source src="{A}/media/pv.mp4" type="video/mp4"></video>
-<p class="under">Trailer, 1 min 22 s. Japanese voices, Traditional Chinese subtitles.</p>
+<p class="under">Trailer, 1 min 22 s. Japanese voices, Traditional Chinese subtitles. <a href="media.html#anime">Kyoto arc trailer, openings and endings</a></p>
 </div>
 </section>
 
@@ -272,8 +272,14 @@ def build(B):
         song(x[0], x[1], T(i), l) for x, i, l in zip(D.SONGS2, S.SONGS2, ly[2:])) if D.SONGS2 else ""
     page("en/media.html", "Media | CHRONICLE ZERO", "Trailers, opening and ending themes, lyrics and scenes.", f"""
 <section class="dark media-top"><div class="wrap"><h1>Media</h1>
-<div class="pvs"><figure>{vid("pv", "b4")}<figcaption><strong>Trailer</strong>1 min 22 s, Japanese voices, Chinese subtitles</figcaption></figure>
-<figure>{vid("pv-vn-table7", "t7-key")}<figcaption><strong>Trailer: Table Seven</strong>1 min 55 s, visual novel style, Japanese voices, Chinese subtitles</figcaption></figure>
+<div class="pvs anime" id="anime"><figure>{vid("pv", "b4")}<figcaption><strong>Trailer: Enrollment arc</strong>1 min 22 s, Japanese voices, Chinese subtitles</figcaption></figure>
+<figure>{vid("pv-kyoto", "an-pv-kyoto")}<figcaption><strong>Trailer: Kyoto arc</strong>1 min 39 s, Japanese voices, Chinese subtitles</figcaption></figure>
+<figure>{vid("op-anime", "an-op")}<figcaption><strong>Enrollment arc opening, <span lang="ja">まだ見ぬ明日へ</span></strong>1 min 30 s, Japanese and Chinese lyrics</figcaption></figure>
+<figure>{vid("ed-anime", "an-ed")}<figcaption><strong>Enrollment arc ending, <span lang="ja">十二時半の約束</span></strong>1 min 30 s, Japanese and Chinese lyrics</figcaption></figure>
+<figure>{vid("op2-anime", "an-op2")}<figcaption><strong>Kyoto arc opening, <span lang="ja">その名を呼べ</span></strong>1 min 30 s, Japanese and Chinese lyrics</figcaption></figure>
+<figure>{vid("ed2-anime", "an-ed2")}<figcaption><strong>Kyoto arc ending, <span lang="ja">おかえりを言わせて</span></strong>1 min 30 s, Japanese and Chinese lyrics</figcaption></figure></div>
+<h2 class="vn-head">Visual novel style trailers</h2>
+<div class="pvs vn"><figure>{vid("pv-vn-table7", "t7-key")}<figcaption><strong>Trailer: Table Seven</strong>1 min 55 s, visual novel style, Japanese voices, Chinese subtitles</figcaption></figure>
 <figure>{vid("pv-vn-kyoto-2", "i79")}<figcaption><strong>Trailer: Kyoto arc</strong>2 min 5 s, visual novel style, Japanese voices, Chinese subtitles</figcaption></figure>
 <figure>{vid("pv-vn-delorme", "d-key")}<figcaption><strong>Character trailer: Mathias Delorme</strong>1 min 48 s, visual novel style, Japanese voices, Chinese subtitles</figcaption></figure>
 <figure>{vid("pv-vn-shiran", "s-key")}<figcaption><strong>Character trailer: Kujo Shiran</strong>2 min 2 s, visual novel style, Japanese voices, Chinese subtitles</figcaption></figure>
