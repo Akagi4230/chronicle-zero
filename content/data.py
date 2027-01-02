@@ -129,6 +129,11 @@ CHAPTERS = [
     dict(when="2028 年 4 月 13 日，復活節前", where="柏林", img="i151", alt="小禮堂裡鋪開一片銀白色的光海，一隻小小的光牛跑向歐羅巴，大家圍著看", blurb="皇帝賣優先卡，皇后看帳本，詩人喝茶看熱鬧。一年裡只有這一天，殘響們不必準備戰鬥。", paper="#FBF1EE", ink="#2B1D1B", accent="#B0503F", cover="#3A1A1A", cover_ink="#FCEBE4"),
     dict(when="2028 年 4 月 14 日到 22 日", where="柏林", img="i155", alt="柏林中央車站的玻璃大廳裡，紫蘭走在最前面揮手帶路，盧卡和克拉拉跟在後面穿過人潮", blurb="會長的早餐、第七桌只有十分鐘的報告，和一份只差一個名字的名單。時序列車取消以後，五個人改搭德鐵。", paper="#EFF3F6", ink="#1B242C", accent="#C2402F", cover="#17293A", cover_ink="#EAF2F8"),
     dict(when="2028 年 4 月 22 日到 23 日", where="科隆、埃森、波昂與巴黎", img="i157", alt="夜裡，奧利佛、予辰和紫蘭在廣場上抬頭看著被燈光照亮的科隆大教堂", blurb="三尊雕像換掉了一晚的住宿費。蓋了六百年的教堂，不再出煤的礦區，和一張不該出現在博物館裡的紙。深夜的巴黎，有人張開了雙手。", paper="#F0EFEC", ink="#23211E", accent="#8A5A2B", cover="#1E2230", cover_ink="#F3EEE4"),
+    dict(when="2028 年 4 月 23 日，晚上", where="巴黎與京都", img="i160", alt="巴黎的小餐館裡，盧卡和藍玉搭著肩舉杯大喊，克拉拉扶著額頭", blurb="地鐵的氣味、老餐館的燈光，和一場不到一百分鐘就失守的守城戰。艾絲特的口袋裡，剛好多出兩張晚上的船票。", paper="#FBF2E8", ink="#2A1F17", accent="#B5562C", cover="#3A1E14", cover_ink="#FBEEDD"),
+    dict(when="2028 年 4 月 23 日，深夜", where="巴黎", img="i164", alt="塞納河的遊船甲板上，予辰舉著手機自拍，紫蘭站在他旁邊，後方的艾菲爾鐵塔閃著燈光", blurb="沒有講義，也沒有補課。兩杯紅酒，六個馬卡龍，和每到整點就亮起來的鐵塔。回程的超市裡，他們多買了兩個杯子。", paper="#EEF1F8", ink="#1A2032", accent="#3E5A9A", cover="#121B36", cover_ink="#EAF0FC"),
+    dict(when="2028 年 4 月 24 日，上午", where="巴黎", img="i168", alt="地下石室裡，披著黑色披風的青年走出來，兩名殘響跟在他身後，牆上是巨龍的影子", blurb="先賢祠底下，有一塊沒有刻名字的石碑。碑還在，光卻不見了。牆上的裂痕像打碎的玻璃，艾絲特說，她有印象。", paper="#EFEEF1", ink="#1F1D27", accent="#5D4A85", cover="#1A1628", cover_ink="#EEEAF6"),
+    dict(when="2028 年 4 月 24 日，中午以前", where="巴黎", img="i170", alt="燃燒的聖堂裡，少女握著殘破的旗槍，巨大的黑龍在她身後張開雙翼", blurb="借來的光，被磨成了龍的火焰。一年級生第一次守住自己腳下的那一小塊地方，而有人只分心了幾秒鐘。", paper="#F6EEEC", ink="#281918", accent="#A33A2A", cover="#2A0F10", cover_ink="#FBE8E2"),
+    dict(when="2028 年 4 月 24 日，下午到深夜", where="巴黎", img="i175", alt="深夜的巴黎北站，銀灰色大衣的女子與披黑披風的青年對峙，狐耳軍官的腳邊捲起黃沙", blurb="她醒來之後的第二件事是討債。晚餐桌上有蝸牛、洋蔥湯和三道還沒有答案的問題。同一晚的巴黎北站，另有一位客人在等人。", paper="#F4F0E6", ink="#26211A", accent="#8C6A1F", cover="#241E14", cover_ink="#F7EFDC"),
 ]
 
 # 角色。quote = (章, 台詞)；台詞在建置時會核對是否真的出自該章。
@@ -746,6 +751,26 @@ LATER = [
         dict(id="speer", name="以「阿爾伯特・施佩爾」為名的顯現", latin="A composite manifestation", role="波昂的無主顯現，由檔案疊合而成",
              text="由建築資料、戰爭經濟紀錄和戰後審判檔案拼合出來的形影，不是歷史上的那個人。施佩爾曾任納粹政權的軍備部長，戰後因戰爭罪與反人道罪被判刑二十年。這道顯現只能複述公開史料，不能替任何人重新解釋罪責。它抱著的書冊裡，掉出了一張不屬於展館的紙。"),
     ]),
+    ("第四十八到五十章登場", [
+        dict(id="camille", name="卡蜜兒・雷諾", latin="Camille Renaud", role="法國時序管理部門・現地協調員", home="法國巴黎",
+             text="三十多歲，褐色短髮整齊梳在耳後，灰色長外套。封鎖區由她負責，通訊器那頭的聲音一直很穩，只有聽見學生受傷的那一次例外。",
+             quote=(48, "像是有什麼東西被取走了。")),
+        dict(id="milan", name="米蘭・克拉爾", latin="Milan Král", role="中歐區域支援組・技術官", home="捷克",
+             text="細框眼鏡，手裡提著一只外觀普通的硬質箱，裡面是時序觀測裝置。他說話只說到資料能證明的地方為止。",
+             quote=(48, "諸位今天不需要自己啟動或者調整封鎖設備。")),
+        dict(id="andrei2", name="安德烈・伊奧內斯庫（現在）", latin="Andrei Ionescu", role="十二使徒之一", home="羅馬尼亞", echo="吉爾・德・雷（失衡顯現）",
+             text="頭髮比當年長了一些，學生制服換成黑色披風，銀質印章還掛在手腕的黑繩上。以前他為了一個人拚命，現在卻說打這一場只是過來玩一玩。披風內側的口袋裡，藏著一枚繫著石頭的尖錐。",
+             quote=(49, "反正事情辦完了，想過來玩一玩啊。")),
+        dict(id="jeanne", name="貞德（灰燼之龍）", latin="Jeanne d'Arc", role="與安德烈同行的殘響・契約者失聯", home="法國",
+             text="淺棕金色的髮尾已經變成灰黑，燒焦的甲衣外罩著殘破的灰白外袍，旗槍上掛著看不清紋樣的破旗。她身後的影子是一頭龍。她問的每一句話，好像都不是問眼前的人。本作的原創造型，不是歷史重現。",
+             quote=(49, "那便讓灰燼來回答。")),
+        dict(id="nordlady", name="北站的女子", latin="?", role="十二使徒之一・姓名不明", home="",
+             text="長及肩背的深棕色頭髮，銀灰色長大衣，頸間一條極細的鍊子。遠遠看去，只像在車站等朋友的旅客。她把貞德借給了安德烈，也知道怎麼一句話讓他生氣。",
+             quote=(50, "我還以為你準備替我整理頭髮。")),
+        dict(id="sandfox", name="黃沙的狐耳軍官", latin="?", role="北站女子的殘響・名號不明", home="",
+             text="沙金色短髮，琥珀色的豎瞳，三條狐尾的尾尖會散成細沙。深灰綠的長軍衣上只有沙紋，沒有任何現實部隊的標記。手裡的指揮杖裝著一小段流動的黃沙。很有禮貌，也從不多問一句。本作的原創造型，不對應歷史上的任何部隊。",
+             quote=(50, "您需要我嗎？")),
+    ]),
 ]
 
 # 正文插圖：放在該章裡以這段文字開頭的段落後面。(章, 段落開頭, 圖檔, 說明)
@@ -889,6 +914,22 @@ ILLUST = [
     (45, "十分鐘後，科隆中央車站的", "i156", "車站長椅上擺著三尊雕像，克拉拉拿著收據微笑，盧卡跪在前面求饒"),
     (45, "巨大鋼架聳立於空地之上，", "i158", "埃森的關稅同盟礦區，予辰和孔明抬頭看著暗紅色的巨大鋼架"),
     (45, "她抱得相當緊，甚至用手掌", "i159", "巴黎東站，艾絲特緊緊抱住紫蘭，藍玉在後面大笑"),
+    (46, "藍玉朗聲道：", "i160", "巴黎的小餐館裡，盧卡和藍玉搭著肩舉杯大喊，克拉拉扶著額頭"),
+    (46, "克拉拉又笑了。", "i161", "餐桌旁，微醺的克拉拉靠在紫蘭肩上微笑，艾絲特托著下巴看得很開心"),
+    (46, "白梅立刻把茶杯移到另一隻手", "i162", "清晨的稻荷山，白梅在八重櫻下講視訊電話，半兵衛的狐尾圍在她身後"),
+    (47, "兩個玻璃杯輕輕碰在一起。", "i163", "遊船的窗邊，予辰和紫蘭拿著紅酒杯輕輕相碰，桌上有一盒馬卡龍"),
+    (47, "他們將手機交給對方，並肩站", "i164", "塞納河的遊船甲板上，予辰舉著手機自拍，紫蘭站在他旁邊，後方的艾菲爾鐵塔閃著燈光"),
+    (47, "奧利佛慢慢抬起雙手，抱住自", "i165", "旅館的樓梯上，奧利佛抱著頭慘叫，艾絲特扶著欄杆大笑，羅蘭站在後面"),
+    (48, "先賢祠正面的巨大列柱出現在", "i166", "晴朗的早晨，予辰、奧利佛和盧卡在廣場上抬頭看著先賢祠的大穹頂"),
+    (48, "幾條深色的紋路沿著石材向下", "i167", "地下石室裡，予辰低頭抄寫筆記，孔明和米蘭站在失去光芒的石碑旁"),
+    (48, "石壁上的龍影也在那一瞬間抬", "i168", "地下石室裡，披著黑色披風的青年走出來，兩名殘響跟在他身後，牆上是巨龍的影子"),
+    (49, "伴隨一聲沉重的碰撞，他將本", "i169", "藍玉揮出巨斧，吉爾橫劍擋下，暗紫色的碎玻璃在兩人之間炸開"),
+    (49, "巨龍發出第一聲真正的怒吼。", "i170", "燃燒的聖堂裡，少女握著殘破的旗槍，巨大的黑龍在她身後張開雙翼"),
+    (49, "六文翼槍緊接著從他身後掠出", "i172", "羅蘭展開金色的光弧，幸村從旁邊刺出赤色長槍，灰燼化成的龍影四散"),
+    (49, "第二面殿門隨即承受來自另一", "i171", "狄奧多拉張開彩繪玻璃扇擋住龍火，克拉拉把盧卡往後推開"),
+    (50, "盧卡猛然站起來。", "i173", "旅館房間裡，剛醒來的克拉拉指著盧卡，盧卡雙手捧著一杯水，屋大維從床尾偷看"),
+    (50, "予辰接著鼓起勇氣試了一口。", "i174", "法國餐館裡，予辰睜大眼睛吃下焗烤蝸牛，奧利佛一臉懷疑，紫蘭在旁邊微笑"),
+    (50, "片刻之後，所有痕跡都隱沒在", "i175", "深夜的巴黎北站，銀灰色大衣的女子與披黑披風的青年對峙，狐耳軍官的腳邊捲起黃沙"),
 ]
 
 # 世界頁的地點，照故事的順序
@@ -938,6 +979,10 @@ PLACES = [
     ("cologne", "科隆大教堂", "德國科隆", "一走出車站就在眼前。蓋了六百多年，第一批工匠沒有人看過它完成的樣子。"),
     ("zollverein", "關稅同盟礦區", "德國埃森", "已經不出煤的礦井。照片裡的工人，衣服上還帶著煤灰。"),
     ("parisest", "巴黎東站", "法國巴黎", "深夜到站。有人站在出口，張開了雙手。"),
+    ("seine", "塞納河", "法國巴黎", "夜裡最後幾班遊船。整點一到，遠處的鐵塔就會亮起來。"),
+    ("pantheon", "先賢祠", "法國巴黎", "雨果、左拉、居禮夫婦，還有伏爾泰。普通的參觀票，走不到最底下那一層。"),
+    ("sealedvault", "終息的封存層", "先賢祠底下", "一塊沒有名字的石碑。它讓已經結束的事情，保持結束。"),
+    ("parisnord", "巴黎北站", "法國巴黎", "晚班車還在進出。沒有人注意到角落裡多了幾粒黃沙。"),
 ]
 
 RULES = [
@@ -976,7 +1021,7 @@ PARTS = [
     (11, 20, "第二部", "古都未眠", "cover2", "京都的燈火，和還沒醒來的王"),
     (21, 30, "第三部", "本能寺血獄", "cover3", "沒有太陽的一五八二年"),
     (31, 40, "第四部", "燈火人間", "cover4", "回家、旅行，和一張很吵的桌子"),
-    (41, 50, "第五部", "誤點的春天", "cover5", "一扇沒有門牌的門，和一班很難搭上的車"),
+    (41, 50, "第五部", "春日餘燼", "cover5", "一扇沒有門牌的門，和巴黎地底下還沒有熄滅的火"),
 ]
 # 橫跨幾部的篇章：(起, 迄, 名稱, 封面)
 ARC = (11, 34, "京都篇", "cover-kyoto")
@@ -1006,13 +1051,14 @@ TRAVEL = [
     (["berlin", "magdeburg", "harz"], []), (["berlin"], ["paris", "kyoto"]),
     (["berlin"], []), (["berlin"], []), (["berlin"], ["paris"]), (["berlin"], []),
     (["cologne", "essen", "bonn", "paris"], []),
+    (["paris"], ["kyoto"]), (["paris"], []), (["paris"], []), (["paris"], []), (["paris"], []),
 ]
 
 # 圖還沒畫好時：封面先用血獄的圖，世界頁先不列出
 from pathlib import Path as _P
 _has = lambda k: (_P(__file__).parent.parent / f"assets/img/scene/{k}.webp").exists()
 _late = {31: ("kujo", "夜裡的九條宅邸，庭院的石燈亮著"), 32: ("b1", "台北車站的另一側"), 33: ("b1", "台北車站的另一側"), 34: ("c1", "列車窗外的時序間隙"), 35: ("c1", "列車窗外的時序間隙"), 36: ("c1", "列車窗外的時序間隙"), 37: ("c1", "列車窗外的時序間隙"),
-         38: ("c1", "列車窗外的時序間隙"), 39: ("c1", "列車窗外的時序間隙"), 40: ("c1", "列車窗外的時序間隙"), **{_k: ("c1", "列車窗外的時序間隙") for _k in range(41, 46)}}
+         38: ("c1", "列車窗外的時序間隙"), 39: ("c1", "列車窗外的時序間隙"), 40: ("c1", "列車窗外的時序間隙"), **{_k: ("c1", "列車窗外的時序間隙") for _k in range(41, 51)}}
 for _i, _c in enumerate(CHAPTERS, 1):
     if not _has(_c["img"]):
         _c["img"], _c["alt"] = _late.get(_i, ("ketsugoku", "血色湖面上的血觀音"))
@@ -1035,10 +1081,10 @@ CAST_TABS = [
         ("kujo", "九條家", "The Kujo family", "xuansong shiraume chigiku naomaki qingbai zhuchun xueying kagekaede fuyusugi"),
         ("konoe", "近衛家", "The Konoe family", "dongzhen yushen nari")]),
     ("foes", "敵方", "Adversaries", [
-        ("enemies", "敵方契約者", "Enemy contractors", "muneomi kageomi yanzhi sakuya taketo soichi sumika kohei sayo kanade seiji eiji"),
-        ("unknown", "身分不明的人", "Identity unknown", "visitor zero")]),
+        ("enemies", "敵方契約者", "Enemy contractors", "andrei2 muneomi kageomi yanzhi sakuya taketo soichi sumika kohei sayo kanade seiji eiji"),
+        ("unknown", "身分不明的人", "Identity unknown", "visitor zero nordlady")]),
     ("others", "家人與旅途", "Family and travels", [
-        ("guests", "", "", ""), ("met", "旅途中遇見的人", "Met along the way", "qiuyue zhenguo yushan sota eszter yuting gruen")]),
+        ("guests", "", "", ""), ("met", "旅途中遇見的人", "Met along the way", "qiuyue zhenguo yushan sota eszter yuting gruen camille milan")]),
     ("allies", "夥伴的殘響", "Allied echoes", [
         ("echo-main", "主角與第七桌的殘響", "Echoes of the main cast", "kongming yukimura2 tomoe roland hisashige weizheng cleopatra quixote sandwich anokye chopin brunhild"),
         ("echo-school", "學院與星軌盃的殘響", "Echoes of the academy and the Cup", "newton zhaoyun castor pollux belisarius khaldun comenius turing ressel kepler germain montgolfier mulan zhangheng zhenyi luban"),
@@ -1046,7 +1092,7 @@ CAST_TABS = [
         ("echo-house", "九條家與近衛家的殘響", "Echoes of the Kujo and Konoe", "kenshin fuhao jadwiga hanbei hideyoshi yoshitsune seimei shikefa dazai yukimura shingen masamune ieyasu tadakatsu sasuke"),
         ("echo-met", "旅途中遇見的殘響", "Echoes met along the way", "lanyu tsuru roland2")]),
     ("dark", "敵方與無主殘響", "Hostile and unbound echoes", [
-        ("echo-foe", "敵方的殘響", "Hostile echoes", "nobunaga mitsuhide guidie katsuie nagahide nagamasa oichi ranmaru yoshinari kazumasu hisahide motonari lubu wallenstein mordred doman gilles gilles2"),
+        ("echo-foe", "敵方的殘響", "Hostile echoes", "nobunaga mitsuhide guidie katsuie nagahide nagamasa oichi ranmaru yoshinari kazumasu hisahide motonari lubu wallenstein mordred doman gilles gilles2 jeanne sandfox"),
         ("echo-free", "無主的殘響", "Unbound echoes", "yoshitsugu mitsunari muneshige fjoseph schubert horthy margarete mauser speer")]),
 ]
 

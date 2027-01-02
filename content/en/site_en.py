@@ -23,7 +23,10 @@ TITLES = ["Next Stop: An Unknown Future", "The Academy Beyond the World", "A Bel
           "Game Controllers and Closed Doors",
           "A Tomorrow That Never Came, a Room Without a Number", "An Unsolved Name, a Garden That Cannot Be Measured",
           "Everyone, There Is No Need to Conquer the World Today", "The Correct Way to Get to Paris",
-          "Stone Towers, Coal Dust, and a Reunion by the Seine"]
+          "Stone Towers, Coal Dust, and a Reunion by the Seine",
+          "Dinner at Voltaire, Two Tickets for the Seine", "Starlight on the Seine, Two People Without an Answer Yet",
+          "The Silent Panthéon, the Dead Who Lost Their Way Home", "The Dragon of Ash, Defeat in the Sanctuary",
+          "Three Questions at the Dinner Table, Yellow Sand at the Gare du Nord"]
 
 NUM = ["One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten", "Eleven", "Twelve", "Thirteen",
        "Fourteen", "Fifteen", "Sixteen", "Seventeen", "Eighteen", "Nineteen", "Twenty", "Twenty-One", "Twenty-Two", "Twenty-Three", "Twenty-Four", "Twenty-Five",
@@ -124,6 +127,16 @@ CHAPTERS = [
      "The president's breakfast, Table Seven's ten-minute presentation, and a list that lacks one name. When the Chrono Train is cancelled, five people take the ordinary one."),
     ("22 to 23 April 2028", "Cologne, Essen, Bonn and Paris", "At night five students with suitcases look up at the floodlit Cologne Cathedral",
      "Three statues cost them a night's lodging. A church that took six hundred years, a mine that no longer digs coal, and a sheet of paper that should not be in a museum. Late at night in Paris, somebody opens her arms."),
+    ("Evening of 23 April 2028", "Paris and Kyoto", "In a small Paris bistro Luca and Lan Yu raise their glasses and shout while Clara holds her forehead",
+     "The smell of the Métro, the lights of an old bistro, and a siege that falls in under a hundred minutes. Eszter happens to have two boat tickets in her pocket."),
+    ("Late night, 23 April 2028", "Paris", "On the deck of a Seine river boat Yu-Chen takes a photo with Shiran while the Eiffel Tower glitters behind them",
+     "No handouts and no extra lessons. Two glasses of red wine, six macarons, and a tower that lights up every hour. On the way back they buy two more glasses."),
+    ("Morning of 24 April 2028", "Paris", "In an underground vault a young man in a black cloak steps forward with two Echoes behind him and a dragon's shadow on the wall",
+     "Beneath the Panthéon stands a stone with no name on it. The stone is still there, but its light is gone. The marks on the wall look like broken glass, and Eszter has seen them before."),
+    ("Before noon, 24 April 2028", "Paris", "In a burning sanctuary a young woman holds a torn banner as a huge black dragon spreads its wings behind her",
+     "Borrowed light is ground into dragon fire. For the first time two first-years hold the small piece of ground they stand on. And somebody looks away for a few seconds."),
+    ("Afternoon to late night, 24 April 2028", "Paris", "At the Gare du Nord at night a woman in a silver-grey coat faces a young man in a black cloak as sand swirls around a fox-eared officer",
+     "The second thing she does after waking up is collect a debt. Dinner brings snails, onion soup and three questions without answers. The same night, somebody else is waiting at the Gare du Nord."),
 ]
 
 RULES = [
@@ -183,6 +196,10 @@ PLACES = {
     "cologne": ("Cologne Cathedral", "Germany", "Right in front of you when you leave the station. It took more than six hundred years, and none of the first masons saw it finished."),
     "zollverein": ("The Zollverein Mine", "Essen, Germany", "It no longer digs coal. In the photographs, the workers still have coal dust on their clothes."),
     "parisest": ("Gare de l'Est", "Paris, France", "A late arrival. Somebody is standing at the exit with open arms."),
+    "seine": ("The Seine", "Paris, France", "The last boats of the evening. On the hour, the tower in the distance lights up."),
+    "pantheon": ("The Panthéon", "Paris, France", "Hugo, Zola, the Curies, and Voltaire. An ordinary ticket does not take you to the lowest level."),
+    "sealedvault": ("The Sealed Vault", "Beneath the Panthéon", "A stone without a name. It keeps finished things finished."),
+    "parisnord": ("Gare du Nord", "Paris, France", "Late trains still come and go. Nobody notices a few grains of yellow sand in the corner."),
     "bloodkannon": ("The Blood Kannon", "The depths of the blood prison", "A colossus with many arms on a red lotus. After the Demon King fell, one petal was still glowing."),
     "yehliu": ("Yehliu", "The north coast of Taiwan", "Rocks slowly carved by wind and sea. Here Shiran is reminded that she doesn't have to write a report today."),
     "houtong": ("Houtong", "Ruifang, Taiwan", "The cat village in the mist, where the Chair of the Disciplinary Committee held her first formal talks with a local resident."),
